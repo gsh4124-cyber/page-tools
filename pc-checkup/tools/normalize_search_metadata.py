@@ -85,20 +85,26 @@ for path in pages:
     text = text.replace('</footer>', privacy + directory + '</footer>', 1)
     text = text.replace('</head>', DIRECTORY_STYLE + '</head>', 1)
     if lang == 'ko' and path.name == 'index.html':
-        text = re.sub(r'<title>[\s\S]*?</title>', '<title>기기 점검 | PC·노트북·휴대폰 5분 검사 - DEVICE CHECKUP</title>', text, count=1)
+        text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 화면 검사·PC 기기 점검 | DEVICE CHECKUP</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', '<h1>기기 점검<br>PC·휴대폰 5분 검사</h1>', text, count=1)
-        text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1설치·가입 없이 PC·휴대폰의 화면, 터치, 소리, 카메라 등 기본 기능을 확인하세요.\2', text, count=1)
+        text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1휴대폰 화면의 불량화소와 터치, PC 키보드와 마이크를 설치 없이 검사하세요. 기기에 맞는 점검을 선택하면 항목별 확인 방법을 안내해요.\2', text, count=1)
         guide = Path(__file__).with_name('search_home_ko.html').read_text(encoding='utf-8')
         if 'id="device-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
         heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
-                      if path.name == 'checkup.html' else f'{heading} | 기본 기능 검사 - DEVICE CHECKUP')
+                      if path.name == 'checkup.html' else '휴대폰 화면 검사 | 터치·멀티터치 테스트 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', f'<h1>{heading}</h1>', text, count=1)
         if path.name == 'checkup.html':
             text = re.sub(r'(<section class="tool-head">[\s\S]*?<p\b[^>]*>)[\s\S]*?(</p>)', r'\1중고 노트북 구매 전 키보드·화면·스피커·마이크·카메라를 직접 확인하고 결과를 기록하세요. 설치·가입 없이 무료로 사용할 수 있으며, 미확인 항목은 정상과 구별합니다.\2', text, count=1)
+        else:
+            text = re.sub(
+                r'(<p class="section-intro">)[\s\S]*?(</p>)',
+                r'\g<1>휴대폰 터치·멀티터치와 화면 불량화소, 전후면 카메라, 마이크, 스피커를 점검하세요. 확인이 가능한 항목은 자동으로 표시하고, 직접 봐야 하는 항목은 결과를 직접 선택할 수 있어요.\g<2>',
+                text, count=1,
+            )
         guide = Path(__file__).with_name('search_' + path.stem + '_ko.html').read_text(encoding='utf-8')
         if 'id="device-flow-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
@@ -140,11 +146,11 @@ for path in pages:
     path.write_text(text, encoding='utf-8', newline='\n')
 # These dates identify the changed Korean documents, not the current build time.
 # The home gained static language links and clearer entry content on November 5.
-last_modified = {ORIGIN+'/': '2026-11-05', ORIGIN+'/checkup': '2026-11-04', ORIGIN+'/mobile': '2026-11-04'}
+last_modified = {ORIGIN+'/': '2026-11-05', ORIGIN+'/checkup': '2026-11-04', ORIGIN+'/mobile': '2026-11-29'}
 last_modified.update({url(lang, 'mic.html'): '2026-11-14' for lang in LOCALES})
 last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page in ['speaker.html', 'webcam.html']})
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
-last_modified[ORIGIN+'/'] = '2026-11-26'
+last_modified[ORIGIN+'/'] = '2026-11-29'
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)
