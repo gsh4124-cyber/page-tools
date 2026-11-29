@@ -67,6 +67,12 @@ for path in ROOT.glob('naver*.html'):
 for path in ROOT.glob('*.txt'):
     if re.fullmatch(r'[0-9a-f]{32}\.txt', path.name):
         shutil.copyfile(path, dist / path.name)
+# Carry the Daum ownership comment into the generated robots.txt.
+daum_verification = [line for line in (ROOT / 'robots.txt').read_text(encoding='utf-8').splitlines()
+                     if line.startswith('#DaumWebMasterTool:')]
+if daum_verification:
+    with (dist / 'robots.txt').open('a', encoding='utf-8', newline='\n') as robots_file:
+        robots_file.write('\n' + '\n'.join(daum_verification) + '\n')
 # The bilingual privacy document is outside the 117-page translated app contract.
 shutil.copytree(ROOT / 'privacy', dist / 'privacy', dirs_exist_ok=True)
 shutil.copytree(ROOT / 'about', dist / 'about', dirs_exist_ok=True)

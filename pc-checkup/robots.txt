@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pc-checkup.pages.dev/sitemap.xml
+
+#DaumWebMasterTool:bcd2e37b7b82f116b16a929e06dd5e8274b4c7462875936cc4d612a3e4d0bff3:XWSu46agU1ZL7AzpmFyrow==
