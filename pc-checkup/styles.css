@@ -9,6 +9,11 @@
 @media print{.card .icon{color:#111;background:none;border-color:#ccc}}
 
 .home-tools-jump,.home-tools .grid .home-touch-card{display:none}
+.mobile-test-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;scroll-margin-top:80px}
+.mobile-test-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;line-height:1.25;text-decoration:none}
+.mobile-test-shortcuts a:hover{border-color:var(--accent)}
+.mobile-test-shortcuts a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mobile-check-card h3[id$="-test"]{scroll-margin-top:80px}
 #touch-test{scroll-margin-top:80px}
 @media(max-width:600px){
   .home-tools .grid .home-touch-card{display:flex}

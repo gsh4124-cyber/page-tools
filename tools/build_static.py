@@ -1,6 +1,7 @@
 """Validated production entry point for the two unbundled static products."""
 from pathlib import Path
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -55,6 +56,22 @@ for path in root.rglob('*'):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
 if product == 'random-ppobgi':
+    number_url = f'{origin}/number/'
+    number_title = '랜덤 번호 뽑기 | 중복 없이 번호 추첨 - 랜덤뽑기'
+    number_description = '총 인원을 입력해 1번부터 원하는 번호까지 후보를 만들고, 뽑을 개수를 골라 무료로 번호를 추첨하세요. 당첨자를 빼고 다시 뽑을 수도 있어요.'
+    number_page = (dist / 'index.html').read_text(encoding='utf-8')
+    home_title = re.search(r'<title>([^<]+)</title>', number_page)[1]
+    home_description = re.search(r'<meta name="description" content="([^"]+)"', number_page)[1]
+    number_page = number_page.replace(home_title, number_title).replace(home_description, number_description)
+    number_page = number_page.replace(f'rel="canonical" href="{origin}/"', f'rel="canonical" href="{number_url}"')
+    number_page = number_page.replace(f'property="og:url" content="{origin}/"', f'property="og:url" content="{number_url}"')
+    number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
+    number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
+    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '총 인원을 입력하면 1번부터 그 번호까지 후보가 만들어져요. 뽑을 개수를 고르고 시작하세요.', 1)
+    number_page = number_page.replace('<a href="/number/">랜덤 번호 뽑기</a>', '')
+    number_page = number_page.replace('</body>', '<script src="/language-switch.js"></script><script src="/experience.js"></script></body>')
+    (dist / 'number').mkdir()
+    (dist / 'number' / 'index.html').write_text(number_page, encoding='utf-8')
     run('node', 'tools/split-locales.mjs', str(dist))
 fingerprint_assets(dist)
 write_metadata(product, dist)

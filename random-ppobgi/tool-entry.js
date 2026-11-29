@@ -6,6 +6,17 @@
   const METHODS = ['ladder', 'wheel', 'lot', 'pinball', 'race', 'capsule', 'slot', 'bomb'];
   function openLinkedTool() {
     const method = location.hash.slice(1);
+    if (method === 'number' || (!method && /^\/number\/?$/.test(location.pathname))) {
+      const total = document.getElementById('totalPeople');
+      if (!total) return;
+      document.getElementById('numberTab')?.click();
+      document.querySelector('.methods [data-method="wheel"]')?.click();
+      requestAnimationFrame(() => {
+        total.focus({preventScroll: true});
+        total.closest('#totalField')?.scrollIntoView({block: 'start'});
+      });
+      return;
+    }
     if (METHODS.includes(method)) {
       const button = document.querySelector(`.methods [data-method="${method}"]`);
       if (!button) return;

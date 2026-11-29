@@ -34,6 +34,16 @@ const byId=id=>document.getElementById(id);
 const names=()=>byId('names');
 const resultBlock=()=>byId('resultBlock');
 const winners=()=>byId('winners');
+let lastResultEntry;
+
+function resultLink(){
+ const locale=lang();
+ const {method,inputMode}=lastResultEntry||{};
+ if(locale==='ko'&&method==='wheel'&&inputMode==='number')return new URL('/number/',PROD).href;
+ const url=new URL(locale==='ko'?'/':`/${locale}/`,PROD);
+ if(method)url.hash=method;
+ return url.href;
+}
 
 function redirectLegacy(){
   if(location.hostname!==LEGACY)return false;
@@ -118,10 +128,13 @@ function enhanceConfigSets(){
 }
 function enhanceResults(){const block=resultBlock();if(!block||byId('pickerResultTools'))return;const tools=document.createElement('div');tools.id='pickerResultTools';tools.className='picker-result-tools';tools.innerHTML=`<button class="again" id="copyPickerResult" type="button">${t().copy}</button><button class="again" id="sharePickerResult" type="button">${t().share}</button>`;const resultActions=block.querySelector('.actions');if(resultActions)resultActions.before(tools);else block.append(tools);
  const history=document.createElement('section');history.className='picker-history';history.innerHTML=`<div class="picker-history-head"><h3>${t().recent}</h3><button class="picker-mini-btn" id="clearPickerHistory" type="button">${t().clear}</button></div><div class="picker-history-list" id="pickerHistoryList"></div>`;block.after(history);const list=byId('pickerHistoryList');renderHistory(list);
- byId('copyPickerResult').addEventListener('click',async()=>{if(await copy(currentResultText()))toast(t().copied)});
- byId('sharePickerResult').addEventListener('click',async()=>{const text=currentResultText();if(!text)return;if(navigator.share){try{await navigator.share({title:document.title,text,url:location.href});return}catch(e){if(e?.name==='AbortError')return}}if(await copy(`${text}\n${location.href}`))toast(t().copied)});
+ byId('copyPickerResult').addEventListener('click',async()=>{const text=currentResultText();if(text&&await copy(`${text}\n\n${resultLink()}`))toast(t().copied)});
+ byId('sharePickerResult').addEventListener('click',async()=>{const text=currentResultText();if(!text)return;const url=resultLink();if(navigator.share){try{await navigator.share({title:document.title,text,url});return}catch(e){if(e?.name==='AbortError')return}}if(await copy(`${text}\n\n${url}`))toast(t().copied)});
  byId('clearPickerHistory').addEventListener('click',()=>{write(RESULTS_KEY,[]);renderHistory(list)});
- document.addEventListener('random-picker:result',event=>saveResultIfNew(list,event.detail));
+ document.addEventListener('random-picker:result',event=>{
+  if(event.detail?.method)lastResultEntry={method:event.detail.method,inputMode:event.detail.inputMode};
+  saveResultIfNew(list,event.detail);
+ });
 }
 
 let recorder=null,recordStream=null,chunks=[];

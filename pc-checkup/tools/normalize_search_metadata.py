@@ -88,6 +88,8 @@ for path in pages:
         text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 화면 검사·PC 기기 점검 | DEVICE CHECKUP</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', '<h1>기기 점검<br>PC·휴대폰 5분 검사</h1>', text, count=1)
         text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1휴대폰 화면의 불량화소와 터치, PC 키보드와 마이크를 설치 없이 검사하세요. 기기에 맞는 점검을 선택하면 항목별 확인 방법을 안내해요.\2', text, count=1)
+        text = text.replace('<a class="card device-card" href="mobile.html">',
+                            '<a class="card device-card" href="/mobile#mobile-tests">', 1)
         guide = Path(__file__).with_name('search_home_ko.html').read_text(encoding='utf-8')
         if 'id="device-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
@@ -105,6 +107,17 @@ for path in pages:
                 r'\g<1>휴대폰 화면의 불량화소와 터치·멀티터치를 브라우저에서 확인하세요. 카메라·마이크·스피커도 항목별 안내에 따라 점검할 수 있어요.\g<2>',
                 text, count=1,
             )
+            tests = {
+                'touch': '터치·멀티터치', 'display': '화면·불량화소', 'camera': '카메라',
+                'mic': '마이크', 'speaker': '스피커', 'motion': '진동·화면 회전',
+            }
+            for test in tests:
+                card_heading = f'data-test-card="{test}"><div><h3>'
+                text = text.replace(card_heading, f'data-test-card="{test}"><div><h3 id="{test}-test" tabindex="-1">', 1)
+            shortcuts = ''.join(f'<a href="#{test}-test">{label}</a>' for test, label in tests.items())
+            shortcut_nav = f'<nav class="mobile-test-shortcuts" id="mobile-tests" aria-label="휴대폰 개별 검사" tabindex="-1">{shortcuts}</nav>'
+            progress = '<div class="mobile-progress-card">'
+            text = text.replace(progress, shortcut_nav + progress, 1)
         guide = Path(__file__).with_name('search_' + path.stem + '_ko.html').read_text(encoding='utf-8')
         if 'id="device-flow-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
