@@ -94,7 +94,7 @@ for path in pages:
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
         heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
-                      if path.name == 'checkup.html' else '휴대폰 화면 검사 | 터치·멀티터치 테스트 - DEVICE CHECKUP')
+                      if path.name == 'checkup.html' else '휴대폰 화면 검사 | 불량화소·터치 테스트 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', f'<h1>{heading}</h1>', text, count=1)
         if path.name == 'checkup.html':
@@ -102,7 +102,7 @@ for path in pages:
         else:
             text = re.sub(
                 r'(<p class="section-intro">)[\s\S]*?(</p>)',
-                r'\g<1>휴대폰 터치·멀티터치와 화면 불량화소, 전후면 카메라, 마이크, 스피커를 점검하세요. 확인이 가능한 항목은 자동으로 표시하고, 직접 봐야 하는 항목은 결과를 직접 선택할 수 있어요.\g<2>',
+                r'\g<1>휴대폰 화면의 불량화소와 터치·멀티터치를 브라우저에서 확인하세요. 카메라·마이크·스피커도 항목별 안내에 따라 점검할 수 있어요.\g<2>',
                 text, count=1,
             )
         guide = Path(__file__).with_name('search_' + path.stem + '_ko.html').read_text(encoding='utf-8')
