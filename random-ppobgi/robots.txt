@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://random-ppobgi.pages.dev/sitemap.xml
+
+#DaumWebMasterTool:e08a829b82d7d2871b56082c1d45c256444522732848fae7646a14322507e9c8:iwMqM3vBlimAAHTqYfhJpg==
