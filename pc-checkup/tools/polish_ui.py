@@ -88,4 +88,16 @@ if _REC.exists():
         _t = _p.read_text(encoding='utf-8')
         if 'recommend.js' not in _t and '</body>' in _t:
             _p.write_text(_t.replace('</body>', '<script src="recommend.js" defer></script></body>', 1), encoding='utf-8')
+# Translated pages: replacement picks (AliExpress Affiliate) in each locale folder.
+_REC_INTL = DIST.parent / 'recommend-intl.js'
+if _REC_INTL.exists():
+    _sh.copyfile(_REC_INTL, DIST / 'recommend-intl.js')
+    for _dir in sorted(p for p in DIST.iterdir() if p.is_dir() and (p / 'checkup.html').exists()):
+        for _name in ('checkup.html', 'keyboard.html', 'mouse.html', 'mic.html', 'webcam.html', 'speaker.html'):
+            _p = _dir / _name
+            if not _p.exists():
+                continue
+            _t = _p.read_text(encoding='utf-8')
+            if 'recommend-intl.js' not in _t and '</body>' in _t:
+                _p.write_text(_t.replace('</body>', '<script src="/recommend-intl.js" defer></script></body>', 1), encoding='utf-8')
 print(f'UI polished: {changed} pages (icons, brand, header and card alignment)')
