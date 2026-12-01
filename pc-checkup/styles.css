@@ -34,3 +34,6 @@
   .symptom-checks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .symptom-checks a{padding-inline:8px;font-size:13px}
 }
+
+.manual-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block-start:32px}
+.manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}

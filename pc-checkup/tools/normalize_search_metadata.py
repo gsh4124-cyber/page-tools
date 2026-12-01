@@ -104,6 +104,7 @@ for path in pages:
                        '<h2 id="symptom-checks-title">휴대폰 증상별 검사</h2>'
                        f'<ul>{links}</ul></nav>')
         text = text.replace('<div class="quick-rule">', symptom_nav + '<div class="quick-rule">', 1)
+        text = re.sub(r'<div class="ad-slot" data-ad-slot="home-primary"[^>]*>[^<]*<span>[^<]*</span></div>', '', text, count=1)
         guide = Path(__file__).with_name('search_home_ko.html').read_text(encoding='utf-8')
         if 'id="device-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
