@@ -1030,3 +1030,9 @@ header .logo{margin:0;font-size:28px;line-height:1.15;letter-spacing:-1px}
 
 /* Keep help reachable without squeezing the localized introduction. */
 .hero{align-items:center;flex-direction:row;gap:8px}.hero p{display:block;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}.quick-guide{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:none;max-width:45%;padding:6px 10px;border:1px solid var(--line);border-radius:12px;color:inherit;font-size:13px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere}.quick-guide:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+.picker-examples{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+html:not(:lang(ko)) .picker-examples{display:none}
+.picker-examples button{min-height:44px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.picker-examples button:hover{background:var(--accent-soft)}
+.picker-examples button:focus-visible{outline:2px solid var(--dark);outline-offset:2px}

@@ -90,13 +90,27 @@ for path in pages:
         text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1휴대폰 화면의 불량화소와 터치, PC 키보드와 마이크를 설치 없이 검사하세요. 기기에 맞는 점검을 선택하면 항목별 확인 방법을 안내해요.\2', text, count=1)
         text = text.replace('<a class="card device-card" href="mobile.html">',
                             '<a class="card device-card" href="/mobile#mobile-tests">', 1)
+        symptoms = {
+            'touch': '화면 일부가 안 눌려요',
+            'display': '화면에 점이 보여요',
+            'camera': '카메라 화면이 안 보여요',
+            'mic': '목소리가 안 들어가요',
+            'speaker': '스피커 소리가 안 나요',
+            'motion': '화면이 안 돌아가요',
+        }
+        links = ''.join(f'<li><a href="/mobile#{test}-test">{label}<span aria-hidden="true">→</span></a></li>'
+                        for test, label in symptoms.items())
+        symptom_nav = ('<nav class="symptom-checks" aria-labelledby="symptom-checks-title">'
+                       '<h2 id="symptom-checks-title">휴대폰 증상별 검사</h2>'
+                       f'<ul>{links}</ul></nav>')
+        text = text.replace('<div class="quick-rule">', symptom_nav + '<div class="quick-rule">', 1)
         guide = Path(__file__).with_name('search_home_ko.html').read_text(encoding='utf-8')
         if 'id="device-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
         heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
-                      if path.name == 'checkup.html' else '휴대폰 화면 검사 | 불량화소·터치 테스트 - DEVICE CHECKUP')
+                      if path.name == 'checkup.html' else '휴대폰 터치·불량화소 검사 | 화면 일부·검은 점 점검 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', f'<h1>{heading}</h1>', text, count=1)
         if path.name == 'checkup.html':
@@ -104,7 +118,7 @@ for path in pages:
         else:
             text = re.sub(
                 r'(<p class="section-intro">)[\s\S]*?(</p>)',
-                r'\g<1>휴대폰 화면의 불량화소와 터치·멀티터치를 브라우저에서 확인하세요. 카메라·마이크·스피커도 항목별 안내에 따라 점검할 수 있어요.\g<2>',
+                r'\g<1>휴대폰 화면 일부가 안 눌리거나 검은 점이 보이나요? 터치·멀티터치와 불량화소를 브라우저에서 바로 검사할 수 있어요. 카메라·마이크·스피커도 항목별로 점검해 보세요.\g<2>',
                 text, count=1,
             )
             tests = {
@@ -163,7 +177,8 @@ last_modified = {ORIGIN+'/': '2026-11-05', ORIGIN+'/checkup': '2026-11-04', ORIG
 last_modified.update({url(lang, 'mic.html'): '2026-11-14' for lang in LOCALES})
 last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page in ['speaker.html', 'webcam.html']})
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
-last_modified[ORIGIN+'/'] = '2026-11-29'
+last_modified[ORIGIN+'/'] = '2026-12-01'
+last_modified[ORIGIN+'/mobile'] = '2026-12-01'
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)

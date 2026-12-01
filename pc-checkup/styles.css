@@ -21,3 +21,16 @@
   .home-tools-jump:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   #tools.home-tools{scroll-margin-top:80px}
 }
+
+.symptom-checks{margin-top:20px}
+.symptom-checks h2{margin:0 0 8px;font-size:17px}
+.symptom-checks ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;margin:0;padding:0}
+.symptom-checks a{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;line-height:1.35;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+.symptom-checks a span{color:var(--accent)}
+.symptom-checks a:hover{border-color:var(--accent)}
+.symptom-checks a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){
+  .symptom-checks{margin-top:15px}
+  .symptom-checks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .symptom-checks a{padding-inline:8px;font-size:13px}
+}

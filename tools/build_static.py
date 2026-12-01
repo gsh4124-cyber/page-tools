@@ -58,7 +58,7 @@ for path in root.rglob('*'):
 if product == 'random-ppobgi':
     number_url = f'{origin}/number/'
     number_title = '랜덤 번호 뽑기 | 중복 없이 번호 추첨 - 랜덤뽑기'
-    number_description = '총 인원을 입력해 1번부터 원하는 번호까지 후보를 만들고, 뽑을 개수를 골라 무료로 번호를 추첨하세요. 당첨자를 빼고 다시 뽑을 수도 있어요.'
+    number_description = '1~30번에서 3명 뽑기 예시로 바로 시작하세요. 1번부터 지정한 번호까지의 참가자 중 원하는 인원을 중복 없이 추첨하고, 당첨자를 빼고 다시 뽑을 수 있어요.'
     number_page = (dist / 'index.html').read_text(encoding='utf-8')
     home_title = re.search(r'<title>([^<]+)</title>', number_page)[1]
     home_description = re.search(r'<meta name="description" content="([^"]+)"', number_page)[1]
@@ -67,7 +67,7 @@ if product == 'random-ppobgi':
     number_page = number_page.replace(f'property="og:url" content="{origin}/"', f'property="og:url" content="{number_url}"')
     number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
     number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
-    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '총 인원을 입력하면 1번부터 그 번호까지 후보가 만들어져요. 뽑을 개수를 고르고 시작하세요.', 1)
+    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '1~30번에서 3명을 뽑을 땐 아래 예시를 누르세요. 다른 범위라면 총 인원과 뽑을 인원을 바꿔서 시작하세요.', 1)
     number_page = number_page.replace('<a href="/number/">랜덤 번호 뽑기</a>', '')
     number_page = number_page.replace('</body>', '<script src="/language-switch.js"></script><script src="/experience.js"></script></body>')
     (dist / 'number').mkdir()

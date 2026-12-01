@@ -108,3 +108,27 @@ article p {
   font-size: 14px;
 }
 
+
+.topic-passage h2[id] {
+  scroll-margin-top: 80px;
+}
+
+.related-topic-passages {
+  margin-block: 28px 20px;
+}
+
+.related-topic-passages .topic-list a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+
+.related-topic-passages .topic-list small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.related-topic-passages > p {
+  margin-bottom: 0;
+}
