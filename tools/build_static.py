@@ -73,5 +73,15 @@ if product == 'random-ppobgi':
     (dist / 'number').mkdir()
     (dist / 'number' / 'index.html').write_text(number_page, encoding='utf-8')
     run('node', 'tools/split-locales.mjs', str(dist))
+else:
+    ad = (root / 'tools' / 'reader-bottom-ad.html').read_text(encoding='utf-8')
+    # Put ads after reading and navigation on the Korean reader and the topic articles.
+    for page in [dist / 'index.html', *sorted((dist / 'topics').glob('*/index.html'))]:
+        html = page.read_text(encoding='utf-8')
+        if html.count('</footer>') != 1:
+            raise RuntimeError(f'{page}: expected one footer for the bottom ad')
+        html = html.replace('</head>', '<link rel="stylesheet" href="/bottom-ad.css">\n</head>', 1)
+        html = html.replace('</footer>', '</footer>\n' + ad, 1)
+        page.write_text(html, encoding='utf-8')
 fingerprint_assets(dist)
 write_metadata(product, dist)

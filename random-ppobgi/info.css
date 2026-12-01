@@ -6,5 +6,3 @@
 
 @media(max-width:480px){.table-scroll table,.table-scroll tbody,.table-scroll tr,.table-scroll td{display:block}.table-scroll thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.table-scroll tr{padding:8px 12px;border-bottom:1px solid var(--line)}.table-scroll tr:last-child{border-bottom:0}.table-scroll td{display:grid;grid-template-columns:minmax(70px,35%) 1fr;gap:12px;padding:6px 0;border:0}.table-scroll td::before{content:attr(data-label);font-weight:800;color:var(--text)}.table-scroll td:last-child{font-variant-numeric:tabular-nums}}
 
-.manual-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block-start:32px}
-.manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}

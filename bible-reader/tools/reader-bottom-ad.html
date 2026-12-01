@@ -1,0 +1,23 @@
+<div class="reader-bottom-ad">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4925434492393378"
+       data-ad-slot="3574847028" data-ad-format="horizontal" data-full-width-responsive="false"></ins>
+</div>
+<script>
+  if (!navigator.webdriver && !new URLSearchParams(location.search).has("qa")) {
+    const placement = document.currentScript.previousElementSibling;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const source = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+      if (!document.querySelector(`script[src^="${source}"]`)) {
+        const loader = document.createElement("script");
+        loader.async = true;
+        loader.src = source + "?client=ca-pub-4925434492393378";
+        loader.crossOrigin = "anonymous";
+        document.head.append(loader);
+      }
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }, {rootMargin: "0px 0px 240px"});
+    observer.observe(placement);
+  }
+</script>

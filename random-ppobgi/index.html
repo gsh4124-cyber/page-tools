@@ -62,8 +62,6 @@
 <div id="pickActions" class="pick-actions"><button class="primary" id="pickBtn" type="button">시작</button></div>
 </div></section>
 <section class="stage" id="stage" aria-live="polite"><div class="stage-head"><strong id="stageTitle">LADDER</strong><span class="stage-status" id="stageStatus"></span></div><div class="visual" id="visual"></div><div id="interactiveControls"></div><div class="hint" id="hint"></div><div class="remaining-candidates hidden" id="remainingCandidates" aria-live="polite"><div class="remaining-head"><span>현재 남은 후보</span><strong id="remainingCount"></strong></div><div class="remaining-list" id="remainingList"></div></div><div class="all-results-row"><button class="all-results-btn" id="showAllBtn" type="button">바로 결과 보기</button></div><div class="result-block" id="resultBlock"><div class="result-kicker" id="resultKicker">뽑기 결과</div><ol class="winners" id="winners"></ol><div class="actions"><button class="again" id="repickBtn" type="button">전체에서 다시 뽑기</button><button class="exclude" id="excludeBtn" type="button">당첨자 제외하고 다시 뽑기</button></div></div></section>
-<div class="ad-slot" id="ad-after-result" aria-hidden="true"></div>
-
 </div><!-- /pickerArea -->
 <section class="tool-card" id="gameTools" hidden aria-labelledby="gameToolsTitle">
   <div class="tool-head"><div><h2 id="gameToolsTitle">게임 도구</h2><p>모임과 보드게임에 바로 써보세요.</p></div></div>
@@ -80,6 +78,28 @@
   <div class="tool-panel" data-panel="order" hidden><h3>순서 정하기</h3><p class="tool-desc">이름을 줄바꿈이나 쉼표로 구분하세요. 비워두면 1~8번으로 정해요.</p><textarea class="tool-textarea" id="orderNames" placeholder="참가자 이름을 입력하세요"></textarea><div class="tool-controls" style="margin-top:10px"><button class="tool-run" id="makeOrder" type="button">순서 섞기</button></div><div class="tool-result" id="orderResult" aria-live="polite">순서를 정해보세요</div></div>
   <div class="tool-panel" data-panel="team" hidden><h3>팀 나누기</h3><p class="tool-desc">참가자를 고르게 섞어 원하는 수의 팀으로 나눠요.</p><textarea class="tool-textarea" id="teamNames" placeholder="참가자 이름을 입력하세요"></textarea><div class="tool-controls" style="margin-top:10px"><label for="teamCount">팀 수</label><select id="teamCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><button class="tool-run" id="makeTeams" type="button">팀 나누기</button></div><div class="tool-result" id="teamResult" aria-live="polite">팀을 나눠보세요</div></div>
 </section>
+<div class="picker-result-ad" id="ad-after-result" hidden>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4925434492393378"
+       data-ad-slot="3957990405" data-ad-format="horizontal" data-full-width-responsive="false"></ins>
+</div>
+<script>
+  document.addEventListener("random-picker:result", () => {
+    const placement = document.getElementById("ad-after-result");
+    const unit = placement.querySelector("ins");
+    placement.hidden = false;
+    const observer = new MutationObserver(() => {
+      const status = unit.dataset.adStatus;
+      const filled = status === "filled" || status === "unfill-optimized";
+      placement.hidden = status === "unfilled";
+      placement.style.paddingTop = filled ? "150px" : "";
+      placement.style.paddingBottom = filled ? "28px" : "";
+    });
+    observer.observe(unit, {attributes: true, attributeFilter: ["data-ad-status"]});
+    if (!navigator.webdriver && !new URLSearchParams(location.search).has("qa")) {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  }, {once: true});
+</script>
 <section class="service-info" aria-label="서비스 안내">
   <div class="service-copy" data-copy="picker">
     <h2>이름·번호 랜덤뽑기 사용법</h2>
