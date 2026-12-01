@@ -4,6 +4,7 @@
   // so the visitor lands on the matching game or tool, ready to start.
   const TOOLS = { '#teams': 'team', '#team': 'team', '#order': 'order', '#dice': 'dice', '#coin': 'coin', '#yut': 'yut' };
   const METHODS = ['ladder', 'wheel', 'lot', 'pinball', 'race', 'capsule', 'slot', 'bomb'];
+  const korean = document.documentElement.lang === 'ko';
   function openTool(tool) {
     const trigger = document.getElementById('showTools');
     const tab = document.querySelector(`#gameTools [data-tool="${tool}"]`);
@@ -40,7 +41,7 @@
   }
   function openLinkedTool() {
     const method = location.hash.slice(1);
-    if (document.documentElement.lang === 'ko' && method === 'example-order') {
+    if (korean && method === 'example-order') {
       fillOrderExample();
       return;
     }
@@ -64,8 +65,13 @@
     const tab = openTool(tool);
     if (tab) focusAndScroll(tab, document.getElementById('gameTools'));
   }
-  document.querySelector('[data-example="number"]')?.addEventListener('click', fillNumberExample);
-  document.querySelector('[data-example="order"]')?.addEventListener('click', fillOrderExample);
+  const examples = document.querySelector('.picker-examples');
+  if (korean) {
+    examples?.querySelector('[data-example="number"]')?.addEventListener('click', fillNumberExample);
+    examples?.querySelector('[data-example="order"]')?.addEventListener('click', fillOrderExample);
+  } else {
+    examples?.remove();
+  }
   window.addEventListener('hashchange', openLinkedTool);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', openLinkedTool, {once: true});
