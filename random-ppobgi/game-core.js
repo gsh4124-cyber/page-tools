@@ -43,6 +43,7 @@ function validSettings(data){
   if(!Number.isInteger(data.totalPeople)||data.totalPeople<2||data.totalPeople>100||!Number.isInteger(data.pickCount)||data.pickCount<1||data.pickCount>100||!Number.isInteger(data.bombSeconds)||data.bombSeconds<15||data.bombSeconds>300||data.bombSeconds%15)return false;
   return typeof data.names==='string'&&typeof data.customResults==='string'&&data.names.length<=100000&&data.customResults.length<=100000;
 }
+window.randomPickerIndex = rand;
 window.RandomPickerSettings=Object.freeze({
  refreshLabels:refreshGameLabels,
 capture(){updateUI();return {version:1,method,inputMode,totalPeople:Number(totalPeople.value),names:names.value,pickCount:Number(pickCount.value),resultMode,customResults:customResults.value,bombTimerMode,bombSeconds:Number(bombSeconds.value)};},

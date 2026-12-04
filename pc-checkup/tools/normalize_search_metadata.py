@@ -103,7 +103,17 @@ for path in pages:
         symptom_nav = ('<nav class="symptom-checks" aria-labelledby="symptom-checks-title">'
                        '<h2 id="symptom-checks-title">휴대폰 증상별 검사</h2>'
                        f'<ul>{links}</ul></nav>')
-        text = text.replace('<div class="quick-rule">', symptom_nav + '<div class="quick-rule">', 1)
+        pc_symptoms = {
+            'keyboard.html': '키가 안 눌려요',
+            'mic.html': '마이크 입력이 없어요',
+            'display.html': '모니터 화면에 점이 보여요',
+        }
+        pc_links = ''.join(f'<li><a href="{url(lang, page).removeprefix(ORIGIN)}">{label}</a></li>'
+                           for page, label in pc_symptoms.items())
+        pc_symptom_nav = ('<nav class="symptom-checks" aria-labelledby="pc-symptom-checks-title">'
+                          '<h2 id="pc-symptom-checks-title">PC 증상별 검사</h2>'
+                          f'<ul>{pc_links}</ul></nav>')
+        text = text.replace('<div class="quick-rule">', pc_symptom_nav + symptom_nav + '<div class="quick-rule">', 1)
         text = re.sub(r'<div class="ad-slot" data-ad-slot="home-primary"[^>]*>[^<]*<span>[^<]*</span></div>', '', text, count=1)
         guide = Path(__file__).with_name('search_home_ko.html').read_text(encoding='utf-8')
         if 'id="device-guide"' not in text:

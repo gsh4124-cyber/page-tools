@@ -50,7 +50,7 @@
       if (!total) return;
       document.getElementById('numberTab')?.click();
       document.querySelector('.methods [data-method="wheel"]')?.click();
-      focusAndScroll(total, total.closest('#totalField'));
+      if (method === 'number') focusAndScroll(total, total.closest('#totalField'));
       return;
     }
     if (METHODS.includes(method)) {

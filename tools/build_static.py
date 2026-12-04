@@ -58,7 +58,7 @@ for path in root.rglob('*'):
 if product == 'random-ppobgi':
     number_url = f'{origin}/number/'
     number_title = '랜덤 번호 뽑기 | 중복 없이 번호 추첨 - 랜덤뽑기'
-    number_description = '1~30번에서 3명 뽑기 예시로 바로 시작하세요. 1번부터 지정한 번호까지의 참가자 중 원하는 인원을 중복 없이 추첨하고, 당첨자를 빼고 다시 뽑을 수 있어요.'
+    number_description = '시작 번호와 끝 번호, 뽑을 개수를 입력하면 중복 없이 바로 추첨해요. 1~30번에서 3개 뽑기 예시와 당첨 번호를 빼고 다시 뽑는 기능을 이용해 보세요.'
     number_page = (dist / 'index.html').read_text(encoding='utf-8')
     home_title = re.search(r'<title>([^<]+)</title>', number_page)[1]
     home_description = re.search(r'<meta name="description" content="([^"]+)"', number_page)[1]
@@ -67,21 +67,24 @@ if product == 'random-ppobgi':
     number_page = number_page.replace(f'property="og:url" content="{origin}/"', f'property="og:url" content="{number_url}"')
     number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
     number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
-    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '1~30번에서 3명을 뽑을 땐 아래 예시를 누르세요. 다른 범위라면 총 인원과 뽑을 인원을 바꿔서 시작하세요.', 1)
+    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '원하는 번호 범위에서 중복 없이 바로 뽑으세요.', 1)
     picker_end = '</div><!-- /pickerArea -->'
-    example_button = '<button type="button" data-example="number">'
+    section_switch = '<nav class="section-switch"'
+    example_button = '  <button type="button" data-example="number">예시 · 1~30번에서 3명 뽑기</button>\n'
     picker_copy = '  <div class="service-copy" data-copy="picker">'
     tools_copy = '  <div class="service-copy" data-copy="tools" hidden>'
-    require('index.html', picker_end, example_button, picker_copy, tools_copy)
+    require('index.html', picker_end, section_switch, example_button, picker_copy, tools_copy)
+    quick_number = (root / 'tools' / 'number-quick.html').read_text(encoding='utf-8')
+    number_page = number_page.replace(section_switch, quick_number + section_switch, 1)
+    number_page = number_page.replace('</head>', '<link rel="stylesheet" href="/number/quick.css">\n</head>', 1)
     number_guide = (root / 'tools' / 'number-guide.html').read_text(encoding='utf-8')
     number_page = number_page.replace(picker_end, number_guide + picker_end, 1)
-    number_page = number_page.replace(example_button, '<button id="number-draw-example" type="button" data-example="number">', 1)
+    number_page = number_page.replace(example_button, '', 1)
     copy_start = number_page.index(picker_copy)
     copy_end = number_page.index(tools_copy, copy_start)
     number_page = number_page[:copy_start] + number_page[copy_end:]
     number_page = number_page.replace('<a href="/number/">랜덤 번호 뽑기</a>', '')
-    number_page = number_page.replace('</body>', '<script src="/language-switch.js"></script><script src="/experience.js"></script></body>')
-    (dist / 'number').mkdir()
+    number_page = number_page.replace('</body>', '<script src="/language-switch.js"></script><script src="/experience.js"></script><script src="/number/quick.js" defer></script></body>')
     (dist / 'number' / 'index.html').write_text(number_page, encoding='utf-8')
     run('node', 'tools/split-locales.mjs', str(dist))
 else:
