@@ -16,6 +16,7 @@ LANGUAGE_NAMES = {'ko':'한국어','en':'English','ja':'日本語','es':'Españo
 DIRECTORY_STYLE = '''<style id="language-directory-style">
 .language-directory{margin-top:12px;text-align:start}.language-directory summary{width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-size:13px}.language-directory nav{display:flex;flex-wrap:wrap;gap:4px}.language-directory a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:10px;color:inherit;font-size:12px;text-decoration:none}.language-directory a:hover,.language-directory a:focus-visible{background:var(--line)}.language-directory a[aria-current]{font-weight:800;text-decoration:underline}
 #device-flow-guide .wrap{max-width:960px;text-align:start}#device-flow-guide p,#device-flow-guide dd{text-align:start;line-height:1.8;max-width:75ch}#device-flow-guide dd{margin:6px 0 20px;color:var(--muted)}#device-flow-guide dt{margin-top:20px;font-weight:750}#device-flow-guide ol,#device-flow-guide ul{padding-inline-start:1.4em;line-height:1.8}#device-flow-guide h2,#device-flow-guide h3{line-height:1.45;scroll-margin-top:100px}
+.check-next{margin-top:16px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:12px}.check-next summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:700}.check-next ol{margin:0 0 10px;padding-inline-start:1.4em;line-height:1.6}.check-next li+li{margin-top:6px}.check-next a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 </style>'''
 KOREAN_TOOL_TITLES = {
     'keyboard.html': '키보드 입력 테스트 | 키 인식·동시입력 확인',
@@ -24,6 +25,26 @@ KOREAN_TOOL_TITLES = {
     'speaker.html': '스피커·헤드폰 좌우 테스트 | 왼쪽·오른쪽 소리 확인',
     'mic.html': '마이크 테스트 | 실시간 입력 음량·파형 확인',
     'webcam.html': '웹캠·카메라 테스트 | 영상·해상도 확인',
+}
+KOREAN_NEXT_CHECKS = {
+    'keyboard.html': ('키가 인식되지 않나요?', (
+        '검사 영역을 한 번 누른 뒤, 반응하지 않은 키를 다른 키와 함께 누르지 말고 하나씩 확인하세요.',
+        '외장 키보드라면 다시 연결한 뒤 같은 키를 눌러 보세요. 가능하면 다른 USB 포트 또는 다른 키보드로 비교하세요.')),
+    'mouse.html': ('한 번 눌렀는데 입력이 두 번 잡히나요?', (
+        '검사 영역에서 왼쪽 버튼을 한 번씩 간격을 두고 눌러 숫자가 1씩 올라가는지 확인하세요.',
+        '같은 증상이 반복되면 무선 마우스의 배터리나 수신기 연결을 확인하고, 다른 포트에서 다시 검사하세요.')),
+    'display.html': ('화면에 점이나 얼룩이 보이나요?', (
+        '검정·흰색·빨강·초록·파랑 화면을 차례로 띄워 같은 위치에서 계속 보이는지 확인하세요.',
+        '화면 표면의 먼지를 확인한 뒤, 가능하면 다른 입력이나 케이블에서도 같은 위치에 나타나는지 비교하세요.')),
+    'speaker.html': ('소리가 없거나 한쪽만 들리나요?', (
+        '기기의 소리 설정에서 테스트하려는 스피커나 헤드폰을 출력 장치로 선택하고 음소거를 확인하세요.',
+        '좌우 밸런스를 가운데로 맞춘 뒤 왼쪽·오른쪽을 각각 다시 재생하세요.')),
+    'mic.html': ('마이크 입력이 잡히지 않나요?', (
+        '기기의 소리 설정에서 테스트할 마이크를 입력 장치로 선택하고 마이크의 음소거를 확인하세요.',
+        '브라우저의 마이크 권한을 확인한 뒤 검사를 다시 시작하세요. 표시된 장치 이름과 말할 때 파형을 함께 확인하세요.')),
+    'webcam.html': ('카메라 화면이 검게 나오나요?', (
+        '카메라 가림막을 열고 영상 통화 앱처럼 카메라를 사용하는 다른 프로그램을 닫으세요.',
+        '브라우저의 카메라 권한을 확인한 뒤 다시 시작하세요. 카메라가 여러 개면 목록에서 테스트할 장치를 선택하세요.')),
 }
 PRIVACY_LABELS = {'ko':'개인정보처리방침','en':'Privacy Policy','ja':'プライバシーポリシー',
                   'es':'Privacidad','de':'Datenschutz','fr':'Confidentialité','pt':'Privacidade',
@@ -149,6 +170,16 @@ for path in pages:
     if lang == 'ko' and path.name in KOREAN_TOOL_TITLES:
         page_title = KOREAN_TOOL_TITLES[path.name] + ' - DEVICE CHECKUP'
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
+        title, steps = KOREAN_NEXT_CHECKS[path.name]
+        items = ''.join(f'<li>{escape(step)}</li>' for step in steps)
+        next_check = (f'<details class="check-next"><summary>{escape(title)}</summary><ol>{items}</ol>'
+                      '<a href="/checkup#checklist">PC 전체 점검에 결과 기록</a></details>')
+        text, inserted = re.subn(
+            r'(<section\b[^>]*\bclass="toolbox"[^>]*>[\s\S]*?)(</section>)',
+            lambda match: match[1] + next_check + match[2], text, count=1,
+        )
+        if inserted != 1:
+            raise RuntimeError(f'Missing tool result area for {rel}')
     summary = VisibleSummary()
     summary.feed(text)
     title = ' '.join(''.join(summary.parts['title']).split())
@@ -190,6 +221,7 @@ last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
 last_modified[ORIGIN+'/mobile'] = '2026-12-01'
+last_modified.update({url('ko', page): '2026-12-04' for page in KOREAN_NEXT_CHECKS})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)

@@ -258,10 +258,25 @@
     ['comfort', {name:'위로', verses:[['Ps',34,18],['Matt',11,28],['Ps',23,4]]}],
     ['prayer', {name:'기도', verses:[['Matt',6,9],['Matt',7,7],['Rom',8,26]]}]
   ]);
+  const recentTopicKey='bible-reader-recent-memory-topic-v1';
+  const recentTopicLink=el('a','memory-recent-topic');
+  recentTopicLink.hidden=true;
+  document.querySelector('.reader-intro')?.append(recentTopicLink);
+
+  function renderRecentTopic(){
+    const id=window.BibleStorage.getItem(recentTopicKey);
+    const topic=topicPractices.get(id);
+    recentTopicLink.hidden=!topic||lang()!=='ko';
+    if(!topic) return;
+    recentTopicLink.href=`/?v=krv1961&memory-topic=${id}`;
+    recentTopicLink.textContent=`최근 연습 다시 열기 · ${topic.name}`;
+  }
+  renderRecentTopic();
   let dialog = null, opener = null;
   function close() { if (dialog?.open) dialog.close(); }
-  function open(event,mode='exam',topic=null) {
+  function open(event,mode='exam',topicId=null) {
     if(dialog?.open)return;
+    const topic=topicPractices.get(topicId);
     opener=event?.currentTarget||document.activeElement;
     const l=labels(lang()),chapter=Number(state.chapter);
     const source=[...root.querySelectorAll('.verse[data-verse]')].map(row=>({bookIndex:Number(state.bookIndex),chapter,verse:Number(row.dataset.verse),text:row.querySelector('.verse-text')?.textContent?.trim()||'',selected:row.classList.contains('multi-selected')})).filter(row=>row.verse&&row.text);
@@ -553,7 +568,13 @@
       content.append(study,help,startButton);syncMode();refresh();if(collectionRefs.length)loadCollection();content.scrollTop=0;syncViewport();
       if(dialog.open){if(suspendedAttempt){content.scrollTop=0;content.querySelector('.memory-setup-resume')?.focus({preventScroll:true});}else if(topic){studyTitle.focus();}else{rangePickers[0].trigger.focus({preventScroll:true});bookField.scrollIntoView({block:'nearest',behavior:'instant'});}}
     }
-    function begin(items=activeRows(),isReview=false){suspendedAttempt=null;attemptActive=true;++bookLoadRun;attemptRows=items.slice();draftAnswers=Array(items.length).fill('');reviewOnly=isReview;practiceShown=true;practiceConfirmed=new Set();practiceUndo.clear();started=performance.now();session=createSession(attemptRows,config.view);showUnit();}
+    function begin(items=activeRows(),isReview=false){
+      if(topic&&!isReview&&config.mode==='practice'){
+        window.BibleStorage.setItem(recentTopicKey,topicId);
+        renderRecentTopic();
+      }
+      suspendedAttempt=null;attemptActive=true;++bookLoadRun;attemptRows=items.slice();draftAnswers=Array(items.length).fill('');reviewOnly=isReview;practiceShown=true;practiceConfirmed=new Set();practiceUndo.clear();started=performance.now();session=createSession(attemptRows,config.view);showUnit();
+    }
     function showUnit(){
       phase='attempt';moveClose(header);
       context.textContent=config.mode==='practice'?`${version} · ${l.practiceTitle}`:reviewOnly?`${version} · ${l.review}`:version;dock.replaceChildren();dock.hidden=false;content.classList.toggle('memory-chapter-view',config.view==='chapter');
@@ -731,8 +752,8 @@
   }).observe(bar.parentElement);
   function updateAvailability(){const ready=!!root.querySelector('.verse-text')&&!!document.querySelector('#status')?.hidden,l=labels(lang());for(const [button,label] of [[menuButton,l.title],[practiceMenuButton,l.practiceTitle],[toolbarButton,l.title]]){button.disabled=!ready;button.title=ready?label:l.unavailable;}}
   new MutationObserver(updateAvailability).observe(root,{childList:true});updateAvailability();
-  const requestedTopic=topicPractices.get(new URLSearchParams(location.search).get('memory-topic'));
-  if(requestedTopic){
+  const requestedTopic=new URLSearchParams(location.search).get('memory-topic');
+  if(topicPractices.has(requestedTopic)){
     const status=document.querySelector('#status');
     const observer=new MutationObserver(openTopicWhenReady);
     observer.observe(root,{childList:true,subtree:true});
@@ -745,5 +766,5 @@
       open(null,'practice',requestedTopic);
     }
   }
-  new MutationObserver(()=>{const l=labels(lang());document.querySelectorAll('.memory-menu-button,.verse-multi-memory').forEach(b=>b.textContent=l.title);practiceMenuButton.textContent=l.practiceTitle;labelToolbarButton();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(()=>{const l=labels(lang());document.querySelectorAll('.memory-menu-button,.verse-multi-memory').forEach(b=>b.textContent=l.title);practiceMenuButton.textContent=l.practiceTitle;labelToolbarButton();renderRecentTopic();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

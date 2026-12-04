@@ -34,3 +34,4 @@
 #number-quick-winners { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 #number-quick-winners li { padding: 8px 12px; border-radius: 10px; background: var(--soft2); font-weight: 800; }
 #number-quick-error { color: #a12618; font-weight: 750; }
+#number-quick-copy-status:empty { margin: 0; }

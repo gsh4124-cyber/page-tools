@@ -59,7 +59,29 @@ function css(){if(byId('pickerExperienceStyle'))return;const s=document.createEl
 .picker-experience-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.picker-experience-row select{flex:1;min-width:150px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--soft2);padding:0 10px}.picker-mini-btn{height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-weight:850}.picker-result-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.picker-result-tools button{flex:1;min-width:120px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;padding:10px 12px;font:inherit;font-size:13px;font-weight:850}.picker-history{margin-top:16px;border-top:1px solid rgba(100,80,60,.12);padding-top:13px}.picker-history-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.picker-history h3{margin:0;font-size:14px}.picker-history-head .picker-mini-btn{font-size:13px;font-weight:800;padding:0 11px;color:var(--muted)}.picker-history-list{display:grid;gap:7px;margin-top:9px}.picker-history-item{font-size:12px;line-height:1.45;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.6);word-break:break-word}.picker-record-btn.recording{background:#8f2d2d!important;color:#fff!important;border-color:#8f2d2d!important}.picker-record-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e54848;margin-right:5px;vertical-align:1px}.picker-record-note{font-size:11px;color:var(--muted);margin-top:5px}@media(max-width:520px){.picker-experience-row{display:grid;grid-template-columns:1fr 1fr}.picker-experience-row select{grid-column:1/-1;width:100%}.picker-result-tools{display:grid;grid-template-columns:1fr 1fr}.picker-result-tools button{min-width:0}}`;
 document.head.append(s)}
 function toast(text){const el=byId('toast');if(!el)return;el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1300)}
-async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch{try{const x=document.createElement('textarea');x.value=text;x.style.position='fixed';x.style.opacity='0';document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch{return false}}}
+async function copy(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch{
+    const field=document.createElement('textarea'),previous=document.activeElement;
+    field.value=text;
+    field.readOnly=true;
+    field.style.position='fixed';
+    field.style.opacity='0';
+    try{
+      document.body.append(field);
+      field.select();
+      return document.execCommand('copy');
+    }catch{
+      return false;
+    }finally{
+      field.remove();
+      previous?.focus({preventScroll:true});
+    }
+  }
+}
+window.RandomPickerCopyText = copy;
 function currentResultText(){const kick=byId('resultKicker')?.textContent?.trim();const rows=[...(winners()?.querySelectorAll('li')||[])].map(x=>x.textContent.trim()).filter(Boolean);return [kick,...rows].filter(Boolean).join('\n')}
 function historyText(item){
  if(!Array.isArray(item.results))return `${item.title||'Result'} · ${String(item.text||'').replace(/\n/g,' / ')}`;

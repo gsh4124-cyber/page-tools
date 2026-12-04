@@ -9,12 +9,14 @@
   const summary = byId('number-quick-summary');
   const winners = byId('number-quick-winners');
   const exclude = byId('number-quick-exclude');
+  const copyStatus = byId('number-quick-copy-status');
   const drawn = new Set();
 
   function clearResults() {
     drawn.clear();
     result.hidden = true;
     error.hidden = true;
+    copyStatus.textContent = '';
   }
 
   function draw(keepPrevious) {
@@ -50,6 +52,7 @@
     }
     winners.replaceChildren(items);
     result.hidden = false;
+    copyStatus.textContent = '';
     summary.textContent = `당첨 번호 ${amount}개 · 남은 후보 ${pool.length}개`;
     exclude.disabled = pool.length < amount;
   }
@@ -58,6 +61,15 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     draw(false);
+  });
+  byId('number-quick-copy').addEventListener('click', async () => {
+    const firstWinner = winners.firstElementChild;
+    if (!firstWinner || result.hidden) return;
+    const text = Array.from(winners.children, item => item.textContent).join('\n');
+    const copied = await window.RandomPickerCopyText(text);
+    if (result.hidden || winners.firstElementChild !== firstWinner) return;
+    copyStatus.textContent = copied ? '이번 당첨 번호를 한 줄에 하나씩 복사했어요.'
+      : '복사하지 못했어요. 당첨 번호를 선택해 직접 복사해 주세요.';
   });
   byId('number-draw-example').addEventListener('click', () => {
     form.reset();

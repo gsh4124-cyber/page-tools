@@ -241,3 +241,12 @@ body.verse-multi-selecting:has(.verse-multi-memory){padding-bottom:max(92px,var(
 .memory-leave-confirm :focus-visible{outline:2px solid var(--muted);outline-offset:2px}
 :root[data-theme=dark] .memory-leave-confirm{--memory-wrong-fg:#ffb4ab}
 @media(max-width:480px){.memory-leave-actions{grid-template-columns:minmax(0,1fr)}}
+.memory-recent-topic:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
