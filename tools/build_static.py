@@ -68,6 +68,17 @@ if product == 'random-ppobgi':
     number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
     number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
     number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '1~30번에서 3명을 뽑을 땐 아래 예시를 누르세요. 다른 범위라면 총 인원과 뽑을 인원을 바꿔서 시작하세요.', 1)
+    picker_end = '</div><!-- /pickerArea -->'
+    example_button = '<button type="button" data-example="number">'
+    picker_copy = '  <div class="service-copy" data-copy="picker">'
+    tools_copy = '  <div class="service-copy" data-copy="tools" hidden>'
+    require('index.html', picker_end, example_button, picker_copy, tools_copy)
+    number_guide = (root / 'tools' / 'number-guide.html').read_text(encoding='utf-8')
+    number_page = number_page.replace(picker_end, number_guide + picker_end, 1)
+    number_page = number_page.replace(example_button, '<button id="number-draw-example" type="button" data-example="number">', 1)
+    copy_start = number_page.index(picker_copy)
+    copy_end = number_page.index(tools_copy, copy_start)
+    number_page = number_page[:copy_start] + number_page[copy_end:]
     number_page = number_page.replace('<a href="/number/">랜덤 번호 뽑기</a>', '')
     number_page = number_page.replace('</body>', '<script src="/language-switch.js"></script><script src="/experience.js"></script></body>')
     (dist / 'number').mkdir()
