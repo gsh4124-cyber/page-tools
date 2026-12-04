@@ -54,6 +54,48 @@ try{
       for(const link of links)assert.equal((await context.request.get(base+link)).status(),200,`${route} broken link ${link}`);
      }
      if(engine==='chromium'&&width===320&&['lots','pinball','race','capsule','slot','bomb','guide/fair-draw','guide/classroom'].includes(route))await page.screenshot({path:path.join(output,`${route.replaceAll('/','-')}-mobile.png`),fullPage:true});
+     if(route==='team'){
+      const demo=page.getByRole('button',{name:'12명으로 바로 해보기',exact:true});
+      const names=page.getByLabel('참가자 이름',{exact:true});
+      const teamCount=page.getByLabel('팀 수',{exact:true});
+      const submit=page.getByRole('button',{name:'명단으로 팀 나누기',exact:true});
+      const results=page.locator('#team-page-groups');
+      const capture=engine==='chromium'&&width===320;
+      if(capture){
+       await page.setViewportSize({width:480,height:790});
+       await page.screenshot({path:path.join(output,'team-demo-before.png')});
+       await page.setViewportSize({width,height:850});
+      }
+      const box=await demo.boundingBox();
+      assert(box&&box.height>=44&&box.y+box.height<600,`team example is outside the first screen at ${width}`);
+      await submit.click();
+      assert.equal(await names.getAttribute('aria-invalid'),'true');
+      const participants=['<b>참가자</b>',...Array.from({length:12},(_,index)=>'검수 '+(index+1))];
+      const draft=participants.join('\n');
+      await names.fill(draft);
+      await teamCount.selectOption('4');
+      await demo.click();
+      assert.equal(new URL(page.url()).pathname,'/team/');
+      await results.locator('li').last().waitFor({state:'visible'});
+      assert.deepEqual(await results.locator('ul').evaluateAll(lists=>lists.map(list=>list.children.length)),[4,4,4]);
+      assert.equal(await names.evaluate(field=>field.value),draft);
+      assert.equal(await teamCount.evaluate(field=>field.value),'4');
+      if(capture){
+       await names.fill('');
+       await teamCount.selectOption('3');
+       await page.setViewportSize({width:480,height:790});
+       await page.evaluate(()=>window.scrollTo(0,0));
+       await page.screenshot({path:path.join(output,'team-demo-after.png')});
+       await page.setViewportSize({width,height:850});
+       await names.fill(draft);
+      }
+      await teamCount.selectOption('3');
+      await submit.click();
+      assert.deepEqual(await results.locator('ul').evaluateAll(lists=>lists.map(list=>list.children.length)),[5,4,4]);
+      assert.deepEqual((await results.locator('li').allTextContents()).sort(),participants.sort());
+      assert.equal(await results.locator('li b').count(),0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     }
      if(route==='guide/classroom'){
       const start=page.getByRole('link',{name:'발표자 뽑기 시작',exact:true});
       assert.equal(await page.locator('h1').innerText(),'수업 발표자 랜덤 뽑기');
