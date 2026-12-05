@@ -1,6 +1,9 @@
 .number-quick { margin: 0 0 24px; padding: clamp(16px, 4vw, 24px); color: var(--text); }
 .number-quick h2 { margin: 0 0 16px; font-size: 1.2rem; }
-.number-quick-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.number-quick-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 620px) {
+  .number-quick-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .number-quick-fields label { font-size: .875rem; font-weight: 750; }
 .number-quick-fields input {
   display: block;
@@ -33,5 +36,8 @@
 #number-quick-result { margin-top: 16px; border-top: 1px solid var(--line); }
 #number-quick-winners { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 #number-quick-winners li { padding: 8px 12px; border-radius: 10px; background: var(--soft2); font-weight: 800; }
+#number-quick-reserve h3 { margin: 16px 0 6px; font-size: 1rem; }
+#number-quick-reserves { padding-inline-start: 24px; margin: 0 0 14px; }
+#number-quick-reserves li { padding: 3px 0; font-weight: 750; }
 #number-quick-error { color: #a12618; font-weight: 750; }
 #number-quick-copy-status:empty { margin: 0; }

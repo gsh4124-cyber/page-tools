@@ -58,7 +58,7 @@ for path in root.rglob('*'):
 if product == 'random-ppobgi':
     number_url = f'{origin}/number/'
     number_title = '랜덤 번호 뽑기 | 중복 없이 번호 추첨 - 랜덤뽑기'
-    number_description = '시작 번호와 끝 번호, 뽑을 개수를 입력하면 중복 없이 바로 추첨해요. 1~30번에서 3개 뽑기 예시와 당첨 번호를 빼고 다시 뽑는 기능을 이용해 보세요.'
+    number_description = '원하는 번호 범위에서 당첨 번호와 예비 번호를 중복 없이 뽑으세요. 예비 순서를 확인하고 당첨 목록과 남은 후보 수가 담긴 추첨 기록을 복사할 수 있어요.'
     number_page = (dist / 'index.html').read_text(encoding='utf-8')
     home_title = re.search(r'<title>([^<]+)</title>', number_page)[1]
     home_description = re.search(r'<meta name="description" content="([^"]+)"', number_page)[1]
@@ -67,7 +67,7 @@ if product == 'random-ppobgi':
     number_page = number_page.replace(f'property="og:url" content="{origin}/"', f'property="og:url" content="{number_url}"')
     number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
     number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
-    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '원하는 번호 범위에서 중복 없이 바로 뽑으세요.', 1)
+    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '당첨 번호와 예비 순번을 한 번에 정하고 추첨 기록을 복사하세요.', 1)
     picker_end = '</div><!-- /pickerArea -->'
     section_switch = '<nav class="section-switch"'
     example_button = '  <button type="button" data-example="number">예시 · 1~30번에서 3명 뽑기</button>\n'

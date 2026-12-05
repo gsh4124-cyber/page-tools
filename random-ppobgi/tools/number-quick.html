@@ -4,9 +4,10 @@
     <div class="number-quick-fields">
       <label>시작 번호 <input id="number-quick-start" type="number" value="1" min="-1000000000" max="1000000000" step="1" required></label>
       <label>끝 번호 <input id="number-quick-end" type="number" value="30" min="-1000000000" max="1000000000" step="1" required></label>
-      <label>뽑을 개수 <input id="number-quick-count" type="number" value="3" min="1" max="100" step="1" required></label>
+      <label>당첨 개수 <input id="number-quick-count" type="number" value="3" min="1" max="100" step="1" required></label>
+      <label>예비 개수 (선택) <input id="number-quick-reserve-count" type="number" value="0" min="0" max="99" step="1"></label>
     </div>
-    <p id="number-quick-help">후보는 최대 10만 개예요. 한 번에 최대 100개를 뽑을 수 있어요.</p>
+    <p id="number-quick-help">후보는 최대 10만 개, 당첨과 예비는 합쳐서 최대 100개예요. 예비는 포기자가 나올 때 뽑힌 순서대로 승계해요.</p>
     <div class="number-quick-actions">
       <button type="submit" class="primary">번호 뽑기</button>
       <button type="button" id="number-draw-example">예시 · 1~30번 중 3개</button>
@@ -16,8 +17,13 @@
   <div id="number-quick-result" hidden>
     <p id="number-quick-summary" role="status"></p>
     <ol id="number-quick-winners" aria-label="당첨 번호"></ol>
+    <section id="number-quick-reserve" aria-labelledby="number-quick-reserve-title" hidden>
+      <h3 id="number-quick-reserve-title">예비 당첨 순서</h3>
+      <ol id="number-quick-reserves"></ol>
+    </section>
     <div class="number-quick-actions">
       <button type="button" id="number-quick-copy">당첨 번호 복사</button>
+      <button type="button" id="number-quick-copy-record">추첨 기록 복사</button>
       <button type="button" id="number-quick-exclude">당첨 번호 빼고 다시 뽑기</button>
       <button type="button" id="number-quick-repeat">전체에서 다시 뽑기</button>
     </div>
