@@ -117,3 +117,12 @@ Speak or clap\. The result is judged automatically when input response is detect
 
 The test closes automatically when the area below the top exit bar reaches 100%\.
 - | - | Der Test schließt automatisch, wenn der Bereich unter der oberen Leiste 100 % erreicht. | Le test se ferme lorsque la zone sous la barre supérieure atteint 100 %. | O teste fecha quando a área abaixo da barra superior chega a 100%. | Il test si chiude quando l’area sotto la barra superiore raggiunge il 100%. | De test sluit zodra het gebied onder de bovenste balk 100% is. | Tes menutup saat area di bawah bilah atas mencapai 100%. | Bài kiểm tra tự đóng khi vùng dưới thanh trên cùng đạt 100%. | - | -
+
+hold Fn and press the secondary-function key\.
+Fnを押したまま補助機能キーを押してください。 | mantén Fn y pulsa la tecla de función secundaria. | Fn halten und die Taste mit Zweitfunktion drücken. | maintenez Fn et appuyez sur la touche de fonction secondaire. | segure Fn e pressione a tecla de função secundária. | tieni premuto Fn e premi il tasto con funzione secondaria. | houd Fn ingedrukt en druk op de toets met tweede functie. | tahan Fn lalu tekan tombol fungsi kedua. | giữ Fn và nhấn phím chức năng phụ. | 按住 Fn，再按带第二功能的键。 | удерживайте Fn и нажмите клавишу с дополнительной функцией.
+
+normal physical-key test\.
+通常のキーテストです。 | prueba normal de teclas. | normaler Tastentest. | test normal des touches. | teste normal de teclas. | test normale dei tasti. | normale toetsentest. | tes tombol biasa. | kiểm tra phím thông thường. | 普通按键测试。 | обычная проверка клавиш.
+
+Fn check(?=[ '])
+Fn組み合わせ確認 | Comprobar combinación Fn | Fn-Kombination prüfen | Vérifier combinaison Fn | Verificar combinação Fn | Verifica combinazione Fn | Fn-combinatie controleren | Periksa kombinasi Fn | Kiểm tra tổ hợp Fn | Fn 组合检查 | Проверка комбинации Fn

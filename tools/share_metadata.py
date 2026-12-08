@@ -13,7 +13,7 @@ def _meta(html, attr, name):
     return unescape(value[1]) if value else ''
 
 
-def add_share_metadata(dist, origin, verbatim=()):
+def add_share_metadata(dist, origin, verbatim=(), theme=None):
     dist = Path(dist)
     if not (dist / 'og-image.png').is_file():
         raise RuntimeError(f'{dist}: og-image.png is missing')
@@ -34,6 +34,9 @@ def add_share_metadata(dist, origin, verbatim=()):
                   ('name', 'twitter:card', 'summary_large_image')]
         if _meta(html, 'property', 'og:image') in ('', image):
             wanted += [('property', 'og:image:width', '1200'), ('property', 'og:image:height', '630')]
+        color = theme and theme(page.relative_to(dist))
+        if color:
+            wanted.append(('name', 'theme-color', color))
         tags = ''.join(f'<meta {attr}="{key}" content="{escape(value, quote=True)}">'
                        for attr, key, value in wanted if value and not _meta(html, attr, key))
         if tags:

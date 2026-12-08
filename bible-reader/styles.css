@@ -1,6 +1,6 @@
 :root {
-  --bg: #f7f5f0; --panel: rgba(255,255,255,.88); --text: #24231f; --muted: #777268; --line: #ddd8ce;
-  --hover: #eee9df; --verse-number: #9a8e7d; --reader-width: 1080px; --font-size: 21px; --line-height: 1.9;
+  --bg: #f7f5f0; --panel: rgba(255,255,255,.88); --text: #24231f; --muted: #69645a; --line: #ddd8ce;
+  --hover: #eee9df; --verse-number: #776c5c; --reader-width: 1080px; --font-size: 21px; --line-height: 1.9;
 }
 :root[data-theme="dark"] { --bg:#151617; --panel:rgba(28,29,30,.92); --text:#eeeae2; --muted:#a9a49a; --line:#393a3b; --hover:#27292a; --verse-number:#8e887e; }
 * { box-sizing:border-box; }
@@ -49,7 +49,8 @@ main { padding:26px 24px 68px; }
 .chapter-heading { text-align:center; margin:0 0 25px; }
 h1 { margin:0; font-family:Georgia,"Noto Serif KR","Batang",serif; font-size:clamp(30px,3vw,42px); font-weight:600; letter-spacing:-.04em; }
 .status { color:var(--muted); text-align:center; padding:32px 0; }
-.status.error { color:#b55151; }
+.status.error { color:#b04848; }
+:root[data-theme="dark"] .status.error { color:#f0a0a0; }
 .verses { padding-inline:34px; font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; font-size:var(--font-size); line-height:var(--line-height); letter-spacing:-.012em; word-break:keep-all; }
 html[lang="en"] .verses,html[lang="fr"] .verses,html[lang="de"] .verses,html[lang="pt"] .verses,html[lang="la"] .verses,html[lang="ru"] .verses { font-family:Georgia,"Times New Roman",serif; word-break:normal; letter-spacing:0; }
 .verse { position:relative; margin:0 0 11px; padding:3px 10px 3px 42px; border-radius:8px; transition:background .25s ease,box-shadow .25s ease; }
@@ -81,7 +82,7 @@ html[lang="ko"] .verse.copied::after { content:"복사됨"; }
 .chapter-nav { display:flex; justify-content:space-between; gap:18px; margin-top:54px; padding-top:22px; border-top:1px solid var(--line); }
 .chapter-nav button { padding:11px 16px; }
 footer { max-width:960px; margin:0 auto; padding:28px 24px 54px; color:var(--muted); text-align:center; font-size:12px; line-height:1.7; }
-.source-note { opacity:.8; }
+.source-note { opacity:1; }
 .reader-intro { margin:0 auto 22px; text-align:center; }
 .reader-intro h1 { font:700 clamp(21px,3vw,28px)/1.35 system-ui,sans-serif; letter-spacing:-.02em; }
 .reader-intro p { max-width:650px; margin:8px auto 0; color:var(--muted); font-size:14px; line-height:1.65; }

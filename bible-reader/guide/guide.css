@@ -2,3 +2,6 @@
 
 .manual-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block-start:32px}
 .manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+
+article li>a:only-child{padding-block:3px}
+article p>a:only-child:not(.button){padding-block:3px}

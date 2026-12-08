@@ -33,7 +33,7 @@ finally:
 for name in ['expand_batch2', 'append_cn_ru', 'normalize_generated_structure',
              'normalize_generated_keyboard', 'normalize_display_colors',
              'inject_language_ux', 'localize_korean_ui', 'finalize_keyboard_help',
-             'normalize_navigation_order', 'normalize_search_metadata', 'polish_ui', 'validate_dist']:
+             'normalize_navigation_order', 'normalize_search_metadata', 'polish_ui', 'polish_access', 'validate_dist']:
     subprocess.run([sys.executable, str(TOOLS / (name + '.py'))], check=True)
 
 subprocess.run(['node', 'tools/validate-mobile-media.mjs', *[str(p) for p in sorted((ROOT/'dist').rglob('mobile.js'))]], check=True)
@@ -81,7 +81,8 @@ shutil.copytree(ROOT / 'about', dist / 'about', dirs_exist_ok=True)
 # Keep it outside the translated 117-page app and sitemap validation contract.
 shutil.copyfile(ROOT / '404.html', dist / '404.html')
 shutil.copyfile(ROOT / 'og-image.png', dist / 'og-image.png')
-add_share_metadata(dist, 'https://pc-checkup.pages.dev', verbatim=('refundproof', 'proofrail', 'finalcheck'))
+add_share_metadata(dist, 'https://pc-checkup.pages.dev', verbatim=('refundproof', 'proofrail', 'finalcheck'),
+                   theme=lambda page: '#f5f3ee' if page.parts[0] in {'about', 'privacy'} else '#0b0f14')
 # Content-addressed /static/ URLs replace the old per-revision ?v= cache-buster.
 # Legacy contest URLs above are kept verbatim (see LEGACY_HOST_BOUNDARY.md).
 fingerprint_assets(dist, verbatim=('refundproof', 'proofrail', 'finalcheck'))

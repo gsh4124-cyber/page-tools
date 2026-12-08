@@ -98,6 +98,7 @@ else:
         html = html.replace('</head>', '<link rel="stylesheet" href="/bottom-ad.css">\n</head>', 1)
         html = html.replace('</footer>', '</footer>\n' + ad, 1)
         page.write_text(html, encoding='utf-8')
-add_share_metadata(dist, origin)
+# The Bible reader switches themes itself, so only Random Picker declares a bar colour.
+add_share_metadata(dist, origin, theme=(lambda page: '#f4f0e8') if product == 'random-ppobgi' else None)
 fingerprint_assets(dist)
 write_metadata(product, dist)

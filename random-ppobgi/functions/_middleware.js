@@ -56,6 +56,8 @@ function cleanEscapedNewline(text){
 function localizedApp(response,lang){
   const canonical=hrefFor(lang);
   const locale=lang==='zh'?'zh_CN':lang==='pt'?'pt_BR':lang==='ar'?'ar_AR':lang;
+  const brand=title[lang].split(' | ')[0];
+  const schema=JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:brand,url:canonical,description:desc[lang],applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:lang,isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}});
   const init=`<script>window.__RANDOM_PICKER_LANG__=${JSON.stringify(lang)};<\/script><script src="/locales/${lang}.js"><\/script>`;
   const runtime='<script src="/i18n-v2.js"><\/script><script src="/language-switch.js"><\/script><script src="/experience.js"><\/script>';
   return new HTMLRewriter()
@@ -68,6 +70,11 @@ function localizedApp(response,lang){
     .on('meta[name="description"]',{element(el){el.setAttribute('content',desc[lang]);}})
     .on('link[rel="canonical"]',{element(el){el.setAttribute('href',canonical);}})
     .on('meta[property="og:locale"]',{element(el){el.setAttribute('content',locale);}})
+    .on('script[type="application/ld+json"]:not([id])',{element(el){el.setInnerContent(schema,{html:true});}})
+    .on('h1.logo',{element(el){el.setInnerContent(brand);}})
+    .on('meta[property="og:site_name"]',{element(el){el.setAttribute('content',brand);}})
+    .on('meta[property="og:image:alt"]',{element(el){el.setAttribute('content',brand);}})
+    .on('meta[name="twitter:image:alt"]',{element(el){el.setAttribute('content',brand);}})
     .on('meta[property="og:title"]',{element(el){el.setAttribute('content',title[lang]);}})
     .on('meta[property="og:description"]',{element(el){el.setAttribute('content',desc[lang]);}})
     .on('meta[property="og:url"]',{element(el){el.setAttribute('content',canonical);}})
@@ -127,6 +134,8 @@ export async function onRequest(context) {
   let lang=url.searchParams.get('lang')||'ko';
   if(!supported.has(lang))lang='ko';
   if(lang==='ko')return response;
+  const brand=title[lang].split(' | ')[0];
+  const schema=JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:brand,url:canonical,description:desc[lang],applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:lang,isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}});
   const init=`<script>window.__RANDOM_PICKER_LANG__=${JSON.stringify(lang)};<\/script><script src="/info-i18n.js"><\/script>`;
   return new HTMLRewriter()
     .on('html',{element(el){el.setAttribute('lang',lang);if(lang==='ar')el.setAttribute('dir','rtl');}})
