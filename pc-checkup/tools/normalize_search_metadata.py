@@ -127,7 +127,7 @@ for path in pages:
     directory += '</nav></details>'
     text = text.replace('</footer>', privacy + directory + '</footer>', 1)
     text = text.replace('</head>', DIRECTORY_STYLE + '</head>', 1)
-    text, linked = re.subn(r'<link[^>]*href="(?:\.\./)?styles\.css[^>]*>', lambda match: FONT_LINK + match[0], text, count=1)
+    text, linked = re.subn(r'<link[^>]*href="(?:\.\./)?styles\.css[^>]*>', lambda match: FONT_LINK + match[0], text, count=1)
     if linked != 1:
         raise RuntimeError(f'Missing stylesheet: {rel}')
     if lang == 'ko' and path.name == 'index.html':
