@@ -81,11 +81,9 @@ for lang in RUNTIME_LOCALES:
         script = ROOT / lang / name
         script.write_text(localize_runtime(script.read_text(encoding='utf-8'), lang), encoding='utf-8', newline='\n')
 
-# Text appears in a system font first; the web font must not hold back the first screen.
+# Request the web font next to the page styles instead of after them (it used to be an @import).
 FONT_CSS = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'
-FONT_LINKS = (f'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
-              f'<link rel="stylesheet" href="{FONT_CSS}" media="print" onload="this.media=\'all\'">'
-              f'<noscript><link rel="stylesheet" href="{FONT_CSS}"></noscript>')
+FONT_LINK = f'<link rel="stylesheet" href="{FONT_CSS}">'
 
 pages = sorted(ROOT.rglob('*.html'))
 canonical_urls = []
@@ -128,7 +126,10 @@ for path in pages:
                       f'{LANGUAGE_NAMES[other]}</a>')
     directory += '</nav></details>'
     text = text.replace('</footer>', privacy + directory + '</footer>', 1)
-    text = text.replace('</head>', FONT_LINKS + DIRECTORY_STYLE + '</head>', 1)
+    text = text.replace('</head>', DIRECTORY_STYLE + '</head>', 1)
+    text, linked = re.subn(r'<link[^>]*href="(?:\.\./)?styles\.css[^>]*>', lambda match: FONT_LINK + match[0], text, count=1)
+    if linked != 1:
+        raise RuntimeError(f'Missing stylesheet: {rel}')
     if lang == 'ko' and path.name == 'index.html':
         text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 화면 검사·PC 기기 점검 | DEVICE CHECKUP</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', '<h1>기기 점검<br>PC·휴대폰 5분 검사</h1>', text, count=1)
