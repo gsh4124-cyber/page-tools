@@ -7,6 +7,7 @@ import subprocess
 import sys
 from release_metadata import clean_dist, write_metadata
 from asset_cache import fingerprint_assets
+from share_metadata import add_share_metadata
 
 product = sys.argv[1] if len(sys.argv) == 2 else ''
 if product not in {'random-ppobgi', 'bible-reader'}:
@@ -97,5 +98,6 @@ else:
         html = html.replace('</head>', '<link rel="stylesheet" href="/bottom-ad.css">\n</head>', 1)
         html = html.replace('</footer>', '</footer>\n' + ad, 1)
         page.write_text(html, encoding='utf-8')
+add_share_metadata(dist, origin)
 fingerprint_assets(dist)
 write_metadata(product, dist)

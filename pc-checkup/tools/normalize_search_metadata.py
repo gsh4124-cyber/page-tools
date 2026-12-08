@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
+from locale_text import localize_text
 from mic_guide import add_mic_guide
 from output_guides import add_output_guide
 
@@ -14,6 +15,7 @@ LANGUAGE_NAMES = {'ko':'한국어','en':'English','ja':'日本語','es':'Españo
                   'pt':'Português','it':'Italiano','nl':'Nederlands','id':'Bahasa Indonesia','vi':'Tiếng Việt',
                   'zh-CN':'简体中文','ru':'Русский'}
 DIRECTORY_STYLE = '''<style id="language-directory-style">
+footer>p,footer>details{width:min(1120px,calc(100% - 28px));margin-inline:auto}footer>.sister-links{margin-top:-12px}
 .language-directory{margin-top:12px;text-align:start}.language-directory summary{width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-size:13px}.language-directory nav{display:flex;flex-wrap:wrap;gap:4px}.language-directory a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:10px;color:inherit;font-size:12px;text-decoration:none}.language-directory a:hover,.language-directory a:focus-visible{background:var(--line)}.language-directory a[aria-current]{font-weight:800;text-decoration:underline}
 #device-flow-guide .wrap{max-width:960px;text-align:start}#device-flow-guide p,#device-flow-guide dd{text-align:start;line-height:1.8;max-width:75ch}#device-flow-guide dd{margin:6px 0 20px;color:var(--muted)}#device-flow-guide dt{margin-top:20px;font-weight:750}#device-flow-guide ol,#device-flow-guide ul{padding-inline-start:1.4em;line-height:1.8}#device-flow-guide h2,#device-flow-guide h3{line-height:1.45;scroll-margin-top:100px}
 .check-next{margin-top:16px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:12px}.check-next summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:700}.check-next ol{margin:0 0 10px;padding-inline-start:1.4em;line-height:1.6}.check-next li+li{margin-top:6px}.check-next a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -76,12 +78,18 @@ class VisibleSummary(HTMLParser):
 
 pages = sorted(ROOT.rglob('*.html'))
 canonical_urls = []
+translated_urls = []
 for path in pages:
     rel = path.relative_to(ROOT)
     lang = rel.parts[0] if len(rel.parts) > 1 else 'ko'
     if lang not in LOCALES:
         raise RuntimeError(f'Unexpected core locale: {rel}')
     text = path.read_text(encoding='utf-8')
+    if lang not in {'ko', 'en'}:
+        localized = localize_text(text, lang)
+        if localized != text:
+            translated_urls.append(url(lang, path.name))
+        text = localized
     if path.name == 'mic.html':
         text = add_mic_guide(text, lang)
     if path.name in {'speaker.html', 'webcam.html'}:
@@ -92,6 +100,9 @@ for path in pages:
     # The about and privacy pages are bilingual (ko/en) and sit outside the translated app pages.
     privacy = (f'<p class="privacy-policy-link"><a href="/about/#{anchor}" style="{link_style}">{about_label}</a>'
                f' · <a href="/privacy/#{anchor}" style="{link_style}">{PRIVACY_LABELS[lang]}</a></p>')
+    if lang == 'ko':
+        privacy += (f'<p class="sister-links"><a href="https://gsh4124-cyber.github.io/" style="{link_style}">생활 계산기</a>'
+                    f' · <a href="https://random-ppobgi.pages.dev/" style="{link_style}">랜덤뽑기</a></p>')
     if text.count('</footer>') != 1:
         raise RuntimeError(f'Missing or duplicated footer: {rel}')
     # Select options are not crawlable links. Keep ordinary same-page locale
@@ -222,6 +233,7 @@ last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
 last_modified[ORIGIN+'/mobile'] = '2026-12-01'
 last_modified.update({url('ko', page): '2026-12-04' for page in KOREAN_NEXT_CHECKS})
+last_modified.update({address: '2026-12-08' for address in translated_urls})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)

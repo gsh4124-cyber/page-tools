@@ -8,6 +8,7 @@ on:
       - 'tools/build_static.py'
       - 'tools/release_metadata.py'
       - 'tools/asset_cache.py'
+      - 'tools/share_metadata.py'
       - '.github/workflows/bible-reader-ci.yml'
   pull_request:
     branches: ["main"]
@@ -16,6 +17,7 @@ on:
       - 'tools/build_static.py'
       - 'tools/release_metadata.py'
       - 'tools/asset_cache.py'
+      - 'tools/share_metadata.py'
       - '.github/workflows/bible-reader-ci.yml'
   workflow_dispatch:
 

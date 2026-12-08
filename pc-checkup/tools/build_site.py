@@ -14,6 +14,7 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT.parent / 'tools'))
 from release_metadata import clean_dist, write_metadata
 from asset_cache import fingerprint_assets
+from share_metadata import add_share_metadata
 
 subprocess.run([sys.executable, 'security_guardrails.py'], check=True)
 for name in ['app.js', 'mobile.js', 'device-experience.js']:
@@ -79,6 +80,8 @@ shutil.copytree(ROOT / 'about', dist / 'about', dirs_exist_ok=True)
 # A top-level error page disables Pages' implicit SPA fallback for unknown URLs.
 # Keep it outside the translated 117-page app and sitemap validation contract.
 shutil.copyfile(ROOT / '404.html', dist / '404.html')
+shutil.copyfile(ROOT / 'og-image.png', dist / 'og-image.png')
+add_share_metadata(dist, 'https://pc-checkup.pages.dev', verbatim=('refundproof', 'proofrail', 'finalcheck'))
 # Content-addressed /static/ URLs replace the old per-revision ?v= cache-buster.
 # Legacy contest URLs above are kept verbatim (see LEGACY_HOST_BOUNDARY.md).
 fingerprint_assets(dist, verbatim=('refundproof', 'proofrail', 'finalcheck'))

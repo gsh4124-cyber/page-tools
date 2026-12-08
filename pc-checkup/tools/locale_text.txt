@@ -1,0 +1,662 @@
+# Text left in English or half-translated by the historical generator.
+# First line of each block: regular expression for the whole text node. Next lines: locale = replacement.
+
+Press keys one by one to confirm detection, then press several at once to test simultaneous input\.
+de = Drücke die Tasten einzeln, um die Erkennung zu prüfen, und danach mehrere gleichzeitig, um Mehrfacheingaben zu testen.
+fr = Appuyez sur les touches une par une pour vérifier leur détection, puis sur plusieurs à la fois pour tester la saisie simultanée.
+pt = Pressione as teclas uma a uma para confirmar a detecção e depois várias ao mesmo tempo para testar a entrada simultânea.
+it = Premi i tasti uno alla volta per verificarne il rilevamento, poi premine diversi insieme per provare l’input simultaneo.
+nl = Druk de toetsen één voor één in om de herkenning te controleren en daarna meerdere tegelijk om gelijktijdige invoer te testen.
+id = Tekan tombol satu per satu untuk memastikan terdeteksi, lalu tekan beberapa sekaligus untuk menguji input bersamaan.
+vi = Nhấn từng phím để xác nhận phím được nhận, sau đó nhấn nhiều phím cùng lúc để kiểm tra nhập đồng thời.
+
+Check left, right, middle buttons, wheel, pointer movement, and unusually rapid repeated clicks\.
+fr = Vérifiez les boutons gauche, droit et central, la molette, le déplacement du pointeur et les clics répétés anormalement rapides.
+pt = Verifique os botões esquerdo, direito e do meio, a roda, o movimento do ponteiro e cliques repetidos rápidos demais.
+it = Controlla i pulsanti sinistro, destro e centrale, la rotellina, il movimento del puntatore e i clic ripetuti troppo rapidi.
+nl = Controleer de linker-, rechter- en middelste knop, het scrollwiel, de aanwijzer en ongewoon snelle herhaalde klikken.
+id = Periksa tombol kiri, kanan, dan tengah, roda gulir, gerakan pointer, serta klik berulang yang terlalu cepat.
+vi = Kiểm tra nút trái, phải, giữa, con lăn, chuyển động con trỏ và các cú nhấp lặp lại nhanh bất thường.
+
+Lower the volume, then play left, right, and both test tones to check the channels\.
+de = Verringere die Lautstärke und spiele dann die Testtöne links, rechts und auf beiden Seiten ab, um die Kanäle zu prüfen.
+fr = Baissez le volume, puis lisez les sons de test à gauche, à droite et des deux côtés pour vérifier les canaux.
+pt = Abaixe o volume e reproduza os sons de teste à esquerda, à direita e nos dois lados para verificar os canais.
+it = Abbassa il volume, poi riproduci i toni di prova a sinistra, a destra e su entrambi i lati per controllare i canali.
+nl = Zet het volume lager en speel daarna de testtonen links, rechts en aan beide kanten af om de kanalen te controleren.
+id = Kecilkan volume, lalu putar nada tes kiri, kanan, dan keduanya untuk memeriksa kanal.
+vi = Giảm âm lượng, sau đó phát âm thử bên trái, bên phải và cả hai bên để kiểm tra các kênh.
+
+Use solid colors in fullscreen to visually check for bright, dark, or stuck-color pixels\.
+it = Usa colori pieni a schermo intero per individuare a occhio pixel luminosi, scuri o bloccati su un colore.
+nl = Gebruik effen kleuren op volledig scherm om met het oog te zoeken naar heldere, donkere of vastzittende pixels.
+id = Gunakan warna polos layar penuh untuk mencari piksel yang terang, gelap, atau macet pada satu warna.
+vi = Dùng màu đơn sắc toàn màn hình để quan sát điểm ảnh sáng, tối hoặc bị kẹt màu.
+
+Allow microphone access to view the real-time input level and waveform in your browser\.
+it = Consenti l’accesso al microfono per vedere nel browser il livello di ingresso e la forma d’onda in tempo reale.
+nl = Geef toegang tot de microfoon om het invoerniveau en de golfvorm live in je browser te zien.
+id = Izinkan akses mikrofon untuk melihat level input dan bentuk gelombang secara langsung di browser.
+vi = Cho phép truy cập micrô để xem mức đầu vào và dạng sóng theo thời gian thực trong trình duyệt.
+
+Allow camera access to check the live image and active input resolution in your browser\.
+it = Consenti l’accesso alla fotocamera per controllare nel browser l’immagine dal vivo e la risoluzione attiva.
+nl = Geef toegang tot de camera om het livebeeld en de actieve resolutie in je browser te controleren.
+id = Izinkan akses kamera untuk memeriksa gambar langsung dan resolusi input aktif di browser.
+vi = Cho phép truy cập camera để kiểm tra hình ảnh trực tiếp và độ phân giải đang dùng trong trình duyệt.
+
+Run each test from top to bottom and mark the result\. .+ is stored temporarily in this browser only\.
+it = Esegui i test dall’alto verso il basso e segna il risultato. L’avanzamento viene salvato temporaneamente solo in questo browser.
+nl = Voer de tests van boven naar beneden uit en noteer het resultaat. De voortgang wordt alleen tijdelijk in deze browser bewaard.
+id = Jalankan setiap tes dari atas ke bawah dan tandai hasilnya. Progres hanya disimpan sementara di browser ini.
+vi = Thực hiện từng bài kiểm tra từ trên xuống và đánh dấu kết quả. Tiến độ chỉ được lưu tạm thời trong trình duyệt này.
+
+Items the browser can reliably measure are
+fr = Les éléments que le navigateur peut mesurer de façon fiable sont
+pt = Os itens que o navegador consegue medir com segurança são
+it = Gli elementi che il browser può misurare in modo affidabile vengono
+nl = Onderdelen die de browser betrouwbaar kan meten, worden
+id = Item yang dapat diukur browser dengan andal akan
+vi = Những mục trình duyệt đo được một cách đáng tin cậy sẽ
+zh-CN = 浏览器能够可靠测量的项目会
+ru = Пункты, которые браузер может надёжно измерить,
+
+marked (?:OK|正常|Норма) automatically
+fr = marqués OK automatiquement
+pt = marcados como OK automaticamente
+it = segnati automaticamente come OK
+nl = automatisch als OK gemarkeerd
+id = ditandai OK secara otomatis
+vi = tự động được đánh dấu OK
+zh-CN = 自动标记为正常
+ru = автоматически отмечаются как норма
+
+\. For things that require your eyes or ears, such as dead pixels or actual speaker sound, choose the result yourself\.
+fr = . Pour ce qui demande vos yeux ou vos oreilles, comme les pixels morts ou le son réel du haut-parleur, choisissez vous-même le résultat.
+pt = . Para o que depende dos seus olhos ou ouvidos, como pixels mortos ou o som real do alto-falante, escolha você mesmo o resultado.
+it = . Per ciò che richiede occhi o orecchie, come i pixel difettosi o il suono reale dell’altoparlante, scegli tu il risultato.
+nl = . Kies zelf het resultaat voor zaken die je moet zien of horen, zoals dode pixels of het echte luidsprekergeluid.
+id = . Untuk hal yang perlu dilihat atau didengar, seperti dead pixel atau suara speaker, pilih sendiri hasilnya.
+vi = . Với những mục cần mắt hoặc tai, như điểm ảnh chết hay âm thanh loa thực tế, hãy tự chọn kết quả.
+zh-CN = 。坏点、扬声器实际声音等需要用眼睛或耳朵判断的项目，请自行选择结果。
+ru = . Для того, что нужно увидеть или услышать, например битые пиксели или реальный звук динамика, выберите результат сами.
+
+New phone · Before a used-phone deal
+de = Neues Handy · Vor dem Gebrauchtkauf
+fr = Téléphone neuf · Avant un achat d’occasion
+pt = Celular novo · Antes de negociar um usado
+it = Telefono nuovo · Prima di comprare o vendere usato
+nl = Nieuwe telefoon · Voor een tweedehands deal
+id = Ponsel baru · Sebelum transaksi ponsel bekas
+vi = Điện thoại mới · Trước khi mua bán máy cũ
+
+\S+ after purchase · Before a used-device deal
+de = Direkt nach dem Kauf · Vor dem Gebrauchtkauf
+fr = Juste après l’achat · Avant une transaction d’occasion
+pt = Logo após a compra · Antes de negociar um usado
+it = Subito dopo l’acquisto · Prima di una trattativa sull’usato
+nl = Direct na aankoop · Voor een tweedehands deal
+id = Setelah membeli · Sebelum transaksi perangkat bekas
+vi = Ngay sau khi mua · Trước khi mua bán thiết bị cũ
+
+Progressionion du contrôle
+fr = Progression du contrôle
+
+Progressionion globale
+fr = Progression globale
+
+Progressoo do teste
+pt = Progresso do teste
+
+Progressoo geral
+pt = Progresso geral
+
+Check (?:Avanzamento|Voortgang|Progres|Tiến độ)
+it = Avanzamento del controllo
+nl = Voortgang van de check
+id = Progres pemeriksaan
+vi = Tiến độ kiểm tra
+
+(1\. )?Touch & Multi-touch
+de = \1Touch und Multitouch
+fr = \1Tactile et multitouch
+pt = \1Toque e multitoque
+it = \1Touch e multitouch
+nl = \1Touch en multitouch
+id = \1Sentuh dan multisentuh
+vi = \1Cảm ứng và đa điểm
+
+2\. .+ Colors & Dead Pixels
+de = 2. Bildschirmfarben und Pixelfehler
+fr = 2. Couleurs de l’écran et pixels morts
+pt = 2. Cores da tela e pixels mortos
+it = 2. Colori dello schermo e pixel difettosi
+nl = 2. Schermkleuren en dode pixels
+id = 2. Warna layar dan dead pixel
+vi = 2. Màu màn hình và điểm ảnh chết
+
+3\. Front & .+
+de = 3. Front- und Rückkamera
+fr = 3. Caméras avant et arrière
+pt = 3. Câmeras frontal e traseira
+it = 3. Fotocamere anteriore e posteriore
+nl = 3. Camera voor en achter
+id = 3. Kamera depan dan belakang
+vi = 3. Camera trước và sau
+
+6\. Vibration & Screen (?:Rotation|Drehung)
+de = 6. Vibration und Bildschirmdrehung
+fr = 6. Vibration et rotation de l’écran
+pt = 6. Vibração e rotação da tela
+it = 6. Vibrazione e rotazione dello schermo
+nl = 6. Trillen en schermrotatie
+id = 6. Getaran dan rotasi layar
+vi = 6. Rung và xoay màn hình
+
+· Max simultaneous touches
+de = · Max. gleichzeitige Berührungen
+fr = · Contacts simultanés max.
+pt = · Máx. de toques simultâneos
+it = · Tocchi simultanei max
+nl = · Max. gelijktijdige aanrakingen
+id = · Sentuhan bersamaan maks.
+vi = · Số điểm chạm đồng thời tối đa
+zh-CN = · 最大同时触点数
+ru = · Макс. одновременных касаний
+
+Cover the whole test area without leaving cells blank ·
+fr = Couvrez toute la zone sans laisser de case vide ·
+pt = Cubra toda a área sem deixar células vazias ·
+it = Copri tutta l’area senza lasciare celle vuote ·
+nl = Bedek het hele testgebied zonder lege vakken ·
+id = Usap seluruh area tes tanpa ada kotak kosong ·
+vi = Vuốt kín vùng kiểm tra, không để ô trống ·
+zh-CN = 划满整个检测区域，不要留空格 ·
+ru = Заполните всю область без пустых ячеек ·
+
+A web page cannot see screen defects itself, so this test is not auto-judged\.
+de = Eine Webseite kann Bildschirmfehler nicht selbst sehen, daher wird dieser Test nicht automatisch bewertet.
+fr = Une page web ne peut pas voir les défauts de l’écran ; ce test n’est donc pas évalué automatiquement.
+pt = Uma página web não consegue ver defeitos da tela, por isso este teste não é avaliado automaticamente.
+it = Una pagina web non può vedere i difetti dello schermo, quindi questo test non viene valutato automaticamente.
+nl = Een webpagina kan schermdefecten niet zelf zien, dus deze test wordt niet automatisch beoordeeld.
+id = Halaman web tidak dapat melihat cacat layar, jadi tes ini tidak dinilai otomatis.
+vi = Trang web không thể tự nhìn thấy lỗi màn hình nên mục này không được đánh giá tự động.
+
+Marked OK automatically when distinct front and rear inputs are confirmed\.
+de = Wird automatisch als OK markiert, sobald Front- und Rückkamera als getrennte Eingänge bestätigt sind.
+fr = Marqué OK automatiquement lorsque deux entrées distinctes, avant et arrière, sont confirmées.
+pt = Marcado como OK automaticamente quando as entradas frontal e traseira distintas são confirmadas.
+it = Segnato automaticamente come OK quando sono confermati due ingressi distinti, anteriore e posteriore.
+nl = Wordt automatisch als OK gemarkeerd zodra de voor- en achtercamera als aparte invoer zijn bevestigd.
+id = Ditandai OK otomatis setelah input depan dan belakang yang berbeda terkonfirmasi.
+vi = Tự động đánh dấu OK khi xác nhận hai đầu vào trước và sau khác nhau.
+
+Marked OK automatically when input response is detected\.
+de = Wird automatisch als OK markiert, sobald ein Eingangssignal erkannt wird.
+fr = Marqué OK automatiquement lorsqu’un signal d’entrée est détecté.
+pt = Marcado como OK automaticamente quando há resposta de entrada.
+it = Segnato automaticamente come OK quando viene rilevato un segnale.
+nl = Wordt automatisch als OK gemarkeerd zodra invoer wordt gedetecteerd.
+id = Ditandai OK otomatis saat respons input terdeteksi.
+vi = Tự động đánh dấu OK khi phát hiện tín hiệu đầu vào.
+
+Pass when every cell is covered and two-finger input is detected\.
+it = Superato quando tutte le celle sono coperte e viene rilevato un tocco con due dita.
+nl = Geslaagd als alle vakken bedekt zijn en invoer met twee vingers is gedetecteerd.
+id = Lulus jika semua kotak terusap dan sentuhan dua jari terdeteksi.
+vi = Đạt khi mọi ô được vuốt qua và phát hiện chạm hai ngón.
+
+Pass if the screen looks even with no bright, dark, stuck-color spots, or large blotches\.
+it = Superato se lo schermo è uniforme, senza punti luminosi, scuri o bloccati su un colore né grandi macchie.
+nl = Geslaagd als het scherm egaal is, zonder heldere, donkere of vastzittende punten of grote vlekken.
+id = Lulus jika layar tampak merata tanpa titik terang, gelap, macet warna, atau bercak besar.
+vi = Đạt nếu màn hình đồng đều, không có điểm sáng, tối, kẹt màu hoặc vết loang lớn.
+
+Turn on the front and rear cameras once each\.
+it = Attiva una volta la fotocamera anteriore e una volta quella posteriore.
+nl = Zet de voor- en achtercamera elk één keer aan.
+id = Nyalakan kamera depan dan belakang masing-masing sekali.
+vi = Bật camera trước và camera sau mỗi bên một lần.
+
+Basic function passes when both camera inputs connect\. Check color and blur yourself\.
+it = La funzione di base è superata quando entrambe le fotocamere si collegano. Controlla tu colori e sfocatura.
+nl = De basisfunctie is in orde als beide camera’s verbinding maken. Controleer kleur en scherpte zelf.
+id = Fungsi dasar lulus jika kedua kamera tersambung. Periksa sendiri warna dan ketajamannya.
+vi = Chức năng cơ bản đạt khi cả hai camera kết nối được. Hãy tự kiểm tra màu sắc và độ nét.
+
+Basic function passes when a sufficient real input signal is detected\.
+it = La funzione di base è superata quando viene rilevato un segnale reale sufficiente.
+nl = De basisfunctie is in orde als er voldoende echt invoersignaal wordt gedetecteerd.
+id = Fungsi dasar lulus jika sinyal input nyata yang cukup terdeteksi.
+vi = Chức năng cơ bản đạt khi phát hiện đủ tín hiệu đầu vào thực.
+
+Pass if the sound is clear with no severe crackling, dropouts, or silence\.
+it = Superato se il suono è chiaro, senza forti fruscii, interruzioni o silenzio.
+nl = Geslaagd als het geluid helder is, zonder ernstig gekraak, haperingen of stilte.
+id = Lulus jika suara jernih tanpa gemeresak parah, terputus, atau senyap.
+vi = Đạt nếu âm thanh rõ, không rè nặng, ngắt quãng hoặc mất tiếng.
+
+The browser can play sound but cannot know whether you actually heard it, so judge this manually\.
+it = Il browser può riprodurre il suono ma non sa se l’hai sentito davvero: valuta tu il risultato.
+nl = De browser kan geluid afspelen, maar weet niet of je het echt hoorde. Beoordeel dit dus zelf.
+id = Browser dapat memutar suara tetapi tidak tahu apakah Anda mendengarnya, jadi nilai secara manual.
+vi = Trình duyệt có thể phát âm thanh nhưng không biết bạn có nghe thấy hay không, vì vậy hãy tự đánh giá.
+
+Tap vibration and rotate the phone between portrait and landscape\.
+it = Tocca la vibrazione e ruota il telefono tra verticale e orizzontale.
+nl = Tik op trillen en draai de telefoon tussen staand en liggend.
+id = Ketuk getaran lalu putar ponsel antara posisi tegak dan mendatar.
+vi = Nhấn nút rung và xoay điện thoại giữa chiều dọc và chiều ngang.
+
+Pass if orientation follows the device and vibration is felt on supported devices\.
+it = Superato se l’orientamento segue il telefono e, sui dispositivi compatibili, si avverte la vibrazione.
+nl = Geslaagd als het scherm meedraait en je op ondersteunde apparaten trilling voelt.
+id = Lulus jika layar mengikuti arah perangkat dan getaran terasa pada perangkat yang mendukung.
+vi = Đạt nếu màn hình xoay theo máy và cảm nhận được rung trên thiết bị có hỗ trợ.
+
+Screen rotation is detected automatically\. You must confirm whether vibration was actually felt\.
+it = La rotazione dello schermo viene rilevata automaticamente. Conferma tu se hai sentito la vibrazione.
+nl = Schermrotatie wordt automatisch gedetecteerd. Bevestig zelf of je de trilling voelde.
+id = Rotasi layar terdeteksi otomatis. Anda perlu memastikan sendiri apakah getaran terasa.
+vi = Việc xoay màn hình được phát hiện tự động. Bạn cần tự xác nhận có cảm nhận được rung hay không.
+
+Auto-Judging Policy
+it = Come funziona la valutazione automatica
+nl = Hoe de automatische beoordeling werkt
+
+Automatic judgment only uses responses the browser can directly measure\. Permission denial or unsupported APIs alone are not treated as device failure\.
+it = La valutazione automatica usa solo risposte che il browser può misurare direttamente. Un permesso negato o un’API non supportata non indicano da soli un guasto.
+nl = De automatische beoordeling gebruikt alleen reacties die de browser direct kan meten. Geweigerde toestemming of een niet-ondersteunde API geldt op zichzelf niet als defect.
+
+Battery health, water damage, repair history, storage health, and radio/network performance cannot be accurately judged by a browser alone\.
+it = Batteria, danni da acqua, riparazioni precedenti, stato della memoria e prestazioni di rete non si possono valutare con precisione solo dal browser.
+nl = Batterijconditie, waterschade, reparatiegeschiedenis, opslagconditie en netwerkprestaties zijn niet nauwkeurig te beoordelen met alleen een browser.
+id = Kesehatan baterai, kerusakan air, riwayat perbaikan, kondisi penyimpanan, dan kinerja jaringan tidak dapat dinilai akurat hanya lewat browser.
+vi = Chỉ dùng trình duyệt thì không thể đánh giá chính xác pin, hư hại do nước, lịch sử sửa chữa, bộ nhớ và hiệu năng mạng.
+
+.+ and microphone input are used only for testing and are not sent to a server\.
+de = Kamera- und Mikrofoneingaben werden nur für den Test verwendet und nicht an einen Server gesendet.
+fr = La caméra et le microphone servent uniquement au test et rien n’est envoyé à un serveur.
+pt = A câmera e o microfone são usados apenas no teste e nada é enviado a um servidor.
+it = Fotocamera e microfono vengono usati solo per il test e nulla viene inviato a un server.
+nl = Camera en microfoon worden alleen voor de test gebruikt en niets wordt naar een server gestuurd.
+id = Input kamera dan mikrofon hanya dipakai untuk tes dan tidak dikirim ke server.
+vi = Đầu vào camera và micrô chỉ dùng để kiểm tra và không được gửi đến máy chủ.
+zh-CN = 摄像头和麦克风输入仅用于检测，不会发送到服务器。
+ru = Данные камеры и микрофона используются только для проверки и не отправляются на сервер.
+
+Run checks directly in your browser\. .+, microphone, and key input are not sent to a server\.
+it = Esegui i controlli direttamente nel browser. Fotocamera, microfono e tasti non vengono inviati a un server.
+nl = Voer de controles direct in je browser uit. Camera-, microfoon- en toetsinvoer worden niet naar een server gestuurd.
+id = Jalankan pemeriksaan langsung di browser. Input kamera, mikrofon, dan tombol tidak dikirim ke server.
+vi = Kiểm tra trực tiếp trong trình duyệt. Dữ liệu camera, micrô và phím không được gửi đến máy chủ.
+
+You can also open a single test instead of running the full check\.
+it = Puoi anche aprire un singolo test invece di eseguire il controllo completo.
+nl = Je kunt ook één test openen in plaats van de volledige check uit te voeren.
+id = Anda juga dapat membuka satu tes saja tanpa menjalankan pemeriksaan lengkap.
+vi = Bạn cũng có thể mở từng bài kiểm tra riêng thay vì chạy kiểm tra đầy đủ.
+
+Check major keys and simultaneous input
+de = Wichtige Tasten und Mehrfacheingabe prüfen
+fr = Vérifier les touches principales et la saisie simultanée
+pt = Verificar as teclas principais e a entrada simultânea
+it = Controlla i tasti principali e l’input simultaneo
+nl = Belangrijke toetsen en gelijktijdige invoer controleren
+id = Periksa tombol utama dan input bersamaan
+vi = Kiểm tra các phím chính và nhập đồng thời
+
+Check buttons, wheel, and double-click anomalies
+de = Tasten, Mausrad und Doppelklick-Auffälligkeiten prüfen
+fr = Vérifier les boutons, la molette et les doubles-clics anormaux
+pt = Verificar botões, roda e cliques duplos anormais
+it = Controlla pulsanti, rotellina e doppi clic anomali
+nl = Knoppen, scrollwiel en afwijkende dubbelklikken controleren
+id = Periksa tombol, roda gulir, dan klik ganda yang tidak wajar
+vi = Kiểm tra nút, con lăn và lỗi nhấp đúp
+
+Check pixel defects with fullscreen solid colors
+de = Pixelfehler mit Vollbildfarben prüfen
+fr = Rechercher les pixels défectueux avec des couleurs unies en plein écran
+pt = Procurar pixels com defeito com cores sólidas em tela cheia
+it = Cerca pixel difettosi con colori pieni a schermo intero
+nl = Pixeldefecten zoeken met effen kleuren op volledig scherm
+id = Periksa cacat piksel dengan warna polos layar penuh
+vi = Kiểm tra lỗi điểm ảnh bằng màu đơn sắc toàn màn hình
+
+Check left/right channels and output
+de = Linken und rechten Kanal und die Ausgabe prüfen
+fr = Vérifier les canaux gauche/droit et la sortie
+pt = Verificar os canais esquerdo/direito e a saída
+it = Controlla i canali sinistro/destro e l’uscita
+nl = Linker- en rechterkanaal en uitvoer controleren
+id = Periksa kanal kiri/kanan dan output
+vi = Kiểm tra kênh trái/phải và đầu ra
+
+Check input level and waveform
+de = Eingangspegel und Wellenform prüfen
+fr = Vérifier le niveau d’entrée et la forme d’onde
+pt = Verificar o nível de entrada e a forma de onda
+it = Controlla livello di ingresso e forma d’onda
+nl = Invoerniveau en golfvorm controleren
+id = Periksa level input dan bentuk gelombang
+vi = Kiểm tra mức đầu vào và dạng sóng
+
+Check video input and resolution
+de = Videoeingang und Auflösung prüfen
+fr = Vérifier l’entrée vidéo et la résolution
+pt = Verificar a entrada de vídeo e a resolução
+it = Controlla ingresso video e risoluzione
+nl = Video-invoer en resolutie controleren
+id = Periksa input video dan resolusi
+vi = Kiểm tra đầu vào video và độ phân giải
+
+Print / Save PDF
+it = Stampa / Salva PDF
+nl = Afdrukken / PDF opslaan
+id = Cetak / Simpan PDF
+vi = In / Lưu PDF
+
+This check covers basic input/output states visible to the browser\. SSD health, RAM errors, battery wear, and repair history require separate diagnostics\.
+fr = Ce contrôle porte sur les fonctions d’entrée/sortie visibles par le navigateur. L’état du SSD, les erreurs de RAM, l’usure de la batterie et l’historique des réparations nécessitent d’autres diagnostics.
+pt = Esta verificação cobre as funções básicas de entrada/saída visíveis ao navegador. Estado do SSD, erros de RAM, desgaste da bateria e histórico de reparos exigem outros diagnósticos.
+it = Questo controllo riguarda le funzioni di ingresso/uscita visibili al browser. Stato dell’SSD, errori della RAM, usura della batteria e riparazioni precedenti richiedono altre diagnosi.
+nl = Deze check omvat de basisfuncties voor in- en uitvoer die de browser kan zien. SSD-conditie, RAM-fouten, batterijslijtage en reparatiegeschiedenis vragen om aparte diagnoses.
+id = Pemeriksaan ini mencakup fungsi input/output dasar yang terlihat oleh browser. Kesehatan SSD, kesalahan RAM, keausan baterai, dan riwayat perbaikan memerlukan diagnosis terpisah.
+vi = Bài kiểm tra này chỉ gồm các chức năng vào/ra cơ bản mà trình duyệt nhận biết được. Tình trạng SSD, lỗi RAM, độ chai pin và lịch sử sửa chữa cần công cụ chẩn đoán riêng.
+zh-CN = 本检测仅涵盖浏览器可见的基本输入/输出状态。SSD 健康度、内存错误、电池损耗和维修历史需要另行诊断。
+ru = Проверка охватывает базовые функции ввода и вывода, доступные браузеру. Состояние SSD, ошибки памяти, износ батареи и история ремонта требуют отдельной диагностики.
+
+Clean the screen, use the monitor’s native resolution if possible, and check each color\.
+fr = Nettoyez l’écran, utilisez si possible sa résolution native et vérifiez chaque couleur.
+pt = Limpe a tela, use a resolução nativa do monitor se possível e verifique cada cor.
+it = Pulisci lo schermo, usa se possibile la risoluzione nativa del monitor e controlla ogni colore.
+nl = Maak het scherm schoon, gebruik zo mogelijk de eigen resolutie van de monitor en controleer elke kleur.
+id = Bersihkan layar, gunakan resolusi asli monitor jika memungkinkan, lalu periksa setiap warna.
+vi = Lau sạch màn hình, dùng độ phân giải gốc nếu có thể và kiểm tra từng màu.
+
+A solid-color visual test can help find pixel defects, but it cannot automatically judge every panel-quality or warranty criterion\.
+fr = Un test visuel en couleurs unies aide à repérer les pixels défectueux, mais ne juge pas automatiquement tous les critères de qualité ou de garantie de la dalle.
+pt = O teste visual com cores sólidas ajuda a achar pixels com defeito, mas não avalia automaticamente todos os critérios de qualidade ou garantia do painel.
+it = Il test visivo a colori pieni aiuta a trovare pixel difettosi, ma non valuta automaticamente tutti i criteri di qualità o garanzia del pannello.
+nl = Een visuele test met effen kleuren helpt pixeldefecten te vinden, maar beoordeelt niet automatisch alle kwaliteits- of garantiecriteria van het paneel.
+id = Tes visual warna polos membantu menemukan cacat piksel, tetapi tidak dapat menilai otomatis semua kriteria kualitas panel atau garansi.
+vi = Kiểm tra bằng màu đơn sắc giúp tìm lỗi điểm ảnh nhưng không thể tự động đánh giá mọi tiêu chí chất lượng tấm nền hay bảo hành.
+
+Limitations
+it = Limiti
+nl = Beperkingen
+id = Keterbatasan
+vi = Giới hạn
+
+Full-size · Numpad
+ja = フルサイズ · テンキーあり
+es = Tamaño completo · Con teclado numérico
+de = Volle Größe · Mit Ziffernblock
+fr = Format complet · Pavé numérique
+pt = Tamanho completo · Com teclado numérico
+it = Formato completo · Con tastierino numerico
+nl = Volledig formaat · Met numeriek blok
+id = Ukuran penuh · Dengan numpad
+vi = Cỡ đầy đủ · Có phím số
+zh-CN = 全尺寸 · 带数字键盘
+ru = Полноразмерная · С цифровым блоком
+
+TKL · No Numpad
+ja = テンキーレス
+es = TKL · Sin teclado numérico
+de = TKL · Ohne Ziffernblock
+fr = TKL · Sans pavé numérique
+pt = TKL · Sem teclado numérico
+it = TKL · Senza tastierino numerico
+nl = TKL · Zonder numeriek blok
+id = TKL · Tanpa numpad
+vi = TKL · Không có phím số
+zh-CN = TKL · 无数字键盘
+ru = TKL · Без цифрового блока
+
+Common ANSI-style layout\. Korean 106-key and other regional keyboards may have extra or differently shaped keys\.
+ja = 一般的なANSI系の配列です。地域ごとのキーボードでは、キーの数や形が異なる場合があります。
+es = Distribución común de tipo ANSI. Los teclados de otras regiones pueden tener teclas adicionales o de otra forma.
+de = Gängiges ANSI-Layout. Regionale Tastaturen können zusätzliche oder anders geformte Tasten haben.
+fr = Disposition courante de type ANSI. Les claviers régionaux peuvent avoir des touches supplémentaires ou de forme différente.
+pt = Layout comum do tipo ANSI. Teclados regionais podem ter teclas extras ou com outro formato.
+it = Layout comune di tipo ANSI. Le tastiere regionali possono avere tasti in più o di forma diversa.
+nl = Gangbare ANSI-indeling. Regionale toetsenborden kunnen extra of anders gevormde toetsen hebben.
+id = Tata letak umum bergaya ANSI. Keyboard regional dapat memiliki tombol tambahan atau bentuk berbeda.
+vi = Bố cục kiểu ANSI phổ biến. Bàn phím theo khu vực có thể có thêm phím hoặc phím có hình dạng khác.
+zh-CN = 常见的 ANSI 布局。其他地区的键盘可能有额外按键或不同形状的按键。
+ru = Распространённая раскладка типа ANSI. На региональных клавиатурах могут быть дополнительные клавиши или клавиши другой формы.
+
+Left/right Shift/Ctrl/Alt/Win direct identification is kept separate internally from assisted inference\. If one side is not identified, press the matching opposite-side key once first and try again\.
+es = Si no se identifica un lado de Shift, Ctrl, Alt o Win, pulsa una vez la misma tecla del lado opuesto y vuelve a intentarlo.
+de = Wird eine Seite von Shift, Ctrl, Alt oder Win nicht erkannt, drücke zuerst einmal dieselbe Taste auf der anderen Seite und versuche es erneut.
+fr = Si un côté de Shift, Ctrl, Alt ou Win n’est pas identifié, appuyez d’abord une fois sur la même touche du côté opposé, puis réessayez.
+pt = Se um dos lados de Shift, Ctrl, Alt ou Win não for identificado, pressione uma vez a mesma tecla do lado oposto e tente de novo.
+it = Se un lato di Shift, Ctrl, Alt o Win non viene riconosciuto, premi una volta lo stesso tasto sul lato opposto e riprova.
+nl = Wordt één kant van Shift, Ctrl, Alt of Win niet herkend, druk dan eerst één keer op dezelfde toets aan de andere kant en probeer het opnieuw.
+id = Jika salah satu sisi Shift, Ctrl, Alt, atau Win tidak dikenali, tekan sekali tombol yang sama di sisi lain lalu coba lagi.
+vi = Nếu một bên của Shift, Ctrl, Alt hoặc Win không được nhận, hãy nhấn phím tương ứng ở bên kia một lần rồi thử lại.
+zh-CN = 如果 Shift、Ctrl、Alt 或 Win 的某一侧未被识别，请先按一次另一侧的相同按键，然后重试。
+ru = Если одна из сторон Shift, Ctrl, Alt или Win не распознана, нажмите один раз такую же клавишу с другой стороны и повторите.
+
+Make sure each key turns green when pressed\. Holding a key may trigger normal OS auto-repeat, which is counted separately\. Check separately if input continues after release\.
+fr = Vérifiez que chaque touche devient verte. Maintenir une touche peut déclencher la répétition normale du système, comptée à part. Vérifiez séparément si la saisie continue après le relâchement.
+pt = Confirme que cada tecla fica verde ao ser pressionada. Segurar uma tecla pode acionar a repetição normal do sistema, contada à parte. Verifique separadamente se a entrada continua após soltar.
+it = Verifica che ogni tasto diventi verde quando lo premi. Tenendolo premuto può attivarsi la normale ripetizione del sistema, contata a parte. Controlla a parte se l’input continua dopo il rilascio.
+nl = Controleer of elke toets groen wordt. Een toets vasthouden kan de normale herhaling van het systeem starten; die wordt apart geteld. Controleer apart of de invoer doorgaat na het loslaten.
+id = Pastikan setiap tombol menjadi hijau saat ditekan. Menahan tombol dapat memicu pengulangan normal sistem yang dihitung terpisah. Periksa juga apakah input berlanjut setelah tombol dilepas.
+vi = Đảm bảo mỗi phím chuyển sang màu xanh khi nhấn. Giữ phím có thể kích hoạt lặp phím bình thường của hệ điều hành và được đếm riêng. Kiểm tra riêng nếu phím vẫn nhập sau khi thả.
+
+How to Check
+it = Come controllare
+nl = Zo controleer je
+id = Cara memeriksa
+vi = Cách kiểm tra
+
+Max Simultaneous
+it = Max simultanei
+nl = Max. gelijktijdig
+id = Maks. bersamaan
+vi = Đồng thời tối đa
+
+OS Auto-repeat
+it = Ripetizione del sistema
+nl = Systeemherhaling
+id = Pengulangan sistem
+vi = Lặp phím hệ thống
+
+Physical Presses
+it = Pressioni fisiche
+nl = Fysieke aanslagen
+id = Tekanan fisik
+vi = Số lần nhấn thực
+
+Unique Keys
+it = Tasti diversi
+nl = Unieke toetsen
+id = Tombol unik
+vi = Số phím khác nhau
+
+Input Device
+it = Dispositivo di input
+nl = Invoerapparaat
+id = Perangkat input
+vi = Thiết bị nhập
+zh-CN = 输入设备
+ru = Устройство ввода
+
+Audio Input
+it = Ingresso audio
+nl = Audio-invoer
+id = Input audio
+vi = Đầu vào âm thanh
+
+Audio Output
+it = Uscita audio
+nl = Audio-uitvoer
+id = Output audio
+vi = Đầu ra âm thanh
+zh-CN = 音频输出
+ru = Аудиовыход
+
+Video Input
+it = Ingresso video
+nl = Video-invoer
+id = Input video
+vi = Đầu vào video
+
+Judgment
+it = Valutazione
+nl = Beoordeling
+id = Penilaian
+vi = Đánh giá
+zh-CN = 判断方法
+ru = Оценка
+
+What to Check
+it = Cosa controllare
+nl = Waarop letten
+id = Yang perlu diperiksa
+vi = Cần kiểm tra gì
+
+This MVP does not send the microphone stream to a server\. Closing the page or pressing .+ ends browser input\.
+de = Der Mikrofonton wird nicht an einen Server gesendet. Wenn du die Seite schließt oder Stopp drückst, endet die Eingabe.
+fr = Le son du microphone n’est pas envoyé à un serveur. Fermer la page ou appuyer sur Arrêter met fin à l’entrée.
+pt = O áudio do microfone não é enviado a um servidor. Fechar a página ou pressionar Parar encerra a entrada.
+it = L’audio del microfono non viene inviato a un server. Chiudendo la pagina o premendo Stop l’ingresso termina.
+nl = Het microfoongeluid wordt niet naar een server gestuurd. Sluit de pagina of druk op Stop om de invoer te beëindigen.
+id = Suara mikrofon tidak dikirim ke server. Menutup halaman atau menekan Berhenti mengakhiri input.
+vi = Âm thanh micrô không được gửi đến máy chủ. Đóng trang hoặc nhấn Dừng sẽ kết thúc đầu vào.
+
+First click the left button slowly, one press at a time\. The key sign is the count increasing twice from one physical click\.
+de = Klicke zuerst langsam einzeln mit der linken Taste. Entscheidend ist, ob der Zähler bei einem Klick um zwei steigt.
+fr = Cliquez d’abord lentement avec le bouton gauche, une fois à la fois. Le signe clé : le compteur augmente de deux pour un seul clic.
+pt = Primeiro clique devagar com o botão esquerdo, um clique por vez. O sinal principal é o contador subir dois com um só clique.
+it = Prima fai clic lentamente con il pulsante sinistro, una volta alla volta. Il segnale chiave è il contatore che sale di due con un solo clic.
+nl = Klik eerst langzaam met de linkerknop, één keer tegelijk. Het belangrijkste teken is dat de teller bij één klik met twee stijgt.
+id = Klik tombol kiri perlahan, satu per satu. Tanda utamanya adalah hitungan naik dua dari satu klik.
+vi = Trước tiên nhấp nút trái chậm rãi từng lần. Dấu hiệu chính là bộ đếm tăng hai chỉ với một lần nhấp.
+
+Move and click the mouse in this area\.
+de = Bewege die Maus in diesem Bereich und klicke.
+fr = Déplacez la souris et cliquez dans cette zone.
+pt = Mova o mouse e clique nesta área.
+it = Muovi il mouse e fai clic in quest’area.
+nl = Beweeg de muis en klik in dit gebied.
+id = Gerakkan dan klik mouse di area ini.
+vi = Di chuyển và nhấp chuột trong vùng này.
+
+Only extremely short repeated inputs under 80 ms are flagged as a clue\. Do not judge a defect from this number alone\. The key issue is whether one physical press repeatedly increases the click count by two or more\.
+fr = Seules les entrées répétées de moins de 80 ms sont signalées comme indice. Ne concluez pas à une panne sur ce seul chiffre : l’important est qu’un seul clic augmente à plusieurs reprises le compteur de deux ou plus.
+pt = Só entradas repetidas com menos de 80 ms são marcadas como pista. Não conclua que há defeito só por esse número: o que importa é um único clique aumentar repetidamente o contador em dois ou mais.
+it = Solo gli input ripetuti sotto 80 ms vengono segnalati come indizio. Non dedurre un difetto solo da questo numero: conta se un singolo clic aumenta più volte il contatore di due o più.
+nl = Alleen herhaalde invoer binnen 80 ms wordt als aanwijzing gemarkeerd. Trek niet alleen op basis van dit getal de conclusie dat er een defect is: het gaat erom of één klik de teller herhaaldelijk met twee of meer verhoogt.
+id = Hanya input berulang di bawah 80 ms yang ditandai sebagai petunjuk. Jangan menyimpulkan kerusakan dari angka ini saja; yang penting apakah satu klik berulang kali menaikkan hitungan dua atau lebih.
+vi = Chỉ những lần nhập lặp dưới 80 ms được đánh dấu làm gợi ý. Đừng kết luận hỏng chỉ từ con số này; điều quan trọng là một lần nhấp có nhiều lần làm bộ đếm tăng từ hai trở lên hay không.
+
+Double-Click (?:Judgment|Évaluation|Avaliação) Note
+fr = Comment évaluer le double-clic
+pt = Como avaliar o clique duplo
+it = Come valutare il doppio clic
+nl = Zo beoordeel je dubbelklikken
+id = Cara menilai klik ganda
+vi = Cách đánh giá nhấp đúp
+
+Middle Clicks
+it = Clic centrali
+nl = Middelste klikken
+id = Klik tengah
+vi = Nhấp giữa
+
+Shortest Gap
+it = Intervallo minimo
+nl = Kortste interval
+id = Jeda terpendek
+vi = Khoảng cách ngắn nhất
+
+Ultra-fast Input Candidates
+it = Possibili input ultrarapidi
+nl = Mogelijk te snelle invoer
+id = Kandidat input sangat cepat
+vi = Nghi vấn nhập quá nhanh
+
+Wheel Total
+it = Totale rotellina
+nl = Scrollwiel totaal
+id = Total roda gulir
+vi = Tổng con lăn
+
+Lower the volume before starting\.
+fr = Baissez le volume avant de commencer.
+pt = Abaixe o volume antes de começar.
+it = Abbassa il volume prima di iniziare.
+nl = Zet het volume lager voordat je begint.
+id = Kecilkan volume sebelum mulai.
+vi = Giảm âm lượng trước khi bắt đầu.
+
+A sudden loud tone can be uncomfortable with earphones or headphones\.
+de = Ein plötzlicher lauter Ton kann mit Ohr- oder Kopfhörern unangenehm sein.
+fr = Un son fort et soudain peut être désagréable avec des écouteurs ou un casque.
+pt = Um som alto repentino pode incomodar com fones de ouvido.
+it = Un suono forte e improvviso può dare fastidio con auricolari o cuffie.
+nl = Een plotselinge harde toon kan onaangenaam zijn met oordopjes of een hoofdtelefoon.
+id = Nada keras yang tiba-tiba bisa tidak nyaman saat memakai earphone atau headphone.
+vi = Âm thanh lớn đột ngột có thể gây khó chịu khi dùng tai nghe.
+
+Confirm that the left test plays only on the left and the right test only on the right\. Browser or OS mono-audio settings may combine channels\.
+fr = Vérifiez que le test gauche ne s’entend qu’à gauche et le test droit qu’à droite. Un réglage audio mono du navigateur ou du système peut fusionner les canaux.
+pt = Confirme que o teste esquerdo toca só à esquerda e o direito só à direita. Configurações de áudio mono do navegador ou do sistema podem unir os canais.
+it = Verifica che il test sinistro si senta solo a sinistra e quello destro solo a destra. Le impostazioni audio mono del browser o del sistema possono unire i canali.
+nl = Controleer of de linkertest alleen links klinkt en de rechtertest alleen rechts. Mono-instellingen van browser of systeem kunnen de kanalen samenvoegen.
+id = Pastikan tes kiri hanya terdengar di kiri dan tes kanan hanya di kanan. Setelan audio mono di browser atau sistem dapat menggabungkan kanal.
+vi = Xác nhận bài thử trái chỉ phát bên trái và bài thử phải chỉ phát bên phải. Cài đặt âm thanh đơn kênh của trình duyệt hoặc hệ điều hành có thể gộp các kênh.
+
+(?:Altoparlante|Luidspreker|Speaker|Loa) & Headphone .+ Test
+it = Test sinistra/destra di altoparlanti e cuffie
+nl = Links-rechtstest voor luidspreker en hoofdtelefoon
+id = Tes kiri/kanan speaker dan headphone
+vi = Kiểm tra loa và tai nghe trái/phải
+
+\S+/\S+ (?:Lautsprecher|Haut-parleur|Alto-falante|Altoparlante|Luidspreker|Speaker|Loa) Test \| PC CHECKUP
+de = Lautsprecher-Test links/rechts | PC CHECKUP
+fr = Test des haut-parleurs gauche/droite | PC CHECKUP
+pt = Teste de alto-falante esquerdo/direito | PC CHECKUP
+it = Test altoparlanti sinistra/destra | PC CHECKUP
+nl = Luidsprekertest links/rechts | PC CHECKUP
+id = Tes speaker kiri/kanan | PC CHECKUP
+vi = Kiểm tra loa trái/phải | PC CHECKUP
+
+Check that video is stable, focus and exposure look reasonable, and the intended camera is selected\.
+fr = Vérifiez que la vidéo est stable, que la netteté et l’exposition sont correctes et que la bonne caméra est sélectionnée.
+pt = Verifique se o vídeo está estável, se o foco e a exposição parecem corretos e se a câmera desejada está selecionada.
+it = Controlla che il video sia stabile, che messa a fuoco ed esposizione siano corrette e che sia selezionata la fotocamera giusta.
+nl = Controleer of het beeld stabiel is, scherpte en belichting kloppen en de juiste camera is gekozen.
+id = Periksa apakah video stabil, fokus dan pencahayaan wajar, serta kamera yang dipilih sudah benar.
+vi = Kiểm tra video ổn định, lấy nét và phơi sáng hợp lý, và đã chọn đúng camera.
+zh-CN = 确认画面稳定、对焦和曝光正常，并且选中了要使用的摄像头。
+ru = Убедитесь, что видео стабильно, фокус и экспозиция в норме и выбрана нужная камера.
+
+· Resolution:
+de = · Auflösung:
+fr = · Résolution :
+pt = · Resolução:
+it = · Risoluzione:
+nl = · Resolutie:
+id = · Resolusi:
+vi = · Độ phân giải:
+zh-CN = · 分辨率：
+ru = · Разрешение:
+
+Full Check
+zh-CN = 完整检测
+ru = Полная проверка
+
+PC Check
+zh-CN = 电脑检测
+ru = Проверка ПК
+
+Phone Check
+zh-CN = 手机检测
+ru = Проверка телефона
