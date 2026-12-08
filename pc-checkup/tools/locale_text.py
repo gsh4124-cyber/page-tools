@@ -26,3 +26,28 @@ def localize_text(html, lang):
 
     return ''.join(part if index % 2 else re.sub(r'>([^<>]+)(?=<)', node, part)
                    for index, part in enumerate(SKIP.split(html)))
+
+
+RUNTIME_LOCALES = ['ja', 'es', 'de', 'fr', 'pt', 'it', 'nl', 'id', 'vi', 'zh-CN', 'ru']
+RUNTIME_RULES = []
+for block in re.split(r'\n[ \t]*\n', Path(__file__).with_name('runtime_text.txt').read_text(encoding='utf-8')):
+    lines = [line for line in block.splitlines() if line.strip() and not line.startswith('#')]
+    if lines:
+        pattern, values = lines
+        values = [value.strip() for value in values.split(' | ')]
+        if len(values) != len(RUNTIME_LOCALES) or any(c in ''.join(values) for c in '\'"`$'):
+            raise RuntimeError(f'Invalid runtime text: {pattern}')
+        RUNTIME_RULES.append((re.compile(pattern), dict(zip(RUNTIME_LOCALES, values))))
+
+
+def localize_runtime(source, lang):
+    """Translate messages inside script strings. Values cannot contain quotes or ${...}."""
+    for pattern, values in RUNTIME_RULES:
+        value = values[lang]
+        if value != '-':
+            def replace(match, value=value):
+                # Keep the space a partial message carries next to the inserted value.
+                lead, tail = match[0][:1].isspace() * ' ', match[0][-1:].isspace() * ' '
+                return lead + value.replace(r'\1', match[1] if pattern.groups else '') + tail
+            source = pattern.sub(replace, source)
+    return source

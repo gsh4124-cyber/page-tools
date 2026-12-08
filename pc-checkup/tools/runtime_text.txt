@@ -1,0 +1,119 @@
+# Messages shown by scripts while a test runs. First line of each block: regular expression.
+# Second line: ja | es | de | fr | pt | it | nl | id | vi | zh-CN | ru ("-" keeps the existing text).
+
+(?<=')Start keyboard test(?=')|(?<=>)Start keyboard test(?=<)
+キーボードテストを開始 | Iniciar prueba de teclado | Tastaturtest starten | Démarrer le test du clavier | Iniciar teste de teclado | Avvia test tastiera | Toetsenbordtest starten | Mulai tes keyboard | Bắt đầu kiểm tra bàn phím | 开始键盘检测 | Начать проверку клавиатуры
+
+(?<=')Exit keyboard test(?=')
+キーボードテストを終了 | Salir de la prueba de teclado | Tastaturtest beenden | Quitter le test du clavier | Sair do teste de teclado | Esci dal test tastiera | Toetsenbordtest beëindigen | Keluar dari tes keyboard | Thoát kiểm tra bàn phím | 退出键盘检测 | Завершить проверку клавиатуры
+
+Step 1 · Press the target key once without Fn\.
+手順1 · Fnを押さずに対象のキーを1回押してください。 | Paso 1 · Pulsa la tecla una vez sin Fn. | Schritt 1 · Drücke die Taste einmal ohne Fn. | Étape 1 · Appuyez une fois sur la touche sans Fn. | Passo 1 · Pressione a tecla uma vez sem Fn. | Passo 1 · Premi il tasto una volta senza Fn. | Stap 1 · Druk één keer op de toets zonder Fn. | Langkah 1 · Tekan tombol sekali tanpa Fn. | Bước 1 · Nhấn phím một lần không có Fn. | 第1步 · 不按 Fn，按一次目标键。 | Шаг 1 · Нажмите клавишу один раз без Fn.
+
+Step 2 · Now hold Fn and press the same physical key\.
+手順2 · Fnを押したまま同じキーを押してください。 | Paso 2 · Mantén Fn y pulsa la misma tecla. | Schritt 2 · Halte Fn und drücke dieselbe Taste. | Étape 2 · Maintenez Fn et appuyez sur la même touche. | Passo 2 · Segure Fn e pressione a mesma tecla. | Passo 2 · Tieni premuto Fn e premi lo stesso tasto. | Stap 2 · Houd Fn ingedrukt en druk op dezelfde toets. | Langkah 2 · Tahan Fn lalu tekan tombol yang sama. | Bước 2 · Giữ Fn và nhấn cùng phím đó. | 第2步 · 按住 Fn，再按同一个键。 | Шаг 2 · Удерживайте Fn и нажмите ту же клавишу.
+
+Fn combination confirmed
+Fnの組み合わせを確認しました | Combinación Fn confirmada | Fn-Kombination bestätigt | Combinaison Fn confirmée | Combinação Fn confirmada | Combinazione Fn confermata | Fn-combinatie bevestigd | Kombinasi Fn terkonfirmasi | Đã xác nhận tổ hợp Fn | 已确认 Fn 组合 | Комбинация с Fn подтверждена
+
+The browser-visible input changed with Fn\.
+Fnによってブラウザへの入力が変わりました。 | La entrada que ve el navegador cambió con Fn. | Die im Browser sichtbare Eingabe hat sich mit Fn geändert. | La saisie vue par le navigateur a changé avec Fn. | A entrada vista pelo navegador mudou com Fn. | Con Fn è cambiato l’input visto dal browser. | De invoer die de browser ziet, veranderde met Fn. | Input yang terlihat browser berubah dengan Fn. | Đầu vào mà trình duyệt thấy đã thay đổi khi dùng Fn. | 按 Fn 后浏览器收到的输入发生了变化。 | С Fn ввод, видимый браузеру, изменился.
+
+A direct Fn signal was observed by the browser\.
+ブラウザがFnの信号を直接検出しました。 | El navegador detectó directamente la señal Fn. | Der Browser hat das Fn-Signal direkt erkannt. | Le navigateur a détecté directement le signal Fn. | O navegador detectou diretamente o sinal Fn. | Il browser ha rilevato direttamente il segnale Fn. | De browser heeft het Fn-signaal direct gezien. | Browser mendeteksi sinyal Fn secara langsung. | Trình duyệt đã nhận trực tiếp tín hiệu Fn. | 浏览器直接检测到了 Fn 信号。 | Браузер напрямую обнаружил сигнал Fn.
+
+This keyboard cannot expose Fn separately on the web
+このキーボードではWeb上でFnを区別できません | Este teclado no permite distinguir Fn en la web | Fn lässt sich bei dieser Tastatur im Web nicht unterscheiden | Ce clavier ne permet pas de distinguer Fn sur le web | Este teclado não permite distinguir Fn na web | Con questa tastiera Fn non è distinguibile sul web | Bij dit toetsenbord is Fn op het web niet te onderscheiden | Fn pada keyboard ini tidak dapat dibedakan di web | Không thể phân biệt Fn của bàn phím này trên web | 网页无法单独识别此键盘的 Fn | На этой клавиатуре Fn нельзя различить в браузере
+
+This does not mean the keyboard is faulty\.
+キーボードの故障を意味するものではありません。 | Esto no significa que el teclado esté averiado. | Das bedeutet nicht, dass die Tastatur defekt ist. | Cela ne signifie pas que le clavier est défectueux. | Isso não significa que o teclado esteja com defeito. | Non significa che la tastiera sia guasta. | Dit betekent niet dat het toetsenbord defect is. | Ini tidak berarti keyboard rusak. | Điều này không có nghĩa là bàn phím bị hỏng. | 这并不表示键盘有故障。 | Это не означает, что клавиатура неисправна.
+
+Please check the Fn combination again
+Fnの組み合わせをもう一度確認してください | Comprueba de nuevo la combinación Fn | Prüfe die Fn-Kombination noch einmal | Vérifiez à nouveau la combinaison Fn | Verifique novamente a combinação Fn | Controlla di nuovo la combinazione Fn | Controleer de Fn-combinatie opnieuw | Periksa lagi kombinasi Fn | Hãy kiểm tra lại tổ hợp Fn | 请重新检查 Fn 组合 | Проверьте комбинацию с Fn ещё раз
+
+Repeat the comparison with the same physical key\.
+同じキーでもう一度比較してください。 | Repite la comparación con la misma tecla. | Wiederhole den Vergleich mit derselben Taste. | Répétez la comparaison avec la même touche. | Repita a comparação com a mesma tecla. | Ripeti il confronto con lo stesso tasto. | Herhaal de vergelijking met dezelfde toets. | Ulangi perbandingan dengan tombol yang sama. | Lặp lại so sánh với cùng phím đó. | 请用同一个键重新比较。 | Повторите сравнение с той же клавишей.
+
+Checking Fn combination
+Fnの組み合わせを確認中 | Comprobando la combinación Fn | Fn-Kombination wird geprüft | Vérification de la combinaison Fn | Verificando a combinação Fn | Verifica della combinazione Fn | Fn-combinatie controleren | Memeriksa kombinasi Fn | Đang kiểm tra tổ hợp Fn | 正在检查 Fn 组合 | Проверка комбинации с Fn
+
+Start Next Unchecked Test
+- | - | Nächsten ungeprüften Test starten | Démarrer le prochain test non vérifié | Iniciar o próximo teste pendente | Avvia il prossimo test da verificare | Volgende ongeteste test starten | Mulai tes berikutnya yang belum diperiksa | Bắt đầu bài kiểm tra tiếp theo | 开始下一项未检测项目 | Начать следующую проверку
+
+Full check complete
+- | - | - | - | - | - | - | - | - | 完整检测已完成 | Полная проверка завершена
+
+Default microphone
+- | - | Standardmikrofon | Microphone par défaut | Microfone padrão | Microfono predefinito | Standaardmicrofoon | Mikrofon default | Micrô mặc định | - | -
+
+First click the left button slowly, one press at a time\. The key sign is the count increasing twice from one physical click\.
+- | - | Klicke zuerst langsam einzeln mit der linken Taste. Entscheidend ist, ob der Zähler bei einem Klick um zwei steigt. | Cliquez d’abord lentement avec le bouton gauche, une fois à la fois. Le signe clé : le compteur augmente de deux pour un seul clic. | Primeiro clique devagar com o botão esquerdo, um clique por vez. O sinal principal é o contador subir dois com um só clique. | Prima fai clic lentamente con il pulsante sinistro, una volta alla volta. Il segnale chiave è il contatore che sale di due con un solo clic. | Klik eerst langzaam met de linkerknop, één keer tegelijk. Het belangrijkste teken is dat de teller bij één klik met twee stijgt. | Klik tombol kiri perlahan, satu per satu. Tanda utamanya adalah hitungan naik dua dari satu klik. | Trước tiên nhấp nút trái chậm rãi từng lần. Dấu hiệu chính là bộ đếm tăng hai chỉ với một lần nhấp. | 请先慢慢地逐次点击左键。关键迹象是一次点击使计数增加两次。 | Сначала медленно нажимайте левую кнопку по одному разу. Главный признак — счётчик увеличивается на два от одного нажатия.
+
+Ultra-fast input candidate: (?=\$\{)
+超高速入力の候補: | Posible entrada ultrarrápida: | Möglicher ultraschneller Klick: | Entrée ultra-rapide possible : | Possível entrada ultrarrápida: | Possibile input ultrarapido: | Mogelijk te snelle invoer: | Kandidat input sangat cepat: | Nghi vấn nhập quá nhanh: | - | -
+
+ — Do not judge a defect from this alone\.
+ — これだけで故障と判断しないでください。 | — No indica por sí solo una avería. | — Das allein beweist keinen Defekt. | — Cela seul ne prouve pas une panne. | — Isso sozinho não indica defeito. | — Da solo non indica un guasto. | — Dit alleen bewijst geen defect. | — Ini saja bukan bukti kerusakan. | — Chỉ riêng điều này chưa chứng tỏ hỏng. | - | -
+
+No available (?=\$\{(?:k|label)\})(\$\{\w+\}) device was found\.
+- | - | - | - | - | Nessun dispositivo disponibile: \1. | Geen beschikbaar apparaat gevonden: \1. | Perangkat tidak ditemukan: \1. | Không tìm thấy thiết bị: \1. | - | -
+
+(\$\{label\}) is being used by another app or cannot be opened\.
+- | - | - | - | - | \1: in uso da un’altra app o impossibile da aprire. | \1: in gebruik door een andere app of niet te openen. | \1: sedang dipakai aplikasi lain atau tidak dapat dibuka. | \1: đang được ứng dụng khác dùng hoặc không thể mở. | - | -
+
+The requested (\$\{label\}) settings are unavailable\. Try another device\.
+- | - | \1: Die angeforderten Einstellungen sind nicht verfügbar. Versuche ein anderes Gerät. | \1 : les réglages demandés ne sont pas disponibles. Essayez un autre appareil. | \1: as configurações solicitadas não estão disponíveis. Tente outro dispositivo. | \1: impostazioni richieste non disponibili. Prova un altro dispositivo. | \1: de gevraagde instellingen zijn niet beschikbaar. Probeer een ander apparaat. | \1: setelan yang diminta tidak tersedia. Coba perangkat lain. | \1: cài đặt yêu cầu không khả dụng. Hãy thử thiết bị khác. | - | -
+
+This browser cannot play the audio test\. Try another browser\.
+- | - | Dieser Browser kann den Audiotest nicht abspielen. Versuche einen anderen Browser. | Ce navigateur ne peut pas lire le test audio. Essayez un autre navigateur. | Este navegador não consegue reproduzir o teste de áudio. Tente outro navegador. | Questo browser non può riprodurre il test audio. Prova un altro browser. | Deze browser kan de audiotest niet afspelen. Probeer een andere browser. | Browser ini tidak dapat memutar tes audio. Coba browser lain. | Trình duyệt này không phát được bài thử âm thanh. Hãy thử trình duyệt khác. | - | -
+
+(?<=")Unknown error(?=")
+- | - | Unbekannter Fehler | Erreur inconnue | Erro desconhecido | Errore sconosciuto | Onbekende fout | Kesalahan tidak diketahui | Lỗi không xác định | - | -
+
+(\$\{k\}) permission is blocked\. Check browser permissions\.
+- | - | \1: Zugriff blockiert. Prüfe die Browserberechtigungen. | \1 : accès bloqué. Vérifiez les autorisations du navigateur. | \1: acesso bloqueado. Verifique as permissões do navegador. | \1: accesso bloccato. Controlla i permessi del browser. | \1: toegang geblokkeerd. Controleer de browserrechten. | \1: akses diblokir. Periksa izin browser. | \1: quyền truy cập bị chặn. Hãy kiểm tra quyền của trình duyệt. | - | -
+
+(\$\{k\}) device [^`]*?\. Check whether another app is using it\.
+- | - | \1: nicht verfügbar. Prüfe, ob eine andere App darauf zugreift. | \1 : indisponible. Vérifiez si une autre application l’utilise. | \1: indisponível. Verifique se outro aplicativo está usando. | \1: non disponibile. Controlla se è in uso da un’altra app. | \1: niet beschikbaar. Controleer of een andere app het gebruikt. | \1: tidak tersedia. Periksa apakah dipakai aplikasi lain. | \1: không khả dụng. Hãy kiểm tra xem ứng dụng khác có đang dùng không. | - | -
+
+Could not start (?=\$\{k\})
+- | - | Start fehlgeschlagen: | Échec du démarrage : | Falha ao iniciar: | Avvio non riuscito: | Starten mislukt: | Gagal memulai: | Không thể khởi động: | 无法启动： | Не удалось запустить:
+
+Camera input OK(?=\$\{)
+- | - | Kameraeingang OK | Entrée caméra OK | Entrada da câmera OK | Ingresso fotocamera OK | Camera-invoer OK | Input kamera OK | Đầu vào camera OK | 摄像头输入正常 | Вход камеры в норме
+
+Current camera input is confirmed\. Turn on the other camera once as well\.
+- | - | Diese Kamera ist bestätigt. Schalte auch die andere einmal ein. | Cette caméra est confirmée. Activez aussi l’autre une fois. | Esta câmera foi confirmada. Ative também a outra uma vez. | Questa fotocamera è confermata. Attiva una volta anche l’altra. | Deze camera is bevestigd. Zet ook de andere één keer aan. | Kamera ini terkonfirmasi. Nyalakan juga kamera lainnya sekali. | Đã xác nhận camera này. Hãy bật camera còn lại một lần. | - | -
+
+Distinct front and rear video inputs were confirmed, so basic camera function was automatically marked OK\. Check lens smudges and color yourself\.
+- | - | Front- und Rückkamera wurden bestätigt, die Grundfunktion ist automatisch OK. Prüfe Linsenflecken und Farben selbst. | Les caméras avant et arrière sont confirmées ; la fonction de base est marquée OK automatiquement. Vérifiez vous-même les taches et les couleurs. | As câmeras frontal e traseira foram confirmadas; a função básica foi marcada como OK. Verifique manchas na lente e cores. | Fotocamere anteriore e posteriore confermate: funzione di base segnata automaticamente come OK. Controlla tu macchie e colori. | Voor- en achtercamera zijn bevestigd; de basisfunctie is automatisch OK. Controleer zelf vlekken en kleuren. | Kamera depan dan belakang terkonfirmasi; fungsi dasar ditandai OK otomatis. Periksa sendiri noda lensa dan warna. | Đã xác nhận camera trước và sau; chức năng cơ bản tự động được đánh dấu OK. Hãy tự kiểm tra vết bẩn và màu sắc. | - | -
+
+Video input is connected, but this browser does not expose front/rear identity, so automatic OK judgment is withheld\.
+- | - | Video ist verbunden, aber der Browser unterscheidet Front- und Rückkamera nicht. Bitte selbst beurteilen. | La vidéo est connectée, mais le navigateur ne distingue pas avant et arrière. Évaluez vous-même. | O vídeo está conectado, mas o navegador não distingue frontal e traseira. Avalie você mesmo. | Il video è collegato, ma il browser non distingue anteriore e posteriore. Valuta tu il risultato. | Video is verbonden, maar de browser onderscheidt voor en achter niet. Beoordeel dit zelf. | Video tersambung, tetapi browser tidak membedakan kamera depan dan belakang. Nilai sendiri hasilnya. | Video đã kết nối nhưng trình duyệt không phân biệt được camera trước và sau. Hãy tự đánh giá. | - | -
+
+Full testable area \+ multi-touch confirmed · automatically marked OK
+- | - | Gesamter Bereich und Multitouch bestätigt · automatisch OK | Zone complète et multitouch confirmés · OK automatique | Área completa e multitoque confirmados · OK automático | Area completa e multitouch confermati · OK automatico | Hele gebied en multitouch bevestigd · automatisch OK | Seluruh area dan multisentuh terkonfirmasi · OK otomatis | Đã xác nhận toàn vùng và đa điểm · tự động OK | - | -
+
+Full testable area complete · multi-touch still needs checking
+- | - | Gesamter Bereich fertig · Multitouch noch prüfen | Zone complète terminée · multitouch à vérifier | Área completa concluída · falta verificar o multitoque | Area completata · multitouch ancora da verificare | Hele gebied klaar · multitouch nog controleren | Seluruh area selesai · multisentuh belum diperiksa | Đã xong toàn vùng · còn cần kiểm tra đa điểm | - | -
+
+Microphone input response detected
+- | - | Mikrofonsignal erkannt | Signal du microphone détecté | Sinal do microfone detectado | Segnale del microfono rilevato | Microfoonsignaal gedetecteerd | Sinyal mikrofon terdeteksi | Đã phát hiện tín hiệu micrô | - | -
+
+A real input signal was detected, so basic microphone function was automatically marked OK\.
+- | - | Ein echtes Signal wurde erkannt, die Grundfunktion ist automatisch OK. | Un signal réel a été détecté ; la fonction de base est marquée OK automatiquement. | Um sinal real foi detectado; a função básica foi marcada como OK. | Rilevato un segnale reale: funzione di base segnata automaticamente come OK. | Er is een echt signaal gedetecteerd; de basisfunctie is automatisch OK. | Sinyal nyata terdeteksi; fungsi dasar ditandai OK otomatis. | Đã phát hiện tín hiệu thực; chức năng cơ bản tự động được đánh dấu OK. | - | -
+
+Permission denial or device-access failure alone is not treated as hardware failure\.
+- | - | Eine verweigerte Berechtigung allein gilt nicht als Hardwaredefekt. | Un refus d’autorisation ou d’accès n’est pas considéré comme une panne. | Permissão negada ou falha de acesso, por si só, não indica defeito. | Un permesso negato o un accesso non riuscito non indicano da soli un guasto. | Geweigerde toestemming of toegang geldt op zichzelf niet als defect. | Izin ditolak atau gagal akses saja tidak dianggap kerusakan. | Chỉ riêng việc bị từ chối quyền hoặc không truy cập được không bị coi là hỏng. | - | -
+
+Screen rotation detected\. Confirm vibration by feel\.
+- | - | Drehung erkannt. Prüfe die Vibration selbst. | Rotation détectée. Vérifiez la vibration au toucher. | Rotação detectada. Confirme a vibração pelo tato. | Rotazione rilevata. Verifica tu la vibrazione. | Rotatie gedetecteerd. Voel zelf of het trilt. | Rotasi terdeteksi. Pastikan getaran dengan merasakannya. | Đã phát hiện xoay màn hình. Hãy tự cảm nhận độ rung. | - | -
+
+Screen rotation was confirmed automatically\. If you felt vibration, press OK\.
+- | - | Drehung automatisch bestätigt. Wenn du die Vibration gespürt hast, drücke OK. | Rotation confirmée automatiquement. Si vous avez senti la vibration, appuyez sur OK. | Rotação confirmada automaticamente. Se sentiu a vibração, pressione OK. | Rotazione confermata automaticamente. Se hai sentito la vibrazione, premi OK. | Rotatie automatisch bevestigd. Voelde je de trilling, druk dan op OK. | Rotasi terkonfirmasi otomatis. Jika getaran terasa, tekan OK. | Đã tự động xác nhận xoay. Nếu bạn cảm thấy rung, hãy nhấn OK. | - | -
+
+Speak or clap\. The result is judged automatically when input response is detected\.
+- | - | Sprich oder klatsche. Das Ergebnis wird bei erkanntem Signal automatisch gesetzt. | Parlez ou tapez dans vos mains. Le résultat est évalué automatiquement dès qu’un signal est détecté. | Fale ou bata palmas. O resultado é avaliado automaticamente ao detectar o sinal. | Parla o batti le mani. Il risultato viene valutato automaticamente quando c’è un segnale. | Praat of klap. Het resultaat volgt automatisch zodra er signaal is. | Bicara atau tepuk tangan. Hasil dinilai otomatis saat sinyal terdeteksi. | Hãy nói hoặc vỗ tay. Kết quả được đánh giá tự động khi có tín hiệu. | - | -
+
+The test closes automatically when the area below the top exit bar reaches 100%\.
+- | - | Der Test schließt automatisch, wenn der Bereich unter der oberen Leiste 100 % erreicht. | Le test se ferme lorsque la zone sous la barre supérieure atteint 100 %. | O teste fecha quando a área abaixo da barra superior chega a 100%. | Il test si chiude quando l’area sotto la barra superiore raggiunge il 100%. | De test sluit zodra het gebied onder de bovenste balk 100% is. | Tes menutup saat area di bawah bilah atas mencapai 100%. | Bài kiểm tra tự đóng khi vùng dưới thanh trên cùng đạt 100%. | - | -

@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
-from locale_text import localize_text
+from locale_text import RUNTIME_LOCALES, localize_runtime, localize_text
 from mic_guide import add_mic_guide
 from output_guides import add_output_guide
 
@@ -21,12 +21,12 @@ footer>p,footer>details{width:min(1120px,calc(100% - 28px));margin-inline:auto}f
 .check-next{margin-top:16px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:12px}.check-next summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:700}.check-next ol{margin:0 0 10px;padding-inline-start:1.4em;line-height:1.6}.check-next li+li{margin-top:6px}.check-next a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 </style>'''
 KOREAN_TOOL_TITLES = {
-    'keyboard.html': '키보드 입력 테스트 | 키 인식·동시입력 확인',
+    'keyboard.html': '키보드 테스트 | 키 인식·동시입력 확인',
     'mouse.html': '마우스 더블클릭 테스트 | 버튼·휠·포인터 확인',
     'display.html': '모니터 불량화소 테스트 | 단색 화면으로 픽셀 검사',
-    'speaker.html': '스피커·헤드폰 좌우 테스트 | 왼쪽·오른쪽 소리 확인',
+    'speaker.html': '스피커 테스트 | 좌우 소리·헤드폰 확인',
     'mic.html': '마이크 테스트 | 실시간 입력 음량·파형 확인',
-    'webcam.html': '웹캠·카메라 테스트 | 영상·해상도 확인',
+    'webcam.html': '웹캠 테스트 | 노트북 카메라 영상·해상도 확인',
 }
 KOREAN_NEXT_CHECKS = {
     'keyboard.html': ('키가 인식되지 않나요?', (
@@ -76,6 +76,17 @@ class VisibleSummary(HTMLParser):
         if self.capture:
             self.parts[self.capture].append(data)
 
+for lang in RUNTIME_LOCALES:
+    for name in ['app.js', 'mobile.js']:
+        script = ROOT / lang / name
+        script.write_text(localize_runtime(script.read_text(encoding='utf-8'), lang), encoding='utf-8', newline='\n')
+
+# Text appears in a system font first; the web font must not hold back the first screen.
+FONT_CSS = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'
+FONT_LINKS = (f'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'
+              f'<link rel="stylesheet" href="{FONT_CSS}" media="print" onload="this.media=\'all\'">'
+              f'<noscript><link rel="stylesheet" href="{FONT_CSS}"></noscript>')
+
 pages = sorted(ROOT.rglob('*.html'))
 canonical_urls = []
 translated_urls = []
@@ -87,6 +98,8 @@ for path in pages:
     text = path.read_text(encoding='utf-8')
     if lang not in {'ko', 'en'}:
         localized = localize_text(text, lang)
+        if path.name == 'keyboard.html':
+            localized = localize_runtime(localized, lang)
         if localized != text:
             translated_urls.append(url(lang, path.name))
         text = localized
@@ -115,7 +128,7 @@ for path in pages:
                       f'{LANGUAGE_NAMES[other]}</a>')
     directory += '</nav></details>'
     text = text.replace('</footer>', privacy + directory + '</footer>', 1)
-    text = text.replace('</head>', DIRECTORY_STYLE + '</head>', 1)
+    text = text.replace('</head>', FONT_LINKS + DIRECTORY_STYLE + '</head>', 1)
     if lang == 'ko' and path.name == 'index.html':
         text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 화면 검사·PC 기기 점검 | DEVICE CHECKUP</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', '<h1>기기 점검<br>PC·휴대폰 5분 검사</h1>', text, count=1)
@@ -232,7 +245,7 @@ last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
 last_modified[ORIGIN+'/mobile'] = '2026-12-01'
-last_modified.update({url('ko', page): '2026-12-04' for page in KOREAN_NEXT_CHECKS})
+last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHECKS})
 last_modified.update({address: '2026-12-08' for address in translated_urls})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
