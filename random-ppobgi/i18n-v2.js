@@ -5,6 +5,8 @@
   const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
   document.documentElement.lang=pack.htmlLang||lang;
   document.documentElement.dir=pack.dir||'ltr';
+  // These Korean examples are not offered on the translated routes.
+  qa('.picker-examples').forEach(group=>group.remove());
 
   const set=(sel,text,r=document)=>{const el=q(sel,r);if(el&&text!=null)el.textContent=text};
   const attr=(sel,name,text,r=document)=>{const el=q(sel,r);if(el&&text!=null&&el.getAttribute(name)!==String(text))el.setAttribute(name,text)};
