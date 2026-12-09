@@ -58,7 +58,7 @@ for path in root.rglob('*'):
         shutil.copyfile(path, target)
 if product == 'random-ppobgi':
     number_url = f'{origin}/number/'
-    number_title = '랜덤 번호 뽑기 | 중복 없이 번호 추첨 - 랜덤뽑기'
+    number_title = '랜덤 번호 뽑기 | 당첨·예비 순번을 중복 없이 추첨 - 랜덤뽑기'
     number_description = '원하는 번호 범위에서 당첨 번호와 예비 번호를 중복 없이 뽑으세요. 예비 순서를 확인하고 당첨 목록과 남은 후보 수가 담긴 추첨 기록을 복사할 수 있어요.'
     number_page = (dist / 'index.html').read_text(encoding='utf-8')
     home_title = re.search(r'<title>([^<]+)</title>', number_page)[1]
@@ -67,7 +67,10 @@ if product == 'random-ppobgi':
     number_page = number_page.replace(f'rel="canonical" href="{origin}/"', f'rel="canonical" href="{number_url}"')
     number_page = number_page.replace(f'property="og:url" content="{origin}/"', f'property="og:url" content="{number_url}"')
     number_page = number_page.replace(f'"url":"{origin}/","description":', f'"url":"{number_url}","description":', 1)
-    number_page = number_page.replace('<h1 class="logo">랜덤뽑기</h1>', '<h1 class="logo">랜덤 번호 뽑기</h1>')
+    home_brand = '<h1 class="logo">랜덤뽑기</h1>'
+    require('index.html', home_brand, '<nav id="home-tool-links"')
+    number_page = number_page.replace(home_brand, '<a class="logo" href="/">랜덤뽑기</a>', 1)
+    number_page = re.sub(r'<nav id="home-tool-links"[^>]*>[\s\S]*?</nav>\n', '', number_page, count=1)
     number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '당첨 번호와 예비 순번을 한 번에 정하고 추첨 기록을 복사하세요.', 1)
     picker_end = '</div><!-- /pickerArea -->'
     section_switch = '<nav class="section-switch"'

@@ -1,4 +1,4 @@
-.topic-memory-link {
+.topic-memory-link, .topic-read-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

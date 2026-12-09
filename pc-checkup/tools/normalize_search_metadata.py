@@ -29,8 +29,9 @@ KOREAN_TOOL_TITLES = {
     'webcam.html': '웹캠 테스트 | 노트북 카메라 영상·해상도 확인',
 }
 KOREAN_NEXT_CHECKS = {
-    'keyboard.html': ('키가 인식되지 않나요?', (
-        '검사 영역을 한 번 누른 뒤, 반응하지 않은 키를 다른 키와 함께 누르지 말고 하나씩 확인하세요.',
+    'keyboard.html': ('키가 안 눌리거나 두 번 입력되나요?', (
+        '검사 영역을 누른 뒤, 문제가 생긴 키를 짧게 한 번씩 눌렀다 떼세요. 한 번 누를 때 입력 건수가 몇 번 올라가는지 확인하세요.',
+        '키를 길게 누르면 정상 상태에서도 반복 입력이 생길 수 있어요. 짧게 눌러도 두 번씩 들어올 때는 메모장에서도 같은 증상이 나타나는지 비교하세요.',
         '외장 키보드라면 다시 연결한 뒤 같은 키를 눌러 보세요. 가능하면 다른 USB 포트 또는 다른 키보드로 비교하세요.')),
     'mouse.html': ('한 번 눌렀는데 입력이 두 번 잡히나요?', (
         '검사 영역에서 왼쪽 버튼을 한 번씩 간격을 두고 눌러 숫자가 1씩 올라가는지 확인하세요.',
@@ -43,7 +44,8 @@ KOREAN_NEXT_CHECKS = {
         '좌우 밸런스를 가운데로 맞춘 뒤 왼쪽·오른쪽을 각각 다시 재생하세요.')),
     'mic.html': ('마이크 입력이 잡히지 않나요?', (
         '기기의 소리 설정에서 테스트할 마이크를 입력 장치로 선택하고 마이크의 음소거를 확인하세요.',
-        '브라우저의 마이크 권한을 확인한 뒤 검사를 다시 시작하세요. 표시된 장치 이름과 말할 때 파형을 함께 확인하세요.')),
+        '브라우저의 마이크 권한을 확인한 뒤 검사를 다시 시작하세요. 표시된 장치 이름과 말할 때 파형을 함께 확인하세요.',
+        '기기의 소리 설정에서도 입력 표시가 움직이지 않으면 연결과 음소거를 다시 확인하세요. 기기 설정에서는 반응한다면 다른 탭에서 마이크를 쓰고 있지는 않은지 확인하고 이 페이지에서 다시 검사하세요.')),
     'webcam.html': ('카메라 화면이 검게 나오나요?', (
         '카메라 가림막을 열고 영상 통화 앱처럼 카메라를 사용하는 다른 프로그램을 닫으세요.',
         '브라우저의 카메라 권한을 확인한 뒤 다시 시작하세요. 카메라가 여러 개면 목록에서 테스트할 장치를 선택하세요.')),
@@ -143,8 +145,8 @@ for path in pages:
                        '<h2 id="symptom-checks-title">휴대폰 증상별 검사</h2>'
                        f'<ul>{links}</ul></nav>')
         pc_symptoms = {
-            'keyboard.html': '키가 안 눌려요',
-            'mic.html': '마이크 입력이 없어요',
+            'keyboard.html': '키 입력이 빠지거나 두 번 잡혀요',
+            'mic.html': '마이크가 안 잡혀요',
             'display.html': '모니터 화면에 점이 보여요',
         }
         pc_links = ''.join(f'<li><a href="{url(lang, page).removeprefix(ORIGIN)}">{label}</a></li>'
@@ -241,6 +243,8 @@ last_modified[ORIGIN+'/'] = '2026-12-01'
 last_modified[ORIGIN+'/mobile'] = '2026-12-01'
 last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHECKS})
 last_modified.update({address: '2026-12-08' for address in translated_urls})
+last_modified[ORIGIN+'/'] = '2026-12-09'
+last_modified.update({url('ko', page): '2026-12-09' for page in ('keyboard.html', 'mic.html')})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)

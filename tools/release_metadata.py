@@ -32,12 +32,14 @@ def publish_favicon(product, dist):
             continue
         text = page.read_text(encoding='utf-8')
         if re.search(r'<head(?:\s[^>]*)?>', text, flags=re.I):
-            if 'href="/favicon.ico"' not in text:
-                # Keep an existing SVG icon later in the head as the browser's
-                # preferred vector icon, while exposing the ICO to other clients.
-                text = re.sub(r'(<head(?:\s[^>]*)?>)', lambda m: m[1] + '\n' + link,
-                              text, count=1, flags=re.I)
-                page.write_text(text, encoding='utf-8', newline='\n')
+            # Keep one declaration for the product icon. Random Picker's older
+            # SVG uses a different pointer and makes the badge vary by client.
+            icon_path = r'/favicon\.(?:ico|svg)' if product == 'random-ppobgi' else r'/favicon\.ico'
+            normalized = re.sub(rf'<link\b(?=[^>]*\brel="icon")(?=[^>]*\bhref="{icon_path}")[^>]*>\n?',
+                                '', text, flags=re.I)
+            normalized = re.sub(r'(<head(?:\s[^>]*)?>)', lambda m: m[1] + '\n' + link,
+                                normalized, count=1, flags=re.I)
+            page.write_text(normalized, encoding='utf-8', newline='\n')
 
 def write_metadata(product, dist):
     revision = os.environ.get('CF_PAGES_COMMIT_SHA') or os.environ.get('GITHUB_SHA')

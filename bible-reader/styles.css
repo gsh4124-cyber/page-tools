@@ -96,6 +96,17 @@ footer { max-width:960px; margin:0 auto; padding:28px 24px 54px; color:var(--mut
 .reader-guide details { border-bottom:1px solid var(--line); padding:12px 0; }
 .reader-guide summary { cursor:pointer; font-weight:600; }
 body.reader-focus .reader-intro,body.reader-focus .reader-guide { display:none; }
+.reader-topic-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:-10px 0 16px; }
+.reader-topic-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 13px;
+  border:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  border-radius:10px;
+  color:inherit;
+}
+html:not([lang="ko"]) .reader-topic-links,body.reader-focus .reader-topic-links { display:none; }
 .reader-languages { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; margin-top:18px; }
 .reader-languages a { display:inline-flex; align-items:center; min-height:32px; color:var(--muted); text-underline-offset:3px; }
 .reader-languages a:hover,.reader-languages a:focus-visible { color:var(--text); }
