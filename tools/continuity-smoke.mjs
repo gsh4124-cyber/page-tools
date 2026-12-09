@@ -1,10 +1,11 @@
 import { newQaContext } from '../.github/qa/browser.mjs';
+import { includesProduct } from '../.github/qa/production-plan.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),out=path.join(root,'qa_evidence/continuity');await fs.mkdir(out,{recursive:true});
+const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),out=path.join(root,'qa_evidence/continuity',process.env.QA_PRODUCT || '');await fs.mkdir(out,{recursive:true});
 const hosts={'bible-reader-1iz.pages.dev':'bible-reader','pc-checkup.pages.dev':'pc-checkup','random-ppobgi.pages.dev':'random-ppobgi'},engines={chromium,firefox,webkit},results=[];
 async function run(browser,meta,fn){const context=await newQaContext(browser, {viewport:{width:390,height:844},reducedMotion:'reduce',locale:meta.language==='ko'?'ko-KR':meta.language});
  await context.route(/googlesyndication|doubleclick|adtrafficquality|cloudflareinsights/,r=>r.abort());await context.route('**/functions/v1/**',r=>r.fulfill({status:204}));
@@ -12,7 +13,7 @@ async function run(browser,meta,fn){const context=await newQaContext(browser, {v
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));try{await fn(page);assert.deepEqual(errors,[]);results.push({...meta,pass:true});}catch(e){await page.screenshot({path:path.join(out,`${results.length}-failure.png`),fullPage:true}).catch(()=>{});results.push({...meta,pass:false,error:String(e)});console.error(JSON.stringify(results.at(-1)));}finally{await context.close();}}
 async function fit(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));}
 for(const engine of (process.env.CONTINUITY_ENGINES||'chromium').split(',')){const browser=await engines[engine].launch({headless:true});try{
- for(const language of ['ko','en','ar'])await run(browser,{engine,language,site:'bible',flow:'backup-roundtrip-merge-replace-legacy-cancel'},async page=>{
+ if(includesProduct('bible-reader')) for(const language of ['ko','en','ar'])await run(browser,{engine,language,site:'bible',flow:'backup-roundtrip-merge-replace-legacy-cancel'},async page=>{
   const key='krv1961:42:3:16',ref={bookIndex:42,chapter:3,verse:16},other={bookIndex:18,chapter:23,verse:1};
   await page.addInitScript(({key,ref})=>{localStorage.setItem('bible-reader-verse-marks-v1',JSON.stringify({[key]:{highlight:true,note:'keep current'}}));localStorage.setItem('bible-reader-memory-passages-v1',JSON.stringify([ref]));},{key,ref});
   await page.goto(`https://bible-reader-1iz.pages.dev/${language==='ko'?'':language+'/'}?qa=1`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#status')?.hidden&&!!window.BibleRecordBackup);await page.locator('.notebook-button').click();
@@ -25,7 +26,7 @@ for(const engine of (process.env.CONTINUITY_ENGINES||'chromium').split(',')){con
   const legacy={...backup,version:2};delete legacy.memoryPassages;await upload(legacy);await page.locator('[name=backupRestoreMode][value=replace]').check();await page.locator('.backup-preview-actions button').last().click();assert.equal(await page.evaluate(key=>JSON.parse(BibleStorage.getItem('bible-reader-verse-marks-v1'))[key].note,key),'backup');assert.equal(await page.evaluate(()=>JSON.parse(BibleStorage.getItem('bible-reader-memory-passages-v1')).length),2);
   await page.screenshot({path:path.join(out,`${engine}-${language}-restored.png`)});
  });
- for(const language of ['ko','en'])for(const kind of ['pc','mobile'])await run(browser,{engine,language,site:'device',kind,flow:'previous-date-legacy-new-check'},async page=>{
+ if(includesProduct('pc-checkup')) for(const language of ['ko','en'])for(const kind of ['pc','mobile'])await run(browser,{engine,language,site:'device',kind,flow:'previous-date-legacy-new-check'},async page=>{
   const storageKey=kind==='pc'?'pc-checkup-results-v1':'device-checkup-mobile-results-v1',test=kind==='pc'?'keyboard':'touch',stamp=Date.now()-7*86400000;
   await page.addInitScript(({storageKey,test,kind,stamp})=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem(storageKey,JSON.stringify({[test]:'ok',_inspection:{updatedAt:stamp}}));localStorage.setItem(`device-checkup-manual-${kind}-v1`,JSON.stringify({0:true}));sessionStorage.setItem('seeded','1');}},{storageKey,test,kind,stamp});
   await page.goto(`https://pc-checkup.pages.dev/${language==='ko'?'':language+'/'}${kind==='pc'?'checkup':'mobile'}.html?qa=1`,{waitUntil:'domcontentloaded'});

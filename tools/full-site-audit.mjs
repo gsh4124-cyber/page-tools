@@ -1,10 +1,11 @@
 import { newQaContext } from '../.github/qa/browser.mjs';
+import { includesProduct } from '../.github/qa/production-plan.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),output=path.join(root,'qa_evidence/full-audit');
+const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),output=path.join(root,'qa_evidence/full-audit',process.env.QA_PRODUCT || '');
 await fs.mkdir(output,{recursive:true});
 const hosts={'bible-reader-1iz.pages.dev':'bible-reader','random-ppobgi.pages.dev':'random-ppobgi','pc-checkup.pages.dev':'pc-checkup'},results=[],engines={chromium,firefox,webkit};
 async function makeContext(browser,width=390,height=844,storage='normal',language='ko'){
@@ -34,17 +35,17 @@ async function fit(page){assert(await page.evaluate(()=>document.documentElement
 for(const engine of (process.env.FULL_AUDIT_ENGINES||'chromium').split(',')){
  const browser=await engines[engine].launch({headless:true});
  try{
-  for(const [width,height] of [[320,740],[390,844],[844,390],[1280,900]])for(const host of Object.keys(hosts))await scenario(browser,{engine,width,height,site:host,flow:'home-layout'},async page=>{
+  for(const [width,height] of [[320,740],[390,844],[844,390],[1280,900]])for(const host of Object.keys(hosts).filter(host=>includesProduct(hosts[host])))await scenario(browser,{engine,width,height,site:host,flow:'home-layout'},async page=>{
    await page.goto(`https://${host}/?qa=1`,{waitUntil:'domcontentloaded'});
    await page.locator(host.startsWith('bible')?'#verses .verse':host.startsWith('random')?'#pickBtn':'#languagePicker').first().waitFor();await fit(page);
    if(host.startsWith('bible')){await page.evaluate(()=>{for(let i=0;i<20;i++)document.getElementById('fontUp').click();});assert.equal(await page.locator('#verses').evaluate(n=>parseFloat(getComputedStyle(n).fontSize)),32,'Large text must grow on mobile as well as desktop');await fit(page);}
    const unnamed=await page.evaluate(()=>[...document.querySelectorAll('button,input[type=button],input[type=submit]')].filter(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden').filter(n=>![n.getAttribute('aria-label'),n.title,n.textContent,n.value,(n.getAttribute('aria-labelledby')||'').split(/\s+/).map(id=>document.getElementById(id)?.textContent||'').join(' ')].some(v=>String(v||'').trim())).map(n=>n.id||n.outerHTML.slice(0,100)));
    assert.deepEqual(unnamed,[],'Visible controls without an accessible name');
   });
-  for(const language of ['en','fr','de','zh','ru','la','pt','ar'])await scenario(browser,{engine,width:390,height:844,language,site:'bible',flow:'language-entry-reader-controls'},async page=>{
+  if(includesProduct('bible-reader')) for(const language of ['en','fr','de','zh','ru','la','pt','ar'])await scenario(browser,{engine,width:390,height:844,language,site:'bible',flow:'language-entry-reader-controls'},async page=>{
    await page.goto(`https://bible-reader-1iz.pages.dev/${language}/?qa=1`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof currentBookData!=='undefined'&&!!currentBookData&&document.querySelector('#status').hidden);assert(await page.locator('#verses .verse').count()>0);assert.equal(await page.locator('#reloadChapter').count(),1);assert(await page.locator('#reloadChapter').isHidden());await fit(page);
   });
-  for(const language of ['ko','ar'])await scenario(browser,{engine,width:390,height:844,language,site:'random',flow:'tools-keyboard-coin-teams-safe-content'},async page=>{
+  if(includesProduct('random-ppobgi')) for(const language of ['ko','ar'])await scenario(browser,{engine,width:390,height:844,language,site:'random',flow:'tools-keyboard-coin-teams-safe-content'},async page=>{
    await page.goto(`https://random-ppobgi.pages.dev/${language==='ko'?'':language+'/'}?qa=1`,{waitUntil:'domcontentloaded'});await page.locator('#showTools').click();
    const dice=page.locator('[data-tool="dice"]');await dice.click();await dice.press(language==='ar'?'ArrowLeft':'ArrowRight');assert.equal(await page.locator('.tool-tab[aria-selected="true"]').getAttribute('data-tool'),'yut');
    await page.locator('.tool-tab[aria-selected="true"]').press('End');assert.equal(await page.locator('.tool-tab[aria-selected="true"]').getAttribute('data-tool'),'team');await page.locator('.tool-tab[aria-selected="true"]').press('Home');assert.equal(await page.locator('.tool-tab[tabindex="0"]').count(),1);
@@ -53,7 +54,7 @@ for(const engine of (process.env.FULL_AUDIT_ENGINES||'chromium').split(',')){
    await page.locator('[data-tool="team"]').click();await page.locator('#teamNames').fill('가\n나');await page.locator('#teamCount').selectOption('8');await page.locator('#makeTeams').click();assert.equal(await page.locator('#teamCount').inputValue(),'2');assert.equal(await page.locator('#teamResult .team-box').count(),2);
    await page.locator('#teamNames').fill('혼자');await page.locator('#makeTeams').click();assert.equal(await page.locator('#teamResult .team-box').count(),0);assert((await page.locator('#teamResult').textContent()).trim());await fit(page);
   });
-  for(const storage of ['blocked','malformed'])for(const site of ['bible','random','device'])await scenario(browser,{engine,width:390,height:844,site,storage,flow:'unavailable-or-damaged-storage'},async page=>{
+  for(const storage of ['blocked','malformed'])for(const site of ['bible','random','device'].filter(site=>includesProduct({bible:'bible-reader',random:'random-ppobgi',device:'pc-checkup'}[site])))await scenario(browser,{engine,width:390,height:844,site,storage,flow:'unavailable-or-damaged-storage'},async page=>{
    if(site==='bible'){
     await page.goto('https://bible-reader-1iz.pages.dev/?qa=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof currentBookData!=='undefined'&&!!currentBookData&&document.querySelector('#status').hidden);
     const before=await page.locator('#verses').evaluate(n=>parseFloat(getComputedStyle(n).fontSize));await page.locator('#fontUp').click();assert((await page.locator('#verses').evaluate(n=>parseFloat(getComputedStyle(n).fontSize)))>before,'Text size action must change the displayed text');
@@ -70,12 +71,12 @@ for(const engine of (process.env.FULL_AUDIT_ENGINES||'chromium').split(',')){
     if(storage==='blocked')await page.locator('.device-storage-note').waitFor();
    }await fit(page);
   });
-  await scenario(browser,{engine,width:390,height:844,site:'bible',flow:'failed-passage-explicit-retry'},async page=>{
+  if(includesProduct('bible-reader')) await scenario(browser,{engine,width:390,height:844,site:'bible',flow:'failed-passage-explicit-retry'},async page=>{
    await page.goto('https://bible-reader-1iz.pages.dev/?qa=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof currentBookData!=='undefined'&&!!currentBookData);
    await page.route('**/scripture/krv1961/Genesis.json',route=>route.abort());await page.locator('#bookSelect').selectOption('0',{force:true});await page.locator('#reloadChapter').waitFor({state:'visible'});assert(await page.locator('#status.error').isVisible());
    await page.unroute('**/scripture/krv1961/Genesis.json');await page.locator('#reloadChapter').click();await page.waitForFunction(()=>document.querySelector('#status').hidden&&document.querySelector('#reloadChapter').hidden&&document.querySelectorAll('#verses .verse').length===31);await fit(page);
   });
-  await scenario(browser,{engine,width:390,height:844,site:'device',flow:'denied-camera-and-microphone-remain-unconfirmed'},async page=>{
+  if(includesProduct('pc-checkup')) await scenario(browser,{engine,width:390,height:844,site:'device',flow:'denied-camera-and-microphone-remain-unconfirmed'},async page=>{
    await page.addInitScript(()=>Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>Promise.reject(new DOMException('Permission denied','NotAllowedError'))}}));
    await page.goto('https://pc-checkup.pages.dev/mobile.html?qa=1',{waitUntil:'domcontentloaded'});await page.locator('[data-device-experience="mobile"]').waitFor();await page.locator('#frontCam').click();await page.locator('#startMic').click();
    await page.waitForFunction(()=>document.querySelector('#camStatus').textContent.includes('권한')&&document.querySelector('#micStatus').textContent.includes('권한'));assert.equal(await page.locator('[data-x="ok"]').textContent(),'0');assert.equal(await page.locator('[data-x="bad"]').textContent(),'0');await fit(page);
