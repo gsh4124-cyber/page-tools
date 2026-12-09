@@ -32,9 +32,12 @@ All three projects publish `dist`, using these validated entry points:
 The same commands run in GitHub CI. They fail on source/security/behavior checks;
 the device build also validates all 117 localized pages before preserving legacy demo assets.
 Every artifact includes `build-revision.txt` and `build-manifest.json` with source commit and file digests.
-The Product Health Monitor waits for the pushed commit and verifies served runtime bytes
-before exercising the changed production sites in desktop/mobile Chromium. Existing six-hour
-HTTP health checks remain in place. Screenshot evidence is retained for seven days.
+The Product Health Monitor verifies the Cloudflare revision, manifest, and served runtime bytes
+before testing a product in desktop/mobile Chromium. It checks products changed by the push or
+still awaiting a successful product-level check from a prior run. Shared tooling or monitor
+changes select all three. When picking up a prior run, the served revision must match the
+current production inputs even if an unrelated push has since advanced `main`.
+Six-hour HTTP health checks run independently. Screenshot evidence is retained for seven days.
 
 Each product publishes a top-level `404.html` so missing paths return HTTP 404
 instead of Cloudflare Pages' implicit SPA home-page fallback. The error page has

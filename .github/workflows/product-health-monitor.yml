@@ -26,9 +26,10 @@ on:
 permissions:
   contents: read
   checks: read
+  actions: read
 
 concurrency:
-  group: vibe-coding-product-health-browser-v3-${{ github.ref }}
+  group: vibe-coding-product-health-browser-v3-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -55,6 +56,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Test production QA selection
+        run: node --test .github/qa/production-plan.test.mjs
       - name: Build all three candidate products
         run: |
           python3 tools/build_static.py random-ppobgi
@@ -205,7 +208,7 @@ jobs:
 
   production-browser:
     name: Production Browser QA (live deployed sites)
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.55.0-noble@sha256:b27e719ecbfef153e13fd24e8341736733bf2658b229677eb21ff57ff5d7fb29
@@ -213,170 +216,57 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Trust checked-out workspace in container
-        run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git -C "$GITHUB_WORKSPACE" ls-files > /dev/null
-      - name: Identify which deployed products changed
-        id: changed
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Plan changed and incomplete production checks
+        id: plan
         env:
-          BEFORE_SHA: ${{ github.event.before }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            echo 'projects=bible-reader random-ppobgi pc-checkup' >> "$GITHUB_OUTPUT"
-            echo 'deploy_projects=' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          before="$BEFORE_SHA"
-          if [ -z "$before" ] || [[ "$before" =~ ^0+$ ]] || ! git cat-file -e "$before^{commit}"; then
-            before="${GITHUB_SHA}^"
-          fi
-          files=$(git diff --name-only "$before" "$GITHUB_SHA")
-          projects=()
-          shared=false
-          if grep -Eq '^tools/(build_static|release_metadata|asset_cache)\.py$' <<< "$files"; then shared=true; fi
-          deploy_projects=()
-          # A workflow-only change runs all three live tests; it does not force a site deployment.
-          if grep -Eq '^(\.github/workflows/product-health-monitor\.yml$|\.github/qa/|tools/(verify-production|full-site-audit|site-flow-smoke|continuity-smoke|search-entry-smoke)\.mjs$)' <<< "$files"; then
-            projects=(bible-reader random-ppobgi pc-checkup)
-          fi
-          for project in bible-reader random-ppobgi pc-checkup; do
-            if [ "$shared" = true ] || grep -q "^$project/" <<< "$files"; then
-              if [[ ! " ${projects[*]} " =~ " $project " ]]; then projects+=("$project"); fi
-            fi
-            # Tests can exercise the published app using its current revision.
-            case "$project" in
-              bible-reader) qa_paths='^bible-reader/tools/(production-smoke|reader-(detail|experience)-smoke|memory-(collection|draft|grading|practice|quiz|usability)-smoke|memory-(quiz-mobile|tablet-layout|detail-audit))\.mjs$' ;;
-              random-ppobgi) qa_paths='^random-ppobgi/tests/' ;;
-              pc-checkup) qa_paths='^pc-checkup/tools/(device-experience|production|header-layout)-smoke\.mjs$' ;;
-            esac
-            if [ "$shared" = true ] || { grep "^$project/" <<< "$files" | grep -Ev "$qa_paths" | grep -q .; }; then
-              deploy_projects+=("$project")
-            fi
-          done
-          echo "Live browser targets: ${projects[*]:-none}"
-          echo "Require new Cloudflare deployment: ${deploy_projects[*]:-none}"
-          echo "projects=${projects[*]}" >> "$GITHUB_OUTPUT"
-          echo "deploy_projects=${deploy_projects[*]}" >> "$GITHUB_OUTPUT"
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/qa/production-plan.mjs
       - uses: actions/setup-python@v6
+        if: steps.plan.outputs.projects != ''
         with:
           python-version: '3.13'
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - name: Build expected production manifests with the same entry points
-        if: steps.changed.outputs.deploy_projects != ''
-        env:
-          PROJECTS: ${{ steps.changed.outputs.deploy_projects }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for project in $PROJECTS; do
-            if [ "$project" = pc-checkup ]; then
-              python3 pc-checkup/tools/build_site.py
-            else
-              python3 tools/build_static.py "$project"
-            fi
-          done
-      - name: Verify production commit, manifest and served runtime bytes
-        if: steps.changed.outputs.deploy_projects != ''
-        env:
-          PROJECTS: ${{ steps.changed.outputs.deploy_projects }}
-        run: node tools/verify-production.mjs
-      - name: Read back served Bible Reader code before browser QA
-        if: contains(steps.changed.outputs.projects, 'bible-reader')
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Build output includes packaging-time metadata such as favicon links.
-          # Workflow-only runs skip the earlier deployment build, so prepare the
-          # same artifact here when it is not already available.
-          if [ ! -s bible-reader/dist/build-manifest.json ]; then
-            python3 tools/build_static.py bible-reader
-          fi
-          for asset in index.html reader-experience.js i18n-layout.css; do
-            tmp=$(mktemp)
-            curl -fsSL --retry 2 --max-time 25 -H 'Cache-Control: no-cache' "https://bible-reader-1iz.pages.dev/$asset?verify=$GITHUB_SHA" -o "$tmp"
-            # Cloudflare Web Analytics injects a marked beacon block into served HTML.
-            if [ "${asset##*.}" = html ]; then
-              python3 -c 'import re,sys;p=sys.argv[1];s=open(p,encoding="utf-8").read();open(p,"w",encoding="utf-8",newline="").write(re.sub(r"<!-- Cloudflare Pages Analytics --><script defer src=.https://static\.cloudflareinsights\.com/beacon\.min\.js. data-cf-beacon=.\{\"token\": \"[0-9a-f]{32}\"\}.></script><!-- Cloudflare Pages Analytics -->","",s,count=1))' "$tmp"
-            fi
-            if ! cmp -s "bible-reader/dist/$asset" "$tmp"; then
-              echo "::error::Bible Reader live $asset does not match the built artifact at $GITHUB_SHA"
-              rm -f "$tmp"
-              exit 1
-            fi
-            rm -f "$tmp"
-          done
-          echo "Bible Reader production artifact readback matched: HTML, JS and CSS."
-      - uses: actions/setup-node@v5
-        if: steps.changed.outputs.projects != ''
-        with:
-          node-version: 22
       - name: Install matching Playwright package
-        if: steps.changed.outputs.projects != ''
+        if: steps.plan.outputs.projects != ''
         run: npm install --no-save playwright@1.55.0
       - name: Verify production QA excludes analytics traffic
-        if: steps.changed.outputs.projects != ''
+        id: ready
+        if: steps.plan.outputs.projects != ''
         env:
           QA_BROWSER_TEST: "1"
-        run: |
-          node --test .github/qa/browser.test.mjs
-          node .github/qa/open.mjs --check
-      - name: Random Picker desktop and mobile production interaction
-        if: contains(steps.changed.outputs.projects, 'random-ppobgi')
+        run: node --test .github/qa/browser.test.mjs
+      # Step names are the per-product checkpoints read by production-plan.mjs.
+      - name: Verify and test bible-reader
+        if: "!cancelled() && steps.ready.outcome == 'success' && contains(steps.plan.outputs.projects, 'bible-reader')"
         env:
-          # A workflow/test-only push does not attest a new Cloudflare deployment.
-          DEPLOY_VERIFIED_SHA: ${{ contains(steps.changed.outputs.deploy_projects, 'random-ppobgi') && github.sha || '' }}
-        run: node random-ppobgi/tests/live-browser-proof.mjs
-      - name: Random Picker saved results and reroll regression
-        if: contains(steps.changed.outputs.projects, 'random-ppobgi')
-        run: node random-ppobgi/tests/experience-browser-smoke.mjs
-      - name: Random Picker saved setup restoration and legacy data preservation
-        if: contains(steps.changed.outputs.projects, 'random-ppobgi')
+          PRODUCTION_PLAN: ${{ steps.plan.outputs.plan }}
+        run: node .github/qa/production-product.mjs bible-reader
+      - name: Verify and test random-ppobgi
+        if: "!cancelled() && steps.ready.outcome == 'success' && contains(steps.plan.outputs.projects, 'random-ppobgi')"
         env:
-          SETTINGS_TEST_EVIDENCE: random-ppobgi/qa_evidence/live/settings
-        run: node random-ppobgi/tests/settings-browser-smoke.mjs
-      - name: Random Picker game input, animation and result consistency
-        if: contains(steps.changed.outputs.projects, 'random-ppobgi')
+          PRODUCTION_PLAN: ${{ steps.plan.outputs.plan }}
+        run: node .github/qa/production-product.mjs random-ppobgi
+      - name: Verify and test pc-checkup
+        if: "!cancelled() && steps.ready.outcome == 'success' && contains(steps.plan.outputs.projects, 'pc-checkup')"
         env:
-          GAME_CONTRACT_EVIDENCE: random-ppobgi/qa_evidence/live/game-contract
-          DEPLOY_VERIFIED_SHA: ${{ contains(steps.changed.outputs.deploy_projects, 'random-ppobgi') && github.sha || '' }}
-        run: node random-ppobgi/tests/game-contract-browser.mjs
-      - name: Random Picker production guide layout and tool entry
-        if: contains(steps.changed.outputs.projects, 'random-ppobgi')
-        env:
-          GUIDE_TEST_EVIDENCE: random-ppobgi/qa_evidence/live/guides
-        run: node random-ppobgi/tests/guide-browser-smoke.mjs
-      - name: Bible Reader production navigation and multilingual interactions
-        if: contains(steps.changed.outputs.projects, 'bible-reader')
-        run: node bible-reader/tools/production-smoke.mjs
-      - name: DEVICE CHECKUP production PC and mobile result interactions
-        if: contains(steps.changed.outputs.projects, 'pc-checkup')
-        run: node pc-checkup/tools/device-experience-smoke.mjs
-      - name: Verify live stable reading, completion and tool counters
-        run: node tools/site-flow-smoke.mjs
-      - name: Audit live layouts, blocked storage and recovery
-        run: node tools/full-site-audit.mjs
-      - name: Verify live backup and previous inspection flows
-        run: node tools/continuity-smoke.mjs
-      - name: Verify search guide entry and destination behavior
-        if: steps.changed.outputs.projects != ''
-        run: node tools/search-entry-smoke.mjs
+          PRODUCTION_PLAN: ${{ steps.plan.outputs.plan }}
+        run: node .github/qa/production-product.mjs pc-checkup
       - name: Notify participating search engines after verified production deployment
-        if: github.event_name == 'push' && steps.changed.outputs.deploy_projects != ''
+        if: "!cancelled() && steps.ready.outcome == 'success' && github.event_name == 'push'"
         env:
-          PROJECTS: ${{ steps.changed.outputs.deploy_projects }}
-        run: node tools/notify-indexnow.mjs
+          PRODUCTION_PLAN: ${{ steps.plan.outputs.plan }}
+        run: node .github/qa/production-product.mjs notify
       - name: Preserve production browser screenshots and results
-        if: always() && steps.changed.outputs.projects != ''
+        if: always() && steps.plan.outputs.projects != ''
         uses: actions/upload-artifact@v6
         with:
           name: page-tools-production-browser-${{ github.run_id }}

@@ -1,10 +1,11 @@
 import { newQaContext } from '../.github/qa/browser.mjs';
+import { includesProduct } from '../.github/qa/production-plan.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),output=path.join(root,'qa_evidence/site-flow');
+const root=fileURLToPath(new URL('../',import.meta.url)),local=process.argv.includes('--local'),output=path.join(root,'qa_evidence/site-flow',process.env.QA_PRODUCT || '');
 await fs.mkdir(output,{recursive:true});
 const projects={'random-ppobgi.pages.dev':'random-ppobgi','bible-reader-1iz.pages.dev':'bible-reader','pc-checkup.pages.dev':'pc-checkup'};
 const results=[],engines={chromium,firefox,webkit};
@@ -28,7 +29,7 @@ for(const engine of (process.env.SITE_FLOW_ENGINES||'chromium').split(',')){
  const browser=await engines[engine].launch({headless:true});
  try{
   for(const width of [390,1280]){
-   {
+   if(includesProduct('bible-reader')) {
    let release;const gate=new Promise(resolve=>release=resolve),{context}=await contextFor(browser,width,gate);
    try{
     await context.addInitScript(()=>{localStorage.setItem('bible-reader-font-size','32');localStorage.setItem('bible-reader-width','720');});
@@ -47,7 +48,7 @@ for(const engine of (process.env.SITE_FLOW_ENGINES||'chromium').split(',')){
     assert((await page.locator('#verses .verse').count())>0);results.push({engine,width,product:'bible',flow:'saved typography before paint; delayed book keeps space and clears stale text',pass:true});
    }finally{release();await context.close();}
    }
-   for(const kind of ['pc','mobile']){
+   if(includesProduct('pc-checkup')) for(const kind of ['pc','mobile']){
     const {context,events}=await contextFor(browser,width);
     try{
      const page=await context.newPage();await page.goto(`https://pc-checkup.pages.dev/${kind==='pc'?'checkup':'mobile'}.html`,{waitUntil:'domcontentloaded'});
@@ -65,6 +66,7 @@ for(const engine of (process.env.SITE_FLOW_ENGINES||'chromium').split(',')){
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));results.push({engine,width,product:kind,flow:'explicit unknown, next, finish once, saved result reload and new run',pass:true});
     }finally{await context.close();}
    }
+   if(includesProduct('random-ppobgi')) {
    const {context,events}=await contextFor(browser,width);
    try{
     const page=await context.newPage();await page.goto('https://random-ppobgi.pages.dev/',{waitUntil:'domcontentloaded'});await page.locator('#showTools').click();
@@ -77,6 +79,7 @@ for(const engine of (process.env.SITE_FLOW_ENGINES||'chromium').split(',')){
     const before=events.length;await page.goto('https://random-ppobgi.pages.dev/?qa=1',{waitUntil:'domcontentloaded'});await page.locator('#showTools').click();await page.locator('[data-tool="dice"]').click();await page.locator('#rollDice').click();await page.locator('#diceResult[aria-busy="false"]').waitFor();assert.equal(events.length,before,'QA uses are not counted');
     results.push({engine,width,product:'random',flow:'yut/dice once per completed use, rapid-click lock and QA suppression',pass:true});
    }finally{await context.close();}
+   }
   }
  }finally{await browser.close();}
 }
