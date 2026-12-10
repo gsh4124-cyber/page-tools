@@ -1,11 +1,25 @@
 # PROJECT STATUS — DEVICE CHECKUP
 
-- 마지막 기술상태 갱신: 2026-10-04
+- 마지막 기술상태 갱신: 2026-12-10
 - 저장소 역할: `gsh4124-cyber/page-tools`의 `main / pc-checkup/`가 DEVICE CHECKUP 실제 코드·배포·기술상태 원본
 - 상위 사업구조: 황제 Vault `직장/바이브코딩/_INDEX.md`, `직장/바이브코딩/페이지형/_INDEX.md`
 - 빠르게 변하는 운영상태·Portfolio Mode·Gate·다음 행동: Supabase `hwangje_ops` / project key `vibecoding`
 - 로컬 checkout 경로: 환경별로 다를 수 있으며 Canonical로 고정하지 않음. 작업 시 `page-tools/main`의 실제 checkout 위치를 확인
 - 운영 주소: https://pc-checkup.pages.dev/
+
+## 2026-12-10 사용 동선 개선 (bb93718, 6355e66)
+
+- 새 파일 `flow.js`·`flow.css`. 원본 HTML에 직접 넣지 않고 빌드의 `tools/polish_ui.py` 마지막 단계가 13개 언어 117쪽 전부에 주입한다.
+- 휴대폰(≤860px) 머리글에 '검사 목록' 버튼: 기존 `.navlinks` 링크를 복제해 2열 메뉴로 펼친다. 버튼 문구는 `flow.js`의 언어별 표에서 고른다. 넓은 화면 메뉴는 그대로다.
+- 전체 점검(`checkup`·`mobile`): 진행률 카드가 화면 밖으로 나가면 머리글 아래에 진행률 한 줄과 막대를 띄운다. PC 점검은 '다음 미확인 검사' 버튼 복제본도 붙는다.
+- 넓은 화면 개별 검사: 접힌 `details.rec-details` 도움말이 본문 높이만큼 늘어나던 것을 `align-self:start`로 고정했다.
+- 검증: 공식 빌드 PASS, DEVICE CHECKUP Monorepo QA·Product Health Monitor SUCCESS(6355e66), 운영 사이트 직접 확인.
+
+### 다음 작업자가 알아야 할 검사 조건
+
+- `tools/device-experience-smoke.mjs`는 390px 휴대폰에서 `#languagePicker`가 **보여야** 한다. 언어 선택을 접히는 메뉴 안으로 옮겼다가 운영 QA가 실패했다(bb93718 → 6355e66에서 복구).
+- `tools/header-layout-smoke.mjs`: 1280·1440px에서 `.nav` 높이 ≤72px, 링크 7개 이상 한 줄, 넘침 없음.
+- 원본 HTML은 빌드 전 상태다(이모지 아이콘, 페이지별 브랜드명). 화면 판단은 `dist/` 빌드 결과나 운영 사이트로 한다.
 
 ## 현재 단계
 

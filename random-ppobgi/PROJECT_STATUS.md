@@ -1,11 +1,23 @@
 # PROJECT STATUS — random-ppobgi
 
-- 마지막 기술상태 갱신: 2026-11-25
+- 마지막 기술상태 갱신: 2026-12-10
 - 저장소 역할: `gsh4124-cyber/page-tools`의 `main / random-ppobgi/`가 랜덤뽑기 웹서비스의 실제 코드·배포·기술상태 원본
 - 상위 사업구조: 황제 Vault `직장/바이브코딩/_INDEX.md`
 - 빠르게 변하는 운영상태·Portfolio Mode·Gate·다음 행동: Supabase `hwangje_ops` / project key `vibecoding`
 - 로컬 checkout 경로: 환경별로 다를 수 있으며 Canonical로 고정하지 않음. 작업 시 `page-tools/main`의 실제 checkout 위치를 확인
 - 운영 주소: https://random-ppobgi.pages.dev/
+
+## 2026-12-10 사용 동선 개선 (5617d14, 6355e66)
+
+- 새 파일 `reset-undo.js`(`index.html`에서 로드, 언어 페이지도 `full-app-loader.js`가 같은 `index.html`을 쓰므로 함께 적용). 머리글 '초기화'는 확인 없이 이름까지 지우므로, 직전 상태(뽑기 방식, 번호/이름 모드, 인원, 이름, 결과 설정)를 기억해 7초 동안 '되돌리기'를 띄운다. 기본값 그대로일 때는 띄우지 않는다. 17개 언어 문구 포함.
+- `app.css` 끝: 휴대폰(≤600px)에서 `.picker-examples`(바로가기·예시 버튼)를 옆으로 넘기는 한 줄로 바꿔 뽑기 카드를 약 48px 위로 올렸다.
+- 검증: 빌드 PASS, `npm test` 25/25, Random Ppobgi Monorepo QA·Product Health Monitor SUCCESS(6355e66), 운영 사이트 320~600px 넘침 0px.
+
+### 다음 작업자가 알아야 할 검사 조건
+
+- 가로 넘침은 2px까지만 허용된다(`tests/experience-browser-smoke.mjs`, `game-contract-browser.mjs`, `i18n-browser-smoke.mjs`). 일부 폭에서 `.wrap` 좌우 여백이 10px이라 음수 margin으로 화면 끝까지 늘린 줄이 3px 넘쳐 실패했다(5617d14 → 6355e66에서 복구).
+- `i18n-browser-smoke.mjs`: 휴대폰에서 `.logo`와 `.header-actions`(효과음·초기화·언어 선택)가 한 줄, 세로 중심 차이 ≤2px.
+- 한국어 루트의 언어 선택은 운영의 `functions/_middleware.js`가 넣는다. 로컬 `dist` 정적 서버에서는 보이지 않는 것이 정상이다.
 
 ## 2026-11-25 AdSense 콘텐츠 심사 결과와 보완
 

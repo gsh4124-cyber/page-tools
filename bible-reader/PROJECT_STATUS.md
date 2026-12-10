@@ -1,11 +1,24 @@
 # PROJECT STATUS — bible-reader
 
-- 마지막 기술상태 갱신: 2026-10-04
+- 마지막 기술상태 갱신: 2026-12-10
 - 저장소 역할: `gsh4124-cyber/page-tools`의 `main / bible-reader/`가 성경 읽기 웹서비스의 실제 코드·배포·기술상태 원본
 - 상위 사업구조: 황제 Vault `직장/바이브코딩/_INDEX.md`
 - 빠르게 변하는 운영상태·Portfolio Mode·Gate·다음 행동: Supabase `hwangje_ops` / project key `vibecoding`
 - 로컬 checkout 경로: 환경별로 다를 수 있으며 Canonical로 고정하지 않음. 작업 시 `page-tools/main`의 실제 checkout 위치를 확인
 - 운영 주소: https://bible-reader-1iz.pages.dev/
+
+## 2026-12-10 읽기 동선·상단 컨트롤 개선 (f3e09ac)
+
+- 새 파일 `reading-bar.js`·`reading-bar.css`(`index.html`에서 `memory-quiz` 다음에 로드).
+- 읽는 중 위로 스크롤하면, 장 제목과 아래쪽 장 이동이 안 보일 때 하단 고정 막대(이전 장·현재 장·다음 장·검색)를 띄운다. 기존 `#prevChapterTitle`·`#nextChapterTitle`·`#chapterTitle`·`#searchToggle`을 눌러 동작을 재사용한다. 열린 대화상자·검색·집중 모드에서는 숨긴다(닫힌 `role=dialog`가 있어 보임 여부로 판단).
+- 상단 버튼(비교·노트·더보기) 모양 통일, 외우기 버튼 강조, 넓은 화면(≥1180px)에 서비스 이름 링크(`.rb-brand`).
+- 검증: Bible Reader Monorepo QA·Product Health Monitor SUCCESS, 운영 확인.
+
+### 다음 작업자가 알아야 할 검사 조건
+
+- `production-smoke`의 `assertCompactTopbar`: 휴대폰 2줄, ≥700px 1줄, 컨트롤의 x/y 순서 고정. 상단 버튼 위치를 바꾸면 깨진다.
+- 외우기 테스트는 `#toolbarMoreToggle` → `.memory-menu-button`/`.memory-practice-menu-button`을 누른다.
+- 전체 빌드는 느린 PC에서 5분 넘게 걸릴 수 있다. 검사는 개별 validator로 나눠 돌릴 수 있다.
 
 ## 현재 단계
 
