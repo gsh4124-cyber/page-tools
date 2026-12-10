@@ -100,4 +100,19 @@ if _REC_INTL.exists():
             _t = _p.read_text(encoding='utf-8')
             if 'recommend-intl.js' not in _t and '</body>' in _t:
                 _p.write_text(_t.replace('</body>', '<script src="/recommend-intl.js" defer></script></body>', 1), encoding='utf-8')
-print(f'UI polished: {changed} pages (icons, brand, header and card alignment)')
+# Navigation aids on every app page: phone test menu and sticky full-check progress (flow.js/css).
+_flowed = 0
+if (DIST.parent / 'flow.js').exists():
+    _sh.copyfile(DIST.parent / 'flow.js', DIST / 'flow.js')
+    _sh.copyfile(DIST.parent / 'flow.css', DIST / 'flow.css')
+    for _p in DIST.rglob('*.html'):
+        if LEGACY & set(_p.relative_to(DIST).parts):
+            continue
+        _t = _p.read_text(encoding='utf-8')
+        if 'class="navlinks"' not in _t or '/flow.js' in _t or '</head>' not in _t or '</body>' not in _t:
+            continue
+        _t = _t.replace('</head>', '<link rel="stylesheet" href="/flow.css"></head>', 1)
+        _t = _t.replace('</body>', '<script src="/flow.js" defer></script></body>', 1)
+        _p.write_text(_t, encoding='utf-8')
+        _flowed += 1
+print(f'UI polished: {changed} pages (icons, brand, header and card alignment); navigation aids on {_flowed} pages')

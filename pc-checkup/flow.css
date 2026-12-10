@@ -1,0 +1,32 @@
+/* 사용 동선 보조 (flow.js). 넓은 화면은 기존 머리글 메뉴를 그대로 쓴다. */
+.flow-menu-toggle{display:none}
+.flow-menu{display:none}
+@media (max-width:860px){
+  .flow-menu-toggle{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;margin-left:auto;padding:0 13px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .flow-menu-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .flow-menu-toggle[aria-expanded="true"]{border-color:rgba(110,231,183,.55);background:rgba(110,231,183,.1)}
+  header .nav > .brand{order:0}
+  header .nav > .flow-menu-toggle{order:1}
+  .flow-menu .language-picker{grid-column:1 / -1;margin:4px 0 0;width:100%}
+  .flow-menu .language-picker select{width:100%;min-height:44px}
+  .flow-menu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px 14px;border-top:1px solid rgba(255,255,255,.06)}
+  .flow-menu a{display:flex;align-items:center;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03);color:inherit;font-size:15px;font-weight:600;text-decoration:none}
+  .flow-menu a:first-child,.flow-menu a:nth-child(2){border-color:rgba(110,231,183,.28)}
+  .flow-menu a[aria-current="page"]{border-color:rgba(110,231,183,.6);background:rgba(110,231,183,.1)}
+}
+@media (max-width:380px){.flow-menu-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.flow-menu-toggle{padding:0 12px}}
+
+.flow-progress{position:fixed;z-index:45;left:0;right:0;display:flex;gap:8px;align-items:center;padding:8px max(12px,calc((100% - 1120px)/2));background:rgba(8,13,19,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
+.flow-progress.on{opacity:1;transform:none;pointer-events:auto}
+.flow-progress button{font:inherit;color:inherit;cursor:pointer}
+.flow-progress-main{flex:1;min-width:0;display:grid;gap:6px;padding:4px 2px;border:0;background:none;text-align:left}
+.flow-progress-main b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-progress-main i{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.flow-progress-main s{display:block;height:100%;width:0;border-radius:inherit;background:#6ee7b7;text-decoration:none;transition:width .2s}
+.flow-progress-next{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:11px;background:#6ee7b7;color:#062018!important;font-size:14px!important;font-weight:800}
+.flow-progress-next:disabled{opacity:.5}
+@media (prefers-reduced-motion:reduce){.flow-progress,.flow-progress-main s{transition:none}}
+@media print{.flow-progress,.flow-menu-toggle,.flow-menu{display:none!important}}
+
+/* 넓은 화면 개별 검사: 접힌 도움말 상자가 본문 높이만큼 늘어나 빈 상자로 보이지 않게 한다. */
+@media (min-width:861px){.tool-layout > :is(aside.side,details.rec-details){align-self:start}}
