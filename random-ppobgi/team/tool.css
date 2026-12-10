@@ -19,7 +19,8 @@
 .team-tool label { display: block; font-size: 14px; font-weight: 800; }
 
 .team-tool textarea,
-.team-tool select {
+.team-tool select,
+.team-tool input {
   border: 1px solid #b8ac9d;
   border-radius: 9px;
   background: var(--card);
@@ -35,10 +36,11 @@
   resize: vertical;
 }
 
-.team-tool select { min-height: 44px; padding: 4px 9px; }
+.team-tool select, .team-tool input { min-height: 44px; padding: 4px 9px; }
+.team-tool input { width: 100%; max-width: 110px; }
 .team-tool .button { border: 1px solid var(--dark); font-family: inherit; cursor: pointer; }
 .team-actions .button { background: var(--card); color: var(--text); }
-.team-tool :is(button, textarea, select):focus-visible { outline: 3px solid #92734d; outline-offset: 3px; }
+.team-tool :is(button, textarea, select, input):focus-visible { outline: 3px solid #92734d; outline-offset: 3px; }
 .team-error { margin: 0 0 8px; color: #9b3026; }
 .team-results { margin: 10px 0 18px; }
 .team-results h2 { margin: 0 0 7px; font-size: 17px; }

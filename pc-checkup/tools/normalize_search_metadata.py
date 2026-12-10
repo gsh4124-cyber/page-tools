@@ -162,7 +162,7 @@ for path in pages:
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
         heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
-                      if path.name == 'checkup.html' else '휴대폰 터치·불량화소 검사 | 화면 일부·검은 점 점검 - DEVICE CHECKUP')
+                      if path.name == 'checkup.html' else '휴대폰 터치 테스트 | 화면 일부·멀티터치 확인 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', f'<h1>{heading}</h1>', text, count=1)
         if path.name == 'checkup.html':
@@ -170,7 +170,7 @@ for path in pages:
         else:
             text = re.sub(
                 r'(<p class="section-intro">)[\s\S]*?(</p>)',
-                r'\g<1>휴대폰 화면 일부가 안 눌리거나 검은 점이 보이나요? 터치·멀티터치와 불량화소를 브라우저에서 바로 검사할 수 있어요. 카메라·마이크·스피커도 항목별로 점검해 보세요.\g<2>',
+                r'\g<1>아이폰이나 갤럭시에서 화면 일부가 안 눌리나요? 브라우저에서 휴대폰 터치 테스트를 열고, 화면을 따라 그리거나 여러 손가락을 대서 끊기는 구역과 동시 터치를 확인하세요. 불량화소와 카메라·마이크·스피커도 검사할 수 있어요.\g<2>',
                 text, count=1,
             )
             tests = {
@@ -240,7 +240,7 @@ last_modified.update({url(lang, 'mic.html'): '2026-11-14' for lang in LOCALES})
 last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page in ['speaker.html', 'webcam.html']})
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
-last_modified[ORIGIN+'/mobile'] = '2026-12-01'
+last_modified[ORIGIN+'/mobile'] = '2026-12-11'
 last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHECKS})
 last_modified.update({address: '2026-12-08' for address in translated_urls})
 last_modified[ORIGIN+'/'] = '2026-12-09'
