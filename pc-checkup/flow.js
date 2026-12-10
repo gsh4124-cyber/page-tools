@@ -32,17 +32,8 @@
         menu.append(link);
       });
       const wrap = header.querySelector('.nav') || header;
-      const picker = wrap.querySelector('.language-picker');
-      (picker || nav).before(toggle);
+      nav.before(toggle);
       header.append(menu);
-      // 휴대폰에서는 언어 선택을 메뉴 맨 아래로 옮겨 머리글에 이름과 '검사 목록'만 남긴다.
-      if (picker) {
-        const home = picker.parentElement, after = picker.nextSibling;
-        const phone = matchMedia('(max-width:860px)');
-        const place = () => { if (phone.matches) { if (picker.parentElement !== menu) menu.append(picker); } else if (picker.parentElement !== home) home.insertBefore(picker, after); };
-        place();
-        phone.addEventListener ? phone.addEventListener('change', place) : phone.addListener(place);
-      }
       const setOpen = open => { menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
       toggle.addEventListener('click', () => setOpen(menu.hidden));
       document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });

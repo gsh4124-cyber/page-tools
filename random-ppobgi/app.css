@@ -1043,7 +1043,7 @@ main:has(#pickerArea[hidden]) > .picker-result-ad{display:none}
 
 /* 사용 동선: 휴대폰에서 바로가기·예시 버튼을 옆으로 넘기는 한 줄로 두어 뽑기 화면을 위로 올린다. */
 @media (max-width:600px){
-  .picker-examples{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:-13px;margin-right:-13px;padding:0 13px 2px;scroll-padding-left:13px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .picker-examples{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;max-width:100%;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .picker-examples::-webkit-scrollbar{display:none}
   .picker-examples a,.picker-examples button{flex:none;white-space:nowrap;scroll-snap-align:start}
   #home-tool-links{margin-bottom:10px}
