@@ -57,7 +57,7 @@ try{
      if(route==='team'){
       const demo=page.getByRole('button',{name:'12명으로 바로 해보기',exact:true});
       const names=page.getByLabel('참가자 이름',{exact:true});
-      const teamCount=page.getByLabel('팀 수',{exact:true});
+      const teamCount=page.getByLabel('팀 수 또는 인원 제한',{exact:true});
       const submit=page.getByRole('button',{name:'명단으로 팀 나누기',exact:true});
       const results=page.locator('#team-page-groups');
       const capture=engine==='chromium'&&width===320;
@@ -92,8 +92,14 @@ try{
       await teamCount.selectOption('3');
       await submit.click();
       assert.deepEqual(await results.locator('ul').evaluateAll(lists=>lists.map(list=>list.children.length)),[5,4,4]);
-      assert.deepEqual((await results.locator('li').allTextContents()).sort(),participants.sort());
+      const sortedParticipants=[...participants].sort();
+      assert.deepEqual((await results.locator('li').allTextContents()).sort(),sortedParticipants);
       assert.equal(await results.locator('li b').count(),0);
+      await teamCount.selectOption('max-size');
+      await page.getByLabel('팀당 최대 인원',{exact:true}).fill('3');
+      await submit.click();
+      assert.deepEqual(await results.locator('ul').evaluateAll(lists=>lists.map(list=>list.children.length)),[3,3,3,2,2]);
+      assert.deepEqual((await results.locator('li').allTextContents()).sort(),sortedParticipants);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      }
      if(route==='guide/classroom'){
