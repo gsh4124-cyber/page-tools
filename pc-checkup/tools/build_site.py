@@ -81,6 +81,7 @@ shutil.copytree(ROOT / 'about', dist / 'about', dirs_exist_ok=True)
 # Keep it outside the translated 117-page app and sitemap validation contract.
 shutil.copyfile(ROOT / '404.html', dist / '404.html')
 shutil.copyfile(ROOT / 'og-image.png', dist / 'og-image.png')
+shutil.copyfile(ROOT / 'sitemap-core.xml', dist / 'sitemap-core.xml')
 add_share_metadata(dist, 'https://pc-checkup.pages.dev', verbatim=('refundproof', 'proofrail', 'finalcheck'),
                    theme=lambda page: '#f5f3ee' if page.parts[0] in {'about', 'privacy'} else '#0b0f14')
 # Content-addressed /static/ URLs replace the old per-revision ?v= cache-buster.
