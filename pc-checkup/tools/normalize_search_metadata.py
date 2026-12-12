@@ -170,7 +170,7 @@ for path in pages:
         else:
             text = re.sub(
                 r'(<p class="section-intro">)[\s\S]*?(</p>)',
-                r'\g<1>아이폰이나 갤럭시에서 화면 일부가 안 눌리나요? 브라우저에서 휴대폰 터치 테스트를 열고, 화면을 따라 그리거나 여러 손가락을 대서 끊기는 구역과 동시 터치를 확인하세요. 불량화소와 카메라·마이크·스피커도 검사할 수 있어요.\g<2>',
+                r'\g<1>아이폰이나 갤럭시에서 화면 일부가 안 눌리나요? 화면을 손가락으로 훑고, 검사 결과에서 터치가 기록된 칸과 비어 있는 칸을 확인하세요. 여러 손가락을 대면 동시 터치 수도 확인할 수 있어요.\g<2>',
                 text, count=1,
             )
             tests = {
@@ -184,6 +184,11 @@ for path in pages:
             shortcut_nav = f'<nav class="mobile-test-shortcuts" id="mobile-tests" aria-label="휴대폰 개별 검사" tabindex="-1">{shortcuts}</nav>'
             progress = '<div class="mobile-progress-card">'
             text = text.replace(progress, shortcut_nav + progress, 1)
+            result_actions = '</div><div class="mobile-result-actions" data-test="touch">'
+            touch_review = Path(__file__).with_name('touch_review_ko.html').read_text(encoding='utf-8')
+            if text.count(result_actions) != 1:
+                raise RuntimeError('Missing mobile touch result area')
+            text = text.replace(result_actions, touch_review + result_actions, 1)
         guide = Path(__file__).with_name('search_' + path.stem + '_ko.html').read_text(encoding='utf-8')
         if 'id="device-flow-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
@@ -240,7 +245,7 @@ last_modified.update({url(lang, 'mic.html'): '2026-11-14' for lang in LOCALES})
 last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page in ['speaker.html', 'webcam.html']})
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
-last_modified[ORIGIN+'/mobile'] = '2026-12-11'
+last_modified[ORIGIN+'/mobile'] = '2026-12-12'
 last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHECKS})
 last_modified.update({address: '2026-12-08' for address in translated_urls})
 last_modified[ORIGIN+'/'] = '2026-12-09'

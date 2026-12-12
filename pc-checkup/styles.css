@@ -40,3 +40,26 @@ body{margin:0;font-family:"Pretendard Variable",Pretendard,ui-sans-serif,system-
 .manual-ad > ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 
 main p>a:only-child:not(.btn){padding-block:4px}
+
+.touch-review {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.touch-review h4 { margin: 0 0 8px; }
+.touch-review-body { display: grid; grid-template-columns: minmax(60px, 94px) 1fr; gap: 12px; align-items: start; }
+.touch-review-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  aspect-ratio: 8 / 13;
+}
+.touch-review-grid span { border: 1px dashed #9daec1; border-radius: 2px; }
+.touch-review-grid .visited { border: 1px solid #34d399; background: #34d399; }
+.touch-review p { margin: 0; font-size: 13px; line-height: 1.55; }
+.touch-review .touch-review-counts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 5px; }
+.touch-review-counts .recorded { color: #69e2b7; }

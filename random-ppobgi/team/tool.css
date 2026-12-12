@@ -44,6 +44,9 @@
 .team-error { margin: 0 0 8px; color: #9b3026; }
 .team-results { margin: 10px 0 18px; }
 .team-results h2 { margin: 0 0 7px; font-size: 17px; }
+.team-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 8px 0; }
+.team-copy .button { background: var(--card); color: var(--text); }
+.team-copy [role="status"] { color: #665d52; font-size: 13px; }
 .team-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr)); gap: 7px; }
 .team-groups section { min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
 .team-groups h3 { margin: 0; font-size: 14px; }

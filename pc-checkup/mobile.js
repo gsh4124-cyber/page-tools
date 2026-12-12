@@ -48,10 +48,12 @@ document.querySelectorAll('.mobile-result-actions').forEach(group=>{
     setResult(group.dataset.test,b.dataset.result);
   });
 });
-$('#resetMobileResults').onclick=()=>{stopCamera();stopMic();closeTouchTest();navigator.vibrate?.(0);frontCameraOk=false;backCameraOk=false;frontDeviceId='';backDeviceId='';$('#cameraAutoStatus').textContent='';$('#micAutoStatus').textContent='';results={};try{window.DeviceStorage.removeItem(resultKey);}catch{}renderResults();};
+$('#resetMobileResults').onclick=()=>{stopCamera();stopMic();closeTouchTest();buildTouchGrid();navigator.vibrate?.(0);frontCameraOk=false;backCameraOk=false;frontDeviceId='';backDeviceId='';$('#cameraAutoStatus').textContent='';$('#micAutoStatus').textContent='';results={};try{window.DeviceStorage.removeItem(resultKey);}catch{}renderResults();};
 renderResults();
 
-const touchLayer=$('#touchTestLayer'),touchGrid=$('#touchGrid');
+const touchLayer=$('#touchTestLayer'),touchGrid=$('#touchGrid'),touchReview=$('#touchReview');
+const touchAutoMessage=$('#touchAutoMessage');
+const touchInitialMessage=touchAutoMessage.textContent;
 let touchCells=[],visited=new Set(),touchAutoTimer=0;
 function buildTouchGrid(){
   clearTimeout(touchAutoTimer);touchAutoTimer=0;
@@ -60,20 +62,34 @@ function buildTouchGrid(){
   const cols=8,rows=13,total=cols*rows;
   touchGrid.style.setProperty('--touch-cols',cols);touchGrid.style.setProperty('--touch-rows',rows);
   for(let i=0;i<total;i++){const c=document.createElement('div');c.className='touch-cell';c.dataset.cell=i;touchGrid.appendChild(c);touchCells.push(c);}
+  if(touchReview) touchReview.hidden=true;
+  touchAutoMessage.textContent=touchInitialMessage;
   $('#touchMax').textContent='0';updateTouchProgress();
+}
+function showTouchReview(){
+  if(!touchReview) return;
+  $('#touchRecordedCount').textContent=visited.size;
+  $('#touchRemainingCount').textContent=touchCells.length-visited.size;
+  $('#touchReviewGrid').replaceChildren(...touchCells.map(cell=>{
+    const tile=document.createElement('span');
+    tile.classList.toggle('visited',visited.has(cell.dataset.cell));
+    return tile;
+  }));
+  touchReview.hidden=false;
 }
 function closeTouchTest(){
   clearTimeout(touchAutoTimer);touchAutoTimer=0;
+  const wasActive=touchLayer.classList.contains('active');
   touchLayer.classList.remove('active');
+  if(wasActive) showTouchReview();
   if(document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
 }
 function updateTouchProgress(){
   const total=touchCells.length||1,pct=Math.round(visited.size/total*100);
   $('#touchCoverage').textContent=`${pct}%`;$('#touchLayerProgress').textContent=`${pct}%`;
-  if(pct>=100&&!touchAutoTimer){
-    const autoMsg=$('#touchAutoMessage');
-    if(touchMax>=2){setResult('touch','ok');if(autoMsg)autoMsg.textContent='검사 가능 전체 영역 + 멀티터치 확인 · 정상으로 자동 판정';}
-    else if(autoMsg)autoMsg.textContent='검사 가능 전체 영역 완료 · 멀티터치는 별도 확인 필요';
+  if(visited.size===total&&!touchAutoTimer){
+    if(touchMax>=2){setResult('touch','ok');touchAutoMessage.textContent='검사 가능 전체 영역 + 멀티터치 확인 · 정상으로 자동 판정';}
+    else touchAutoMessage.textContent='검사 가능 전체 영역 완료 · 멀티터치는 별도 확인 필요';
     touchAutoTimer=setTimeout(closeTouchTest,500);
   }
 }
@@ -101,7 +117,7 @@ const setScreenColor=color=>{layer.style.background=color;};
 document.querySelectorAll('[data-open-screen]').forEach(b=>b.onclick=()=>{setScreenColor(b.dataset.openScreen);layer.classList.add('active');document.documentElement.requestFullscreen?.().catch(()=>{});});
 document.querySelectorAll('[data-set-screen]').forEach(b=>b.onclick=()=>setScreenColor(b.dataset.setScreen));
 $('#closeScreen').onclick=()=>{layer.classList.remove('active');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});};
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){layer.classList.remove('active');touchLayer.classList.remove('active');}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){layer.classList.remove('active');closeTouchTest();}});
 
 let frontCameraOk=false,backCameraOk=false,frontDeviceId='',backDeviceId='',cameraRun=0,microphoneRun=0;
 function stopCamera(status='카메라 종료'){cameraRun++;camStream?.getTracks().forEach(t=>t.stop());camStream=null;$('#camVideo').srcObject=null;$('#camStatus').textContent=status;}

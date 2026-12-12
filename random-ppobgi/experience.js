@@ -175,5 +175,6 @@ function enhanceRecording(){
  row.append(button);const actions=byId('pickActions');if(actions)actions.before(row);else card.after(row);
 }
 function init(){css();enhanceNameSets();enhanceConfigSets();enhanceResults();enhanceRecording()}
+if(byId('team-tool'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

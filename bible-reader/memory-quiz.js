@@ -256,7 +256,8 @@
   const topicPractices = new Map([
     ['anxiety', {name:'불안과 염려', verses:[['Phil',4,6],['Phil',4,7],['1Pet',5,7]]}],
     ['comfort', {name:'위로', verses:[['Ps',34,18],['Matt',11,28],['Ps',23,4]]}],
-    ['prayer', {name:'기도', verses:[['Matt',6,9],['Matt',7,7],['Rom',8,26]]}]
+    ['prayer', {name:'기도', verses:[['Matt',6,9],['Matt',7,7],['Rom',8,26]]}],
+    ['psalm-23', {name:'시편 23편', verses:Array.from({length:6},(_,index)=>['Ps',23,index+1])}]
   ]);
   const recentTopicKey='bible-reader-recent-memory-topic-v1';
   const recentTopicLink=el('a','memory-recent-topic');

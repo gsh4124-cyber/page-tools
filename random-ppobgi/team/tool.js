@@ -10,15 +10,21 @@
   const results = document.getElementById('team-page-results');
   const summary = document.getElementById('team-page-summary');
   const groups = document.getElementById('team-page-groups');
+  const copyButton = document.getElementById('team-page-copy');
+  const copyStatus = document.getElementById('team-page-copy-status');
+  const copyFallback = document.getElementById('team-page-copy-fallback');
+  const copyText = document.getElementById('team-page-copy-text');
   const example = Array.from({length: 12}, (_, index) => '참가자 ' + (index + 1));
+  let teamText = '';
 
   function showTeams(participants, teamCount, label) {
     const teams = window.RandomPickerTeam.splitTeams(participants, teamCount);
+    const headings = teams.map((members, index) => (index + 1) + '팀 · ' + members.length + '명');
     groups.replaceChildren(...teams.map((members, index) => {
       const section = document.createElement('section');
       const heading = document.createElement('h3');
       const list = document.createElement('ul');
-      heading.textContent = (index + 1) + '팀 · ' + members.length + '명';
+      heading.textContent = headings[index];
       list.replaceChildren(...members.map(name => {
         const item = document.createElement('li');
         item.textContent = name;
@@ -27,10 +33,27 @@
       section.append(heading, list);
       return section;
     }));
+    teamText = teams.map((members, index) => [headings[index], ...members].join('\n')).join('\n\n');
+    copyStatus.textContent = '';
+    copyFallback.hidden = true;
+    copyText.value = '';
     summary.textContent = label + ' · ' + participants.length + '명 → ' + teams.length + '팀';
     results.hidden = false;
     summary.focus();
   }
+
+  copyButton.addEventListener('click', async () => {
+    const text = teamText;
+    const copied = await window.RandomPickerCopyText(text);
+    if (text !== teamText) return;
+    copyFallback.hidden = copied;
+    copyStatus.textContent = copied ? '팀별 명단을 복사했어요.' : '아래 명단을 직접 복사해 주세요.';
+    if (!copied) {
+      copyText.value = text;
+      copyText.focus();
+      copyText.select();
+    }
+  });
 
   function clearError() {
     error.hidden = true;
