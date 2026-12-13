@@ -102,6 +102,23 @@ try{
       assert.deepEqual((await results.locator('li').allTextContents()).sort(),sortedParticipants);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      }
+     if(route==='order'){
+      const names=page.locator('#order-participants');
+      const draw=page.getByRole('button',{name:'순서 섞기',exact:true});
+      const rows=page.locator('#order-list li');
+      await draw.click();
+      assert.equal(await names.getAttribute('aria-invalid'),'true');
+      const roster='가람, 나래\n가람\n<b>다온</b>';
+      await names.fill(roster);
+      await page.locator('#order-example').click();
+      assert.equal(await names.inputValue(),roster);
+      assert.equal(await rows.count(),3);
+      await draw.click();
+      assert.deepEqual((await rows.allTextContents()).sort(),['가람','나래','가람','<b>다온</b>'].sort());
+      assert.equal(await rows.locator('b').count(),0);
+      await names.fill('가람');
+      assert.equal(await rows.count(),0);
+     }
      if(route==='guide/classroom'){
       const start=page.getByRole('link',{name:'발표자 뽑기 시작',exact:true});
       assert.equal(await page.locator('h1').innerText(),'수업 발표자 랜덤 뽑기');

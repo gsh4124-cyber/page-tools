@@ -47,7 +47,7 @@ const desc={
 function hrefFor(lang){return `${origin}/${lang==='ko'?'':lang+'/'}`;}
 function alternates(){
   return langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${hrefFor(l)}">`).join('')+
-    `<link rel="alternate" hreflang="x-default" href="${origin}/en/">`;
+    `<link rel="alternate" hreflang="x-default" href="${origin}/">`;
 }
 function cleanEscapedNewline(text){
   if(text.text.includes('\\n')) text.replace(text.text.replaceAll('\\n',''));
@@ -62,7 +62,13 @@ function localizedApp(response,lang){
   const runtime='<script src="/i18n-v2.js"><\/script><script src="/language-switch.js"><\/script><script src="/experience.js"><\/script>';
   return new HTMLRewriter()
     .on('#koKeywordNav',{element(el){el.remove();}})
-    .on('#home-tool-links',{element(el){el.remove();}})
+    // Keep the initial localized HTML in the requested language before the interactive guide loads.
+    .on('.picker-examples',{element(el){el.remove();}})
+    .on('.hero p',{element(el){el.setInnerContent(brand);}})
+    .on('.service-info',{element(el){
+      el.setAttribute('aria-label', brand);
+      el.setInnerContent(desc[lang]);
+    }})
     .on('#languageDirectory summary',{element(el){el.setInnerContent('🌐 '+languageNames[lang]);}})
     .on('#languageDirectory nav',{element(el){el.setAttribute('aria-label',languageNames[lang]);}})
     .on('#languageDirectory a',{element(el){if(el.getAttribute('hreflang')===lang)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');}})

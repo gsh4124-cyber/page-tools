@@ -41,6 +41,7 @@
 <div class="hero"><p>결과는 랜덤, 방식은 마음대로.</p><a class="quick-guide" data-guide-link href="/guide/">사용방법</a></div>
 <nav id="home-tool-links" class="picker-examples" aria-label="바로 시작할 도구">
   <a href="/team/">랜덤 팀 나누기</a>
+  <a href="/order/">발표 순서 뽑기</a>
   <a href="/number/">당첨·예비 번호 뽑기</a>
 </nav>
 
@@ -107,9 +108,9 @@
 </script>
 <section class="service-info" aria-label="서비스 안내">
   <div class="service-copy" data-copy="picker">
-    <h2>이름·번호 랜덤뽑기 사용법</h2>
+    <h2>이름과 번호로 랜덤 뽑기</h2>
     <p class="service-shortcuts"><a href="/guide/#names">이름 추첨기 사용법</a><a href="/guide/#classroom">중복 없는 발표자 뽑기</a><a href="/guide/#teams">모둠·팀 랜덤 나누기</a></p>
-    <p>모임, 수업, 회식처럼 무작위 선택이 필요한 순간에 번호나 이름을 입력하고 원하는 뽑기 방식을 선택하세요. 사다리·룰렛·제비·핀볼·경주·캡슐·슬롯·폭탄을 회원가입 없이 바로 사용할 수 있습니다.</p>
+    <p>한 명만 뽑을 때는 이름을 한 줄씩 넣고 룰렛을 돌리세요. 모두 한 번씩 발표한다면 <a href="/order/">순서 뽑기</a>에서 명단 전체를 섞을 수 있어요. 경품 추첨에서 예비 당첨자까지 필요하면 <a href="/number/">번호 범위와 예비 인원</a>을 정하세요.</p>
     <div class="game-tool-note"><strong>당첨 결과를 이어서 활용할 수 있어요</strong><p>전체 참가자에서 다시 뽑거나 이미 뽑힌 당첨자를 제외하고 재추첨할 수 있습니다. 지원하는 게임은 애니메이션을 기다리지 않고 바로 결과를 확인할 수도 있습니다.</p></div>
   </div>
   <div class="service-copy" data-copy="tools" hidden>
@@ -172,7 +173,6 @@
 (() => {
   const root=document.getElementById('gameTools'); if(!root)return;
   const rand=n=>{if(n<=0)return 0;const max=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%n};
-  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
   const namesOf=id=>{const a=document.getElementById(id).value.split(/[\n,]+/).map(v=>v.trim()).filter(Boolean);return a.length?a:Array.from({length:8},(_,i)=>String(i+1)+'번')};
   const toolTabs=[...root.querySelectorAll('.tool-tab')];
   function activateTool(button){toolTabs.forEach(tab=>{const on=tab===button;tab.classList.toggle('active',on);tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;});root.querySelectorAll('.tool-panel').forEach(panel=>panel.hidden=panel.dataset.panel!==button.dataset.tool);}
@@ -188,7 +188,7 @@
 
   let coinBusy=false;
   document.getElementById('flipCoin').addEventListener('click',()=>{if(coinBusy)return;coinBusy=true;const button=document.getElementById('flipCoin'),out=document.getElementById('coinResult'),face=rand(2);button.disabled=true;out.setAttribute('aria-busy','true');out.className='tool-result rolling';out.innerHTML='<div class="coin-face">●</div>';setTimeout(()=>{out.className='tool-result landed';out.innerHTML='<div class="coin-face">'+(face?'앞면':'뒷면')+'</div>';out.setAttribute('aria-busy','false');coinBusy=false;button.disabled=false;},matchMedia('(prefers-reduced-motion: reduce)').matches?120:1020);});
-  document.getElementById('makeOrder').addEventListener('click',()=>{const a=shuffle(namesOf('orderNames'));document.getElementById('orderResult').innerHTML='<div class="order-list">'+a.map((v,i)=>'<div class="order-item"><b>'+(i+1)+'</b>'+v.replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]))+'</div>').join('')+'</div>'});
+  document.getElementById('makeOrder').addEventListener('click',()=>{const a=window.RandomPickerTeam.shuffleNames(namesOf('orderNames'),rand);document.getElementById('orderResult').innerHTML='<div class="order-list">'+a.map((v,i)=>'<div class="order-item"><b>'+(i+1)+'</b>'+v.replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]))+'</div>').join('')+'</div>'});
   document.getElementById('makeTeams').addEventListener('click',()=>{const teamCount=document.getElementById('teamCount');const teams=window.RandomPickerTeam.splitTeams(namesOf('teamNames'),Number(teamCount.value),rand);if(!teams.length){const lang=window.__RANDOM_PICKER_LANG__||document.documentElement.lang||'ko';document.getElementById('teamResult').textContent=window.RandomPickerLocales?.[lang]?.dynamic.minName||'참가자를 2명 이상 입력해 주세요.';return;}teamCount.value=String(teams.length);const esc=v=>v.replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));document.getElementById('teamResult').innerHTML='<div class="team-grid">'+teams.map((t,i)=>'<div class="team-box"><strong>'+(i+1)+'팀</strong><div>'+t.map(esc).join('<br>')+'</div></div>').join('')+'</div>'});
 })();
 </script>

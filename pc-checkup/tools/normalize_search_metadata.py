@@ -132,7 +132,7 @@ for path in pages:
         text = text.replace('<a class="card device-card" href="mobile.html">',
                             '<a class="card device-card" href="/mobile#mobile-tests">', 1)
         symptoms = {
-            'touch': '화면 일부가 안 눌려요',
+            'touch': '터치 테스트 · 안 눌리는 곳 찾기',
             'display': '화면에 점이 보여요',
             'camera': '카메라 화면이 안 보여요',
             'mic': '목소리가 안 들어가요',
@@ -160,7 +160,7 @@ for path in pages:
         if 'id="device-guide"' not in text:
             text = text.replace('</main>', guide + '</main>', 1)
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
-        heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 기기 점검'}[path.name]
+        heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 터치 테스트와 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
                       if path.name == 'checkup.html' else '휴대폰 터치 테스트 | 화면 일부·멀티터치 확인 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
@@ -170,11 +170,11 @@ for path in pages:
         else:
             text = re.sub(
                 r'(<p class="section-intro">)[\s\S]*?(</p>)',
-                r'\g<1>아이폰이나 갤럭시에서 화면 일부가 안 눌리나요? 화면을 손가락으로 훑고, 검사 결과에서 터치가 기록된 칸과 비어 있는 칸을 확인하세요. 여러 손가락을 대면 동시 터치 수도 확인할 수 있어요.\g<2>',
+                r'\g<1>아이폰·갤럭시에서 터치 테스트를 열고 화면을 손가락으로 훑어 보세요. 검사 후 104칸 중 터치가 빠진 위치와 동시에 인식된 최대 손가락 수를 확인할 수 있어요.\g<2>',
                 text, count=1,
             )
             tests = {
-                'touch': '터치·멀티터치', 'display': '화면·불량화소', 'camera': '카메라',
+                'touch': '터치 테스트', 'display': '화면·불량화소', 'camera': '카메라',
                 'mic': '마이크', 'speaker': '스피커', 'motion': '진동·화면 회전',
             }
             for test in tests:
@@ -245,10 +245,10 @@ last_modified.update({url(lang, 'mic.html'): '2026-11-14' for lang in LOCALES})
 last_modified.update({url(lang, page): '2026-11-16' for lang in LOCALES for page in ['speaker.html', 'webcam.html']})
 last_modified[ORIGIN+'/checkup'] = '2026-11-19'
 last_modified[ORIGIN+'/'] = '2026-12-01'
-last_modified[ORIGIN+'/mobile'] = '2026-12-12'
+last_modified[ORIGIN+'/mobile'] = '2026-12-13'
 last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHECKS})
 last_modified.update({address: '2026-12-08' for address in translated_urls})
-last_modified[ORIGIN+'/'] = '2026-12-09'
+last_modified[ORIGIN+'/'] = '2026-12-13'
 last_modified.update({url('ko', page): '2026-12-09' for page in ('keyboard.html', 'mic.html')})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -1,0 +1,32 @@
+#order-tool {
+  padding: 16px;
+  margin: 18px 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#order-tool label, #order-feedback { font-weight: 800; }
+#order-tool textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #a89e8e;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.order-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-actions button {
+  flex: 1 1 auto;
+  font-family: inherit;
+  border: 1px solid var(--dark);
+  cursor: pointer;
+}
+#order-example { background: var(--card); color: var(--dark); }
+#order-feedback:empty { margin: 0; }
+#order-list { margin-bottom: 0; padding-left: 32px; }
+#order-list li { overflow-wrap: anywhere; padding: 3px; }
+#order-list li::marker { color: var(--dark); font-weight: 800; }

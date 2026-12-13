@@ -95,6 +95,7 @@ footer { max-width:960px; margin:0 auto; padding:28px 24px 54px; color:var(--mut
 .reader-guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:24px; }
 .reader-guide details { border-bottom:1px solid var(--line); padding:12px 0; }
 .reader-guide summary { cursor:pointer; font-weight:600; }
+html:not(:lang(fr)) #french-passages { display:none; }
 body.reader-focus .reader-intro,body.reader-focus .reader-guide { display:none; }
 .reader-topic-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:-10px 0 16px; }
 .reader-topic-links a {

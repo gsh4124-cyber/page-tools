@@ -7,7 +7,7 @@
   const allowed = new Set(['krv1961','kjv','web','asv','lsg','luth1912','cuv','synodal','vulg','almeida1819','svd']);
   const seo = {
     en:{title:'Free Online Bible Reader · KJV and Public-Domain Translations',description:'Read and compare public-domain Bible translations in a clean, comfortable online Bible reader.'},
-    fr:{title:'Bible en ligne gratuite · Louis Segond 1910',description:'Lisez et comparez gratuitement Louis Segond 1910 et d’autres traductions bibliques du domaine public.'},
+    fr:{title:'Bible Louis Segond 1910 en ligne · Lecture et recherche gratuites',description:'Lisez la Bible Louis Segond 1910 en français, recherchez un verset ou comparez deux traductions. Accédez directement au Psaume 23, à Jean 3:16 et à Genèse 1.'},
     de:{title:'Kostenlose Online-Bibel · Lutherbibel 1912',description:'Lutherbibel 1912 und weitere gemeinfreie Bibelübersetzungen online lesen und vergleichen.'},
     zh:{title:'在线圣经阅读 · 和合本对照',description:'在线阅读和对照和合本及其他已确认可再分发的圣经译本。'},
     ru:{title:'Библия онлайн · Синодальный перевод',description:'Читайте и сравнивайте Синодальный перевод и другие доступные библейские переводы онлайн.'},
@@ -63,7 +63,9 @@
         Object.assign(app,{name:summary.title.split('·')[0].trim(),url:canonical,description:summary.description,inLanguage:lang});
         return '<script id="reader-schema" type="application/ld+json">'+JSON.stringify(data).replace(/</g,'\\u003c')+'<'+ '/script>';
       });
+      const guide = document.getElementById('french-passages');
       document.open(); document.write(html); document.close();
+      if (guide) document.querySelector('main')?.append(guide);
     })
     .catch(err => {
       console.error(err);
