@@ -126,3 +126,10 @@ Yandex 공식 문서는 IndexNow를 신규·변경 URL 알림 방법으로 지�
 - Search Advisor의 최종 소유확인 버튼 클릭 직전 Cloud Browser 연결 timeout으로 중단됐다.
 - 현재 상태: `REGISTERED_PENDING_FINAL_VERIFY`
 - 최종 소유확인, sitemap 제출, URL 수집 요청은 Browser 연결 복구 후 이어서 실행한다.
+
+## 2026-12-19 해외 언어 홈 검색 제외
+
+- 배경: AdSense가 2026-12-15에 `가치가 별로 없는 콘텐츠`로 다시 거절했다. 사이트맵 39개 중 16개가 같은 도구 화면을 번역한 해외 언어 홈이었고, 고유 설명 글은 한국어 페이지에만 있었다.
+- 변경: `/en/`~`/ar/` 16개 홈은 방문자에게 계속 제공하되 `noindex,follow`로 검색에서 제외하고, 사이트맵·hreflang·광고 스크립트에서 뺐다. 사이트맵은 23개 한국어 URL만 남는다.
+- 다시 색인하려면: 언어별로 번역된 설명 글(사용법·예시·FAQ)을 갖춘 뒤 noindex를 풀고 사이트맵·hreflang을 되돌린다.
+- 판정: 언어 배포 `PASS` 유지 / 해외 언어 검색 유통 `PAUSED_FOR_ADSENSE_REVIEW`.
