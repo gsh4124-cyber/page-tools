@@ -34,6 +34,8 @@ if product == 'random-ppobgi':
         require(f'{lang}/index.html', 'rel="canonical"', '/full-app-loader.js', 'content="noindex,follow"')
         if f'<loc>https://random-ppobgi.pages.dev/{lang}/</loc>' in (root / 'sitemap.xml').read_text(encoding='utf-8'):
             raise RuntimeError(f'sitemap.xml: noindex locale /{lang}/ must not be listed')
+    if re.findall(r'<loc>([^<]+)</loc>', (root / 'sitemap.xml').read_text(encoding='utf-8')) != (root / 'sitemap.txt').read_text(encoding='utf-8').split():
+        raise RuntimeError('sitemap.txt must list the same URLs as sitemap.xml')
     require('locales.js', 'window.RandomPickerLocales=P')
     require('functions/_middleware.js', 'noindex,follow', 'googlesyndication.com', 'canonical')
     require('full-app-loader.js', 'noindex,follow', 'googlesyndication')
