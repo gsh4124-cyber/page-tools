@@ -263,7 +263,8 @@ function initPinball(pool,count,token){
   const lowerWallLeft={x1:fieldL+8,y1:fieldB-8,x2:holeX-holeR-9,y2:fieldB-8};
   const lowerWallRight={x1:holeX+holeR+9,y1:fieldB-8,x2:fieldR-8,y2:fieldB-8};
 
-  const balls=pool.map((person,i)=>({person,color:palette[i%palette.length],x:0,y:0,vx:0,vy:0,r:radius,done:false,released:false,finishIndex:-1,stuckTime:0,lastX:0,lastY:0}));
+  // Later launches tend to leave the board last, so input order must not decide launch order.
+  const balls=shuffle(pool).map((person,i)=>({person,color:palette[i%palette.length],x:0,y:0,vx:0,vy:0,r:radius,done:false,released:false,finishIndex:-1,stuckTime:0,lastX:0,lastY:0}));
 
   // 플리퍼는 중앙 입구를 막지 않도록 바깥쪽/짧게 배치
   const leftFlip={px:184,py:661,len:70,rest:.16,fire:-.46,angle:.16};

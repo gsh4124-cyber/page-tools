@@ -60,3 +60,21 @@ test('normal, immediate and interrupted wheel results all match the painted poin
   w.immediate();w.verify();w.immediate();w.verify();
  }
 });
+
+test('pinball launch order comes from a shuffle of the roster, not from input order',()=>{
+ const nodes={},element=()=>({innerHTML:'',textContent:'',disabled:false,addEventListener(e,fn){this[e]=fn;},getContext:()=>new Proxy({},{get:(_,key)=>key==='createLinearGradient'?()=>({addColorStop(){}}):()=>{},set:()=>true})});
+ const find={querySelector:selector=>nodes[selector]??=element()};
+ const pool=Array.from({length:4},(_,id)=>({id,label:String(id+1)}));
+ const shuffled=[];
+ const state={visual:find,interactiveControls:find,hint:{},stageStatus:{},animationToken:1,resultMode:'winner',inputMode:'number',reducedMotion:false,revealAllHandler:null,lastResults:[],lastWinners:[],full:null,
+  targetEntries:()=>[{id:0,text:'당첨',active:true}],label:p=>p.label,esc:String,rand,Math,performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame(){},cancelAllAsync(){},setTimeout:()=>1,motionTime:n=>n,
+  shuffle:list=>{shuffled.push([...list]);return [list[2],list[0],list[3],list[1]];},revealFullResults:full=>{state.full=full;}};
+ vm.createContext(state);
+ vm.runInContext(source.slice(source.indexOf('function initPinball('),source.indexOf('function run(useExclusions')),state);
+ state.initPinball(pool,1,1);
+ assert.equal(shuffled.length,1);
+ assert.deepEqual(shuffled[0].map(p=>p.id),[0,1,2,3]);
+ state.revealAllHandler();
+ assert.deepEqual([...state.full].map(r=>r.person.id).sort(),[0,1,2,3],'every participant gets exactly one result');
+ assert.equal(state.full.filter(r=>r.entry.active).length,1);
+});
