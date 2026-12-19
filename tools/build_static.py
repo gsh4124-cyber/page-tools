@@ -31,10 +31,12 @@ if product == 'random-ppobgi':
     run('node', '--test', *[str(p) for p in sorted((root / 'tests').glob('*.test.mjs'))])
     for lang in 'en ja es zh fr de pt id hi pl it nl tr vi th ar'.split():
         require('locales.js', f'{lang}:{{')
-        require(f'{lang}/index.html', 'rel="canonical"', '/full-app-loader.js')
-        require('sitemap.xml', f'<loc>https://random-ppobgi.pages.dev/{lang}/</loc>')
+        require(f'{lang}/index.html', 'rel="canonical"', '/full-app-loader.js', 'content="noindex,follow"')
+        if f'<loc>https://random-ppobgi.pages.dev/{lang}/</loc>' in (root / 'sitemap.xml').read_text(encoding='utf-8'):
+            raise RuntimeError(f'sitemap.xml: noindex locale /{lang}/ must not be listed')
     require('locales.js', 'window.RandomPickerLocales=P')
-    require('functions/_middleware.js', 'hreflang', 'x-default', 'canonical')
+    require('functions/_middleware.js', 'noindex,follow', 'googlesyndication.com', 'canonical')
+    require('full-app-loader.js', 'noindex,follow', 'googlesyndication')
 else:
     for name in ['validate-i18n', 'validate-navigation', 'validate-search-progress', 'validate-scripture', 'validate-storage', 'validate-backup']:
         run('node', f'tools/{name}.mjs')

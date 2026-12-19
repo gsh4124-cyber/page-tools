@@ -69,11 +69,13 @@ jobs:
         run: |
           set -eu
           grep -q '<loc>https://random-ppobgi.pages.dev/</loc>' sitemap.xml
+          # Localized home pages are served to visitors but kept out of search.
           for lang in en ja es zh fr de pt id hi pl it nl tr vi th ar; do
-            grep -q "<loc>https://random-ppobgi.pages.dev/$lang/</loc>" sitemap.xml
+            ! grep -q "<loc>https://random-ppobgi.pages.dev/$lang/</loc>" sitemap.xml
+            grep -q 'content="noindex,follow"' "$lang/index.html"
           done
-          grep -q 'hreflang' functions/_middleware.js
-          grep -q 'x-default' functions/_middleware.js
+          grep -q 'noindex,follow' functions/_middleware.js
+          grep -q 'noindex,follow' full-app-loader.js
           grep -q 'canonical' functions/_middleware.js
 
   browser-smoke:
