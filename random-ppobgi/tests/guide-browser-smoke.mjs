@@ -22,7 +22,7 @@ if(local){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base=`http://127.0.0.1:${server.address().port}`;
 }
 await fs.mkdir(output,{recursive:true});
-const routes={ladder:'ladder',roulette:'wheel',lots:'lot',pinball:'pinball',race:'race',capsule:'capsule',slot:'slot',bomb:'bomb',team:'team',order:'order',dice:'dice',coin:'coin',yut:'yut','guide/fair-draw':null,'guide/classroom':'wheel'};
+const routes={ladder:'ladder',roulette:'wheel',lots:'lot',pinball:'pinball',race:'race',capsule:'capsule',slot:'slot',bomb:'bomb',team:'team',order:'order',dice:'dice',coin:'coin',yut:'yut','guide/fair-draw':null,'guide/compare':null,'guide/giveaway':null,'guide/fairness-test':null,updates:null,'guide/classroom':'wheel'};
 const results=[];
 try{
  for(const engine of (process.env.GAME_CONTRACT_ENGINES||'chromium').split(',')){
@@ -53,7 +53,7 @@ try{
       const links=await page.locator('main a[href^="/"]').evaluateAll(links=>[...new Set(links.map(a=>new URL(a.href).pathname))]);
       for(const link of links)assert.equal((await context.request.get(base+link)).status(),200,`${route} broken link ${link}`);
      }
-     if(engine==='chromium'&&width===320&&['lots','pinball','race','capsule','slot','bomb','guide/fair-draw','guide/classroom'].includes(route))await page.screenshot({path:path.join(output,`${route.replaceAll('/','-')}-mobile.png`),fullPage:true});
+     if(engine==='chromium'&&width===320&&['lots','pinball','race','capsule','slot','bomb','guide/fair-draw','guide/classroom','guide/compare','guide/giveaway','guide/fairness-test','updates'].includes(route))await page.screenshot({path:path.join(output,`${route.replaceAll('/','-')}-mobile.png`),fullPage:true});
      if(route==='team'){
       const demo=page.getByRole('button',{name:'12명으로 바로 해보기',exact:true});
       const names=page.getByLabel('참가자 이름',{exact:true});
