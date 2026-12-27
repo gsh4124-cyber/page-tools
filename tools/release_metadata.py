@@ -8,24 +8,38 @@ import shutil
 import struct
 import subprocess
 
+def favicon_sizes(product, data):
+    """Validate every PNG in a single- or multi-resolution product ICO."""
+    if len(data) < 6:
+        raise RuntimeError(f'{product}: invalid favicon ICO directory')
+    reserved, kind, count = struct.unpack_from('<HHH', data)
+    cursor = 6 + count * 16
+    if reserved or kind != 1 or not 1 <= count <= 256 or cursor > len(data):
+        raise RuntimeError(f'{product}: invalid favicon ICO directory')
+    sizes = set()
+    for i in range(count):
+        w, h, colors, flag, planes, bits, size, offset = struct.unpack_from('<BBBBHHII', data, 6 + 16*i)
+        width, height = w or 256, h or 256
+        png = data[offset:offset + size]
+        if (colors or flag or planes != 1 or bits != 32 or offset != cursor
+                or size < 33 or len(png) != size or width != height or width in sizes
+                or png[:16] != b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
+                or struct.unpack_from('>II', png, 16) != (width, height)
+                or not png.endswith(b'\x00\x00\x00\x00IEND\xaeB\x60\x82')):
+            raise RuntimeError(f'{product}: invalid favicon PNG payload')
+        sizes.add(width)
+        cursor += size
+    if cursor != len(data) or max(sizes) < 48:
+        raise RuntimeError(f'{product}: invalid favicon length or resolution')
+    return ' '.join(f'{n}x{n}' for n in sorted(sizes))
+
+
 def publish_favicon(product, dist):
     """Keep the conventional crawler URL and HTML icon declaration available."""
     source = Path(__file__).resolve().parents[1] / product / 'favicon.ico'
-    data = source.read_bytes()
-    # The ICO wraps the existing product logo PNG without changing its pixels.
-    if len(data) < 46 or struct.unpack_from('<HHH', data) != (0, 1, 1):
-        raise RuntimeError(f'{product}: invalid favicon ICO directory')
-    width, height, colors, reserved, planes, bits, size, offset = struct.unpack_from('<BBBBHHII', data, 6)
-    width, height = width or 256, height or 256
-    png = data[offset:offset + size]
-    if (colors != 0 or reserved != 0 or planes != 1 or bits != 32 or offset != 22
-            or len(png) != size or len(data) != offset + size
-            or png[:8] != b'\x89PNG\r\n\x1a\n'
-            or struct.unpack_from('>II', png, 16) != (width, height)
-            or width != height or width < 48):
-        raise RuntimeError(f'{product}: invalid favicon PNG payload')
+    sizes = favicon_sizes(product, source.read_bytes())
     shutil.copyfile(source, dist / 'favicon.ico')
-    link = f'<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="{width}x{height}">'
+    link = f'<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="{sizes}">'
     for page in dist.rglob('*.html'):
         # Separate demo products retain their own branding.
         if page.relative_to(dist).parts[0] in {'refundproof', 'proofrail', 'finalcheck'}:

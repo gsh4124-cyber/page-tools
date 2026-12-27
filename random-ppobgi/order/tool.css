@@ -30,3 +30,13 @@
 #order-list { margin-bottom: 0; padding-left: 32px; }
 #order-list li { overflow-wrap: anywhere; padding: 3px; }
 #order-list li::marker { color: var(--dark); font-weight: 800; }
+
+#order-feedback, #order-record { overflow-wrap: anywhere; }
+#order-session .secondary { background: var(--card); color: var(--dark); }
+#order-session button:disabled { cursor: default; opacity: .47; }
+#order-list li[aria-current] { font-weight: 800; border-inline-start: 4px solid currentColor; padding-left: 10px; }
+#order-list li.finished { text-decoration: line-through; }
+#order-notice:empty, #order-copy-status:empty { display:none; }
+#order-export { margin-top: 16px; }
+#order-export summary { padding-block: 10px; cursor: pointer; font-weight: 800; }
+#order-session[hidden] { display: none; }

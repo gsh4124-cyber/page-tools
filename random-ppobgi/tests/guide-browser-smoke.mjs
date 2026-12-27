@@ -116,6 +116,16 @@ try{
       await draw.click();
       assert.deepEqual((await rows.allTextContents()).sort(),['가람','나래','가람','<b>다온</b>'].sort());
       assert.equal(await rows.locator('b').count(),0);
+      const original = await rows.allTextContents();
+      await page.locator('#order-done').click();
+      await page.locator('#order-later').click();
+      assert.deepEqual(await rows.allTextContents(),[original[0],original[2],original[3],original[1]]);
+      assert.equal(await page.locator('#order-list .finished').count(),1);
+      assert.ok((await page.locator('#order-record').inputValue()).includes('[완료] '+original[0]));
+      await page.locator('#order-undo').click();
+      assert.deepEqual(await rows.allTextContents(),original);
+      await page.locator('#order-undo').click();
+      assert.equal(await page.locator('#order-list .finished').count(),0);
       await names.fill('가람');
       assert.equal(await rows.count(),0);
      }
