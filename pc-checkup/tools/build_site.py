@@ -14,6 +14,7 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT.parent / 'tools'))
 from release_metadata import clean_dist, write_metadata
 from asset_cache import fingerprint_assets
+from entry_reporting import install_entry_reporting
 from share_metadata import add_share_metadata
 
 subprocess.run([sys.executable, 'security_guardrails.py'], check=True)
@@ -86,6 +87,7 @@ add_share_metadata(dist, 'https://pc-checkup.pages.dev', verbatim=('refundproof'
                    theme=lambda page: '#f5f3ee' if page.parts[0] in {'about', 'privacy'} else '#0b0f14')
 # Content-addressed /static/ URLs replace the old per-revision ?v= cache-buster.
 # Legacy contest URLs above are kept verbatim (see LEGACY_HOST_BOUNDARY.md).
+install_entry_reporting(dist)
 fingerprint_assets(dist, verbatim=('refundproof', 'proofrail', 'finalcheck'))
 write_metadata('pc-checkup', dist)
 print(f'Production package ready: {revision}; core 117 pages and legacy URL assets preserved')

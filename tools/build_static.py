@@ -7,6 +7,7 @@ import subprocess
 import sys
 from release_metadata import clean_dist, write_metadata
 from asset_cache import fingerprint_assets
+from entry_reporting import install_entry_reporting
 from share_metadata import add_share_metadata
 
 product = sys.argv[1] if len(sys.argv) == 2 else ''
@@ -107,5 +108,6 @@ else:
         page.write_text(html, encoding='utf-8')
 # The Bible reader switches themes itself, so only Random Picker declares a bar colour.
 add_share_metadata(dist, origin, theme=(lambda page: '#f4f0e8') if product == 'random-ppobgi' else None)
+install_entry_reporting(dist)
 fingerprint_assets(dist)
 write_metadata(product, dist)

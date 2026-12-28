@@ -7,10 +7,10 @@
   const allowed = new Set(['krv1961','kjv','web','asv','lsg','luth1912','cuv','synodal','vulg','almeida1819','svd']);
   const seo = {
     en:{title:'Free Online Bible Reader · KJV and Public-Domain Translations',description:'Read and compare public-domain Bible translations in a clean, comfortable online Bible reader.'},
-    fr:{title:'Bible Louis Segond 1910 en ligne · Lecture et recherche gratuites',description:'Lisez la Bible Louis Segond 1910 en français, recherchez un verset ou comparez deux traductions. Accédez directement au Psaume 23, à Jean 3:16 et à Genèse 1.'},
+    fr:{title:'Bible Louis Segond en ligne | Lire et rechercher un verset (1910)',description:'Lisez la Bible Louis Segond 1910 en français. Ouvrez Jean 3:16, le Psaume 23 ou Genèse 1, puis comparez un passage dans deux traductions.'},
     de:{title:'Kostenlose Online-Bibel · Lutherbibel 1912',description:'Lutherbibel 1912 und weitere gemeinfreie Bibelübersetzungen online lesen und vergleichen.'},
     zh:{title:'在线圣经阅读 · 和合本对照',description:'在线阅读和对照和合本及其他已确认可再分发的圣经译本。'},
-    ru:{title:'Библия онлайн · Синодальный перевод',description:'Читайте и сравнивайте Синодальный перевод и другие доступные библейские переводы онлайн.'},
+    ru:{title:'Библия онлайн — Синодальный перевод | Поиск по стихам',description:'Читайте Библию в Синодальном переводе, находите стихи по книге, главе и номеру стиха. Откройте Ин. 3:16 или начало книги Бытие и сравните переводы.'},
     la:{title:'Biblia Sacra online · Vulgata',description:'Vulgatam et alias Bibliorum editiones publici dominii lege atque compara.'},
     pt:{title:'Bíblia online grátis · Almeida 1819',description:'Leia e compare a Bíblia Almeida 1819 e outras traduções bíblicas em domínio público.'},
     ar:{title:'الكتاب المقدس على الإنترنت · ترجمة فان دايك',description:'اقرأ وقارن ترجمة فان دايك وترجمات الكتاب المقدس المتاحة لإعادة التوزيع.'}
@@ -63,9 +63,14 @@
         Object.assign(app,{name:summary.title.split('·')[0].trim(),url:canonical,description:summary.description,inLanguage:lang});
         return '<script id="reader-schema" type="application/ld+json">'+JSON.stringify(data).replace(/</g,'\\u003c')+'<'+ '/script>';
       });
-      const guide = document.getElementById('french-passages');
-      document.open(); document.write(html); document.close();
-      if (guide) document.querySelector('main')?.append(guide);
+      const guide = document.getElementById('french-passages') || document.getElementById('russian-passages');
+      document.open();
+      // Blocking reader scripts can delay the creation of <main>.
+      if (guide) document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('main')?.append(guide);
+      }, {once:true});
+      document.write(html);
+      document.close();
     })
     .catch(err => {
       console.error(err);

@@ -23,7 +23,7 @@ footer>p,footer>details{width:min(1120px,calc(100% - 28px));margin-inline:auto}f
 KOREAN_TOOL_TITLES = {
     'keyboard.html': '키보드 테스트 | 키 인식·동시입력 확인',
     'mouse.html': '마우스 더블클릭 테스트 | 버튼·휠·포인터 확인',
-    'display.html': '모니터 불량화소 테스트 | 단색 화면으로 픽셀 검사',
+    'display.html': '모니터 불량화소 테스트 | 검은 점과 밝은 픽셀 확인',
     'speaker.html': '스피커 테스트 | 좌우 소리·헤드폰 확인',
     'mic.html': '마이크 테스트 | 실시간 입력 음량·파형 확인',
     'webcam.html': '웹캠 테스트 | 노트북 카메라 영상·해상도 확인',
@@ -126,9 +126,9 @@ for path in pages:
     text = text.replace('</footer>', privacy + directory + '</footer>', 1)
     text = text.replace('</head>', DIRECTORY_STYLE + '</head>', 1)
     if lang == 'ko' and path.name == 'index.html':
-        text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 화면 검사·PC 기기 점검 | DEVICE CHECKUP</title>', text, count=1)
+        text = re.sub(r'<title>[\s\S]*?</title>', '<title>휴대폰 터치 테스트·PC 점검과 모니터 검사 | DEVICE CHECKUP</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', '<h1>기기 점검<br>PC·휴대폰 5분 검사</h1>', text, count=1)
-        text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1휴대폰 화면의 불량화소와 터치, PC 키보드와 마이크를 설치 없이 검사하세요. 기기에 맞는 점검을 선택하면 항목별 확인 방법을 안내해요.\2', text, count=1)
+        text = re.sub(r'(<section class="hero">[\s\S]*?<p>)[\s\S]*?(</p>)', r'\1휴대폰 터치 테스트와 모니터 불량화소 검사, PC 키보드와 마이크 점검을 설치 없이 시작하세요. 기기에 맞는 점검을 선택하면 항목별 확인 방법을 안내해요.\2', text, count=1)
         text = text.replace('<a class="card device-card" href="mobile.html">',
                             '<a class="card device-card" href="/mobile#mobile-tests">', 1)
         symptoms = {
@@ -162,7 +162,7 @@ for path in pages:
     if lang == 'ko' and path.name in {'checkup.html', 'mobile.html'}:
         heading = {'checkup.html': 'PC·노트북 기기 점검', 'mobile.html': '휴대폰 터치 테스트와 기기 점검'}[path.name]
         page_title = ('중고 노트북 점검 | 키보드·화면·마이크 테스트 - DEVICE CHECKUP'
-                      if path.name == 'checkup.html' else '휴대폰 터치 테스트 | 화면 일부·멀티터치 확인 - DEVICE CHECKUP')
+                      if path.name == 'checkup.html' else '터치 테스트 | 휴대폰 터치 안 되는 곳·멀티터치 확인 - DEVICE CHECKUP')
         text = re.sub(r'<title>[\s\S]*?</title>', lambda _: f'<title>{page_title}</title>', text, count=1)
         text = re.sub(r'<h1>[\s\S]*?</h1>', f'<h1>{heading}</h1>', text, count=1)
         if path.name == 'checkup.html':
@@ -205,6 +205,9 @@ for path in pages:
         )
         if inserted != 1:
             raise RuntimeError(f'Missing tool result area for {rel}')
+    if lang == 'ko' and path.name == 'display.html':
+        comparison = Path(__file__).with_name('search_display_ko.html').read_text(encoding='utf-8')
+        text = text.replace('</main>', comparison + '</main>', 1)
     summary = VisibleSummary()
     summary.feed(text)
     title = ' '.join(''.join(summary.parts['title']).split())
@@ -250,6 +253,8 @@ last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHEC
 last_modified.update({address: '2026-12-08' for address in translated_urls})
 last_modified[ORIGIN+'/'] = '2026-12-13'
 last_modified.update({url('ko', page): '2026-12-09' for page in ('keyboard.html', 'mic.html')})
+last_modified[ORIGIN+'/'] = '2026-12-28'
+last_modified.update({url('ko', page): '2026-12-28' for page in ('checkup.html', 'mobile.html', 'display.html')})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{escape(address)}</loc>' + (f'<lastmod>{last_modified[address]}</lastmod>' if address in last_modified else '') + '</url>\n' for address in canonical_urls)
