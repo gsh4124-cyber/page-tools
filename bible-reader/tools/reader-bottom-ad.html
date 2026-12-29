@@ -1,4 +1,4 @@
-<div class="reader-bottom-ad">
+<div class="reader-bottom-ad" role="complementary" aria-label="광고">
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4925434492393378"
        data-ad-slot="3574847028" data-ad-format="horizontal" data-full-width-responsive="false"></ins>
 </div>
@@ -7,6 +7,9 @@
     const placement = document.currentScript.previousElementSibling;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
+      const reader = document.getElementById("singleReader");
+      if (reader && (!reader.querySelector("#verses .verse-text") ||
+          reader.querySelector("#reloadChapter:not([hidden])"))) return;
       observer.disconnect();
       const source = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
       if (!document.querySelector(`script[src^="${source}"]`)) {

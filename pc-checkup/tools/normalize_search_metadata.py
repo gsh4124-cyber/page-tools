@@ -253,7 +253,7 @@ last_modified.update({url('ko', page): '2026-12-08' for page in KOREAN_NEXT_CHEC
 last_modified.update({address: '2026-12-08' for address in translated_urls})
 last_modified[ORIGIN+'/'] = '2026-12-13'
 last_modified.update({url('ko', page): '2026-12-09' for page in ('keyboard.html', 'mic.html')})
-last_modified[ORIGIN+'/'] = '2026-12-28'
+last_modified[ORIGIN+'/'] = '2026-12-29'
 last_modified.update({url('ko', page): '2026-12-28' for page in ('checkup.html', 'mobile.html', 'display.html')})
 (ROOT / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

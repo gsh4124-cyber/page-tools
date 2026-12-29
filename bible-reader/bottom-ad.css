@@ -1,5 +1,6 @@
 .reader-bottom-ad{width:min(100% - 32px,960px);min-height:1px;margin-inline:auto}
 main > .reader-bottom-ad{width:100%}
-.reader-bottom-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block:32px 20px}
+.reader-bottom-ad:has(> ins.adsbygoogle[data-ad-status="filled"]){margin-block:52px 40px}
+.reader-bottom-ad:has(> ins.adsbygoogle[data-ad-status="filled"])::before{content:"광고";display:block;text-align:center;font-size:12px;margin-bottom:8px}
 .reader-bottom-ad:has(> ins.adsbygoogle[data-ad-status="unfilled"]){min-height:0}
 .reader-bottom-ad > ins.adsbygoogle[data-ad-status="unfilled"],body.reader-focus .reader-bottom-ad{display:none!important}
