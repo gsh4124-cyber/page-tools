@@ -128,7 +128,7 @@
     <p><strong>다시 뽑을 수 있나요?</strong> 결과 화면의 전체에서 다시 뽑기 또는 당첨자 제외하고 다시 뽑기를 사용할 수 있습니다.</p><p><strong>전체 결과를 바로 볼 수 있나요?</strong> 지원하는 게임에서는 ‘바로 결과 보기’로 애니메이션을 기다리지 않고 결과를 확인할 수 있습니다.</p><p><strong>휴대폰에서도 되나요?</strong> 네. 모바일과 PC의 최신 브라우저에서 사용할 수 있습니다.</p>
   </details>
 </section>
-<div class="picker-result-ad" id="ad-after-result" role="complementary" aria-label="광고" hidden>
+<div class="picker-result-ad" id="ad-after-result" role="complementary" hidden>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4925434492393378"
        data-ad-slot="3957990405" data-ad-format="horizontal" data-full-width-responsive="false"></ins>
 </div>
@@ -137,6 +137,7 @@
     if (document.documentElement.lang !== "ko" || navigator.webdriver || new URLSearchParams(location.search).has("qa")) return;
     const placement = document.getElementById("ad-after-result");
     const unit = placement.querySelector("ins");
+    placement.setAttribute("aria-label", "광고");
     placement.hidden = false;
     const observer = new MutationObserver(() => {
       const status = unit.dataset.adStatus;
