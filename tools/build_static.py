@@ -76,7 +76,10 @@ if product == 'random-ppobgi':
     require('index.html', home_brand, '<nav id="home-tool-links"')
     number_page = number_page.replace(home_brand, '<a class="logo" href="/">랜덤뽑기</a>', 1)
     number_page = re.sub(r'<nav id="home-tool-links"[^>]*>[\s\S]*?</nav>\n', '', number_page, count=1)
-    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '당첨 번호와 예비 순번을 한 번에 정하고 추첨 기록을 복사하세요.', 1)
+    home_intro = '<div class="hero"><p>결과는 랜덤, 방식은 마음대로.</p>'
+    require('index.html', home_intro)
+    # Share-image descriptions repeat the intro earlier in the file, so replace every copy.
+    number_page = number_page.replace('결과는 랜덤, 방식은 마음대로.', '당첨 번호와 예비 순번을 한 번에 정하고 추첨 기록을 복사하세요.')
     picker_end = '</div><!-- /pickerArea -->'
     section_switch = '<nav class="section-switch"'
     example_button = '  <button type="button" data-example="number">예시 · 1~30번에서 3명 뽑기</button>\n'

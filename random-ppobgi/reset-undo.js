@@ -19,11 +19,11 @@
     FIELDS.forEach(id => { if ($(id)) values[id] = $(id).value; });
     return {
       values,
-      method: document.querySelector('.method.active')?.dataset.method || 'ladder',
+      method: document.querySelector('.method.active')?.dataset.method || 'wheel',
       nameMode: !!$('nameTab')?.classList.contains('active')
     };
   };
-  const changed = s => s.method !== 'ladder' || s.nameMode || FIELDS.some(id => id in s.values && s.values[id] !== DEFAULTS[id]);
+  const changed = s => s.method !== 'wheel' || s.nameMode || FIELDS.some(id => id in s.values && s.values[id] !== DEFAULTS[id]);
 
   const restore = s => {
     document.querySelector(`.method[data-method="${s.method}"]`)?.click();

@@ -158,6 +158,23 @@ try{
      results.push({engine,route,width,pass:true});
     }
    }
+   // The home page opens on the wheel, and each example must fill in its tool.
+   await page.setViewportSize({width:390,height:844});
+   await page.goto(`${base}/?qa=1`);
+   const selected=page.locator('.methods [aria-checked="true"]');
+   assert.equal(await selected.getAttribute('data-method'),'wheel');
+   await page.locator('[data-example="number"]').click();
+   await page.locator('.methods [data-method="lot"][aria-checked="true"]').waitFor({timeout:10000});
+   assert.equal(await page.locator('#totalPeople').inputValue(),'30');
+   assert.equal(await page.locator('#pickCount').inputValue(),'3');
+   await page.locator('#resetBtn').click();
+   assert.equal(await selected.getAttribute('data-method'),'wheel');
+   await page.locator('[data-example="order"]').click();
+   await page.locator('[data-panel="order"]').waitFor({state:'visible',timeout:10000});
+   assert.equal(await page.locator('#orderNames').inputValue(),'가람\n나래\n다온');
+   await page.goto(`${base}/number/?qa=1`);
+   assert.equal(await page.locator('.hero p').innerText(),'당첨 번호와 예비 순번을 한 번에 정하고 추첨 기록을 복사하세요.');
+   results.push({engine,phase:'home-examples',pass:true});
    for(const lang of ['ko','en','ar']){
     await page.setViewportSize({width:320,height:850});
     await page.goto(`${base}/${lang==='ko'?'':lang+'/'}?qa=1`);

@@ -65,7 +65,8 @@
     const tab = openTool(tool);
     if (tab) focusAndScroll(tab, document.getElementById('gameTools'));
   }
-  const examples = document.querySelector('.picker-examples');
+  // The quick-link row shares this class, so match the example group by its role.
+  const examples = document.querySelector('.picker-examples[role="group"]');
   if (korean) {
     examples?.querySelector('[data-example="number"]')?.addEventListener('click', fillNumberExample);
     examples?.querySelector('[data-example="order"]')?.addEventListener('click', fillOrderExample);
